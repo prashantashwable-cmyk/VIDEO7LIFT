@@ -1,0 +1,147 @@
+{
+  "style": "Vertical 9:16 cinematic film still from an Indian Marathi feature film, shot on 35mm anamorphic lens, shallow depth of field, photorealistic, natural Indian skin tones, soft volumetric light, rich teal-and-amber color grade, subtle film grain, emotional storytelling, set in Pimpri-Chinchwad near Pune, Maharashtra. No text, no letters, no writing, no signage, no logos, no watermark.",
+  "characters": {
+    "N": {
+      "name": "निवेदक",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+12%",
+        "pitch": "-6Hz",
+        "fx": "narrator"
+      }
+    },
+    "old_man": {
+      "name": "वृद्ध गृहस्थ",
+      "look": "a frail elderly Marathi man about 75 years old, thin, white Gandhi cap, white cotton kurta and dhoti, thick black-framed spectacles, white stubble",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "-9%",
+        "pitch": "-14Hz",
+        "fx": "old"
+      }
+    },
+    "grandson": {
+      "name": "नातू",
+      "look": "his 7-year-old grandson in a light-blue school shirt and navy shorts"
+    },
+    "aai": {
+      "name": "विनायकची आई",
+      "look": "Vinayak's mother, a graceful Marathi woman about 70, silver hair in a neat bun, small red round bindi, wearing a green nine-yard nauvari saree with a gold border and a black-bead mangalsutra",
+      "voice": {
+        "v": "mr-IN-AarohiNeural",
+        "rate": "-7%",
+        "pitch": "-10Hz",
+        "fx": "old"
+      }
+    },
+    "vinayak": {
+      "name": "विनायक",
+      "look": "Vinayak, a Marathi builder in his mid-40s, medium build, short neatly combed black hair greying at the temples, thin black moustache, rimless rectangular glasses, wearing a navy-blue Nehru jacket over a white kurta",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+7%",
+        "pitch": "+0Hz",
+        "fx": "dry"
+      }
+    },
+    "friend": {
+      "name": "ओळखीची व्यक्ती",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+11%",
+        "pitch": "+8Hz",
+        "fx": "phone"
+      }
+    },
+    "nikhil": {
+      "name": "निखिल",
+      "look": "Nikhil, a lean energetic Marathi field executive about 26, short curly black hair, light stubble, wearing a sky-blue checked shirt with rolled sleeves and a black backpack",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+13%",
+        "pitch": "+10Hz",
+        "fx": "dry"
+      }
+    },
+    "swati": {
+      "name": "स्वाती",
+      "look": "Swati, a confident Marathi sales executive about 32, long black hair in a low braid, small bindi, wearing a mustard-yellow kurta with a dark-blue dupatta and an ID-card lanyard",
+      "voice": {
+        "v": "mr-IN-AarohiNeural",
+        "rate": "+7%",
+        "pitch": "+0Hz",
+        "fx": "dry"
+      }
+    },
+    "kavita": {
+      "name": "कविता",
+      "look": "Kavita, a calm meticulous Marathi accountant about 45, hair in a neat bun, reading glasses on a chain, wearing a maroon cotton saree",
+      "voice": {
+        "v": "mr-IN-AarohiNeural",
+        "rate": "+1%",
+        "pitch": "-6Hz",
+        "fx": "dry"
+      }
+    },
+    "nilesh": {
+      "name": "निलेश",
+      "look": "Nilesh, a serious Marathi quality inspector about 40, clean-shaven, short side-parted hair, wearing a crisp white shirt and a white hard hat, carrying a clipboard and a steel measuring tape",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+0%",
+        "pitch": "-4Hz",
+        "fx": "dry"
+      }
+    },
+    "shekhar": {
+      "name": "शेखर",
+      "look": "Shekhar, a sturdy Marathi supplier about 50, thick black moustache, heavy build, wearing a khaki-brown shirt under a high-visibility orange vest",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+4%",
+        "pitch": "-9Hz",
+        "fx": "dry"
+      }
+    },
+    "vijay": {
+      "name": "विजय",
+      "look": "Vijay, a seasoned Marathi lift-company owner about 52, short salt-and-pepper beard, wearing a dark-green polo shirt",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+5%",
+        "pitch": "-3Hz",
+        "fx": "dry"
+      }
+    },
+    "sagar": {
+      "name": "सागर",
+      "look": "Sagar, a skilled Marathi lift technician about 30, athletic build, short hair, light beard, wearing a grey work coverall, an orange safety helmet and a safety harness",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+9%",
+        "pitch": "+4Hz",
+        "fx": "dry"
+      }
+    },
+    "rohit": {
+      "name": "रोहित",
+      "look": "Rohit, a sharp Marathi operations administrator about 35, short hair, trimmed beard, wearing a light-grey formal shirt and a wireless earpiece",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "+12%",
+        "pitch": "+2Hz",
+        "fx": "dry"
+      }
+    },
+    "arun": {
+      "name": "अरुण",
+      "look": "Arun, the dignified founder of an elevator company, about 62, silver hair combed back, full white moustache, wearing a charcoal-grey bandhgala jacket",
+      "voice": {
+        "v": "mr-IN-ManoharNeural",
+        "rate": "-3%",
+        "pitch": "-12Hz",
+        "fx": "warm"
+      }
+    }
+  }
+}

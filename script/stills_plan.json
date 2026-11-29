@@ -1,0 +1,558 @@
+{
+ "order": [
+  "building_dawn",
+  "oldman_stairs",
+  "vinayak_closeup_worried",
+  "nikhil_site_photo",
+  "swati_office_evening",
+  "kavita_desk",
+  "nilesh_portrait",
+  "shekhar_warehouse",
+  "vijay_team",
+  "sagar_arrive",
+  "rohit_phones",
+  "arun_window",
+  "rain_building_night",
+  "lift_doors_open",
+  "mother_smile",
+  "city_rise",
+  "lift_shaft_light",
+  "vinayak_desk_notebooks",
+  "vinayak_balcony",
+  "swati_vinayak_phone",
+  "nilesh_shaft_measure",
+  "sagar_site_rain",
+  "truck_unloading",
+  "sagar_mismatch",
+  "installation_team",
+  "nilesh_inspection",
+  "inside_lift_button",
+  "celebration",
+  "oldman_lift",
+  "qr_scan",
+  "stairs_pov",
+  "vinayak_window_city",
+  "vinayak_phone_call",
+  "ten_paths",
+  "nikhil_street",
+  "vinayak_relief",
+  "vinayak_rainy_office",
+  "vinayak_resolve",
+  "nikhil_dawn_scooter",
+  "nikhil_stopped_safely",
+  "nikhil_evening_phone",
+  "swati_busy_office",
+  "swati_explaining",
+  "swati_portrait",
+  "kavita_closeup_checking",
+  "nilesh_clipboard",
+  "shekhar_serial",
+  "shekhar_portrait",
+  "vijay_office",
+  "vijay_portrait",
+  "sagar_safety_check",
+  "sagar_portrait",
+  "rohit_portrait",
+  "arun_desk",
+  "arun_portrait",
+  "shekhar_phone_rain",
+  "vinayak_night_worried",
+  "swati_calm_call",
+  "rohit_night_call",
+  "arun_rain_window",
+  "kavita_site_office",
+  "second_tech_check",
+  "vinayak_disappointed",
+  "nilesh_firm",
+  "sagar_fixing",
+  "final_handover_office",
+  "building_morning_life",
+  "sagar_service",
+  "arun_portrait_warm",
+  "lift_doors_close"
+ ],
+ "tiers": {
+  "A": [
+   "building_dawn",
+   "oldman_stairs",
+   "vinayak_closeup_worried",
+   "nikhil_site_photo",
+   "swati_office_evening",
+   "kavita_desk",
+   "nilesh_portrait",
+   "shekhar_warehouse",
+   "vijay_team",
+   "sagar_arrive",
+   "rohit_phones",
+   "arun_window",
+   "rain_building_night",
+   "lift_doors_open",
+   "mother_smile",
+   "city_rise"
+  ],
+  "B": [
+   "lift_shaft_light",
+   "vinayak_desk_notebooks",
+   "vinayak_balcony",
+   "swati_vinayak_phone",
+   "nilesh_shaft_measure",
+   "sagar_site_rain",
+   "truck_unloading",
+   "sagar_mismatch",
+   "installation_team",
+   "nilesh_inspection",
+   "inside_lift_button",
+   "celebration",
+   "oldman_lift",
+   "qr_scan"
+  ],
+  "C": [
+   "stairs_pov",
+   "vinayak_window_city",
+   "vinayak_phone_call",
+   "ten_paths",
+   "nikhil_street",
+   "vinayak_relief",
+   "vinayak_rainy_office",
+   "vinayak_resolve",
+   "nikhil_dawn_scooter",
+   "nikhil_stopped_safely",
+   "nikhil_evening_phone",
+   "swati_busy_office",
+   "swati_explaining",
+   "swati_portrait",
+   "kavita_closeup_checking",
+   "nilesh_clipboard",
+   "shekhar_serial",
+   "shekhar_portrait",
+   "vijay_office",
+   "vijay_portrait",
+   "sagar_safety_check",
+   "sagar_portrait",
+   "rohit_portrait",
+   "arun_desk",
+   "arun_portrait",
+   "shekhar_phone_rain",
+   "vinayak_night_worried",
+   "swati_calm_call",
+   "rohit_night_call",
+   "arun_rain_window",
+   "kavita_site_office",
+   "second_tech_check",
+   "vinayak_disappointed",
+   "nilesh_firm",
+   "sagar_fixing",
+   "final_handover_office",
+   "building_morning_life",
+   "sagar_service",
+   "arun_portrait_warm",
+   "lift_doors_close"
+  ]
+ },
+ "fallback": {
+  "vinayak_balcony": [
+   "building_dawn",
+   [
+    0.25,
+    0.0,
+    0.5
+   ]
+  ],
+  "stairs_pov": [
+   "oldman_stairs",
+   [
+    0.2,
+    0.0,
+    0.6
+   ]
+  ],
+  "lift_shaft_light": [
+   "rain_building_night",
+   null
+  ],
+  "vinayak_desk_notebooks": [
+   "vinayak_closeup_worried",
+   null
+  ],
+  "vinayak_window_city": [
+   "vinayak_closeup_worried",
+   [
+    0.1,
+    0.1,
+    0.8
+   ]
+  ],
+  "vinayak_phone_call": [
+   "vinayak_closeup_worried",
+   null
+  ],
+  "ten_paths": [
+   "city_rise",
+   null
+  ],
+  "nikhil_street": [
+   "nikhil_site_photo",
+   [
+    0.15,
+    0.15,
+    0.7
+   ]
+  ],
+  "vinayak_relief": [
+   "vinayak_closeup_worried",
+   [
+    0.12,
+    0.08,
+    0.75
+   ]
+  ],
+  "vinayak_rainy_office": [
+   "vinayak_closeup_worried",
+   null
+  ],
+  "swati_vinayak_phone": [
+   "swati_office_evening",
+   null
+  ],
+  "vinayak_resolve": [
+   "vinayak_closeup_worried",
+   [
+    0.15,
+    0.1,
+    0.7
+   ]
+  ],
+  "nikhil_dawn_scooter": [
+   "nikhil_site_photo",
+   null
+  ],
+  "nikhil_stopped_safely": [
+   "nikhil_site_photo",
+   [
+    0.1,
+    0.2,
+    0.75
+   ]
+  ],
+  "nikhil_evening_phone": [
+   "nikhil_site_photo",
+   [
+    0.2,
+    0.15,
+    0.6
+   ]
+  ],
+  "swati_busy_office": [
+   "swati_office_evening",
+   [
+    0.1,
+    0.1,
+    0.8
+   ]
+  ],
+  "swati_explaining": [
+   "swati_office_evening",
+   null
+  ],
+  "swati_portrait": [
+   "swati_office_evening",
+   [
+    0.2,
+    0.1,
+    0.6
+   ]
+  ],
+  "kavita_closeup_checking": [
+   "kavita_desk",
+   [
+    0.2,
+    0.2,
+    0.6
+   ]
+  ],
+  "nilesh_shaft_measure": [
+   "nilesh_portrait",
+   null
+  ],
+  "nilesh_clipboard": [
+   "nilesh_portrait",
+   [
+    0.1,
+    0.1,
+    0.8
+   ]
+  ],
+  "shekhar_serial": [
+   "shekhar_warehouse",
+   [
+    0.25,
+    0.4,
+    0.5
+   ]
+  ],
+  "shekhar_portrait": [
+   "shekhar_warehouse",
+   [
+    0.2,
+    0.15,
+    0.6
+   ]
+  ],
+  "vijay_office": [
+   "vijay_team",
+   [
+    0.05,
+    0.05,
+    0.9
+   ]
+  ],
+  "vijay_portrait": [
+   "vijay_team",
+   [
+    0.2,
+    0.1,
+    0.6
+   ]
+  ],
+  "sagar_safety_check": [
+   "sagar_arrive",
+   [
+    0.1,
+    0.15,
+    0.8
+   ]
+  ],
+  "sagar_portrait": [
+   "sagar_arrive",
+   [
+    0.12,
+    0.0,
+    0.76
+   ]
+  ],
+  "rohit_portrait": [
+   "rohit_phones",
+   [
+    0.2,
+    0.1,
+    0.6
+   ]
+  ],
+  "arun_desk": [
+   "arun_window",
+   [
+    0.1,
+    0.1,
+    0.8
+   ]
+  ],
+  "arun_portrait": [
+   "arun_desk",
+   [
+    0.12,
+    0.0,
+    0.8
+   ]
+  ],
+  "shekhar_phone_rain": [
+   "shekhar_portrait",
+   null
+  ],
+  "sagar_site_rain": [
+   "sagar_arrive",
+   null
+  ],
+  "vinayak_night_worried": [
+   "vinayak_rainy_office",
+   [
+    0.1,
+    0.05,
+    0.85
+   ]
+  ],
+  "swati_calm_call": [
+   "swati_busy_office",
+   [
+    0.08,
+    0.0,
+    0.85
+   ]
+  ],
+  "rohit_night_call": [
+   "rohit_phones",
+   [
+    0.08,
+    0.0,
+    0.85
+   ]
+  ],
+  "arun_rain_window": [
+   "arun_desk",
+   null
+  ],
+  "truck_unloading": [
+   "shekhar_warehouse",
+   null
+  ],
+  "sagar_mismatch": [
+   "sagar_arrive",
+   [
+    0.15,
+    0.2,
+    0.7
+   ]
+  ],
+  "kavita_site_office": [
+   "kavita_desk",
+   [
+    0.06,
+    0.04,
+    0.9
+   ]
+  ],
+  "installation_team": [
+   "sagar_arrive",
+   null
+  ],
+  "second_tech_check": [
+   "alt_trial_run",
+   null
+  ],
+  "nilesh_inspection": [
+   "nilesh_portrait",
+   null
+  ],
+  "vinayak_disappointed": [
+   "alt_vinayak_pointing",
+   null
+  ],
+  "nilesh_firm": [
+   "nilesh_portrait",
+   [
+    0.08,
+    0.04,
+    0.86
+   ]
+  ],
+  "sagar_fixing": [
+   "alt_tech_fix",
+   null
+  ],
+  "final_handover_office": [
+   "alt_team_plan",
+   null
+  ],
+  "inside_lift_button": [
+   "lift_doors_open",
+   [
+    0.3,
+    0.35,
+    0.4
+   ]
+  ],
+  "celebration": [
+   "lift_doors_open",
+   null
+  ],
+  "oldman_lift": [
+   "oldman_stairs",
+   null
+  ],
+  "building_morning_life": [
+   "building_dawn",
+   null
+  ],
+  "qr_scan": [
+   "lift_doors_open",
+   [
+    0.25,
+    0.25,
+    0.5
+   ]
+  ],
+  "sagar_service": [
+   "alt_trial_run",
+   [
+    0.1,
+    0.05,
+    0.85
+   ]
+  ],
+  "arun_portrait_warm": [
+   "arun_window",
+   [
+    0.1,
+    0.0,
+    0.85
+   ]
+  ],
+  "lift_doors_close": [
+   "lift_doors_open",
+   [
+    0.15,
+    0.0,
+    0.7
+   ]
+  ]
+ },
+ "anchor": {
+  "arun_window": 0.33,
+  "arun_desk": 0.4,
+  "nilesh_portrait": 0.36,
+  "nilesh_clipboard": 0.36,
+  "nilesh_inspection": 0.38,
+  "nilesh_shaft_measure": 0.5,
+  "sagar_arrive": 0.36,
+  "sagar_safety_check": 0.38,
+  "sagar_mismatch": 0.4,
+  "sagar_site_rain": 0.4,
+  "rohit_phones": 0.36,
+  "rohit_portrait": 0.38,
+  "shekhar_portrait": 0.36,
+  "shekhar_warehouse": 0.45,
+  "shekhar_serial": 0.38,
+  "swati_portrait": 0.38,
+  "swati_busy_office": 0.38,
+  "swati_office_evening": 0.45,
+  "swati_explaining": 0.5,
+  "swati_vinayak_phone": 0.45,
+  "vijay_portrait": 0.4,
+  "vijay_team": 0.45,
+  "vijay_office": 0.45,
+  "nikhil_site_photo": 0.42,
+  "nikhil_street": 0.4,
+  "nikhil_stopped_safely": 0.4,
+  "nikhil_dawn_scooter": 0.45,
+  "nikhil_evening_phone": 0.45,
+  "kavita_desk": 0.45,
+  "kavita_closeup_checking": 0.45,
+  "mother_smile": 0.45,
+  "lift_doors_open": 0.5,
+  "celebration": 0.45,
+  "oldman_lift": 0.45,
+  "inside_lift_button": 0.55,
+  "installation_team": 0.45,
+  "qr_scan": 0.5,
+  "city_rise": 0.45,
+  "ten_paths": 0.5,
+  "truck_unloading": 0.5,
+  "lift_shaft_light": 0.5,
+  "stairs_pov": 0.5,
+  "vinayak_balcony": 0.42,
+  "vinayak_window_city": 0.5,
+  "vinayak_phone_call": 0.4,
+  "vinayak_rainy_office": 0.45,
+  "vinayak_relief": 0.4,
+  "vinayak_resolve": 0.4,
+  "vinayak_desk_notebooks": 0.5,
+  "rain_building_night": 0.5,
+  "alt_vinayak_pointing": 0.42,
+  "alt_team_plan": 0.45,
+  "alt_trial_run": 0.45,
+  "alt_tech_fix": 0.45,
+  "alt_nilesh_tablet": 0.45,
+  "alt_sagar_pump": 0.5,
+  "alt_rain_building": 0.5,
+  "alt_vinayak_sunset": 0.4
+ }
+}
