@@ -8,7 +8,11 @@ character reference use /v1/images/generations.
 No key is stored here: the request carries a placeholder bearer token and the
 environment's network proxy injects the real key for api.openai.com.
 
-Usage: gen_openai.py OUTDIR [--keys k1,k2] [--quality medium|high] [--max-calls 25] [--force]
+Providers: --provider openai (api.openai.com) or --provider vercel (Vercel AI
+Gateway, ai-gateway.vercel.sh, models "openai/gpt-image-*"; references sent as
+{"image_url": data-URL}). Either way the key is injected by the proxy.
+
+Usage: gen_openai.py OUTDIR [--provider openai|vercel] [--keys k1,k2] [--quality medium|high] [--max-calls 25] [--force]
 """
 import argparse, base64, json, re, sys
 from pathlib import Path
@@ -20,6 +24,7 @@ import images  # noqa: E402  (prompt expansion)
 ROOT = Path(__file__).resolve().parents[1]
 FR = ROOT / "assets/frames"
 API = "https://api.openai.com/v1"
+PROVIDER = "openai"
 HDR = {"Authorization": "Bearer sk-placeholder-injected-by-proxy"}
 
 MISSING = ["sagar_portrait", "arun_portrait", "shekhar_phone_rain", "vinayak_night_worried", "swati_calm_call",
@@ -43,7 +48,8 @@ NAMES = {"old_man": "the old man", "grandson": "his grandson", "aai": "Aai", "vi
 def pick_model():
     r = requests.get(f"{API}/models", headers=HDR, timeout=60)
     r.raise_for_status()
-    ids = [m["id"] for m in r.json()["data"] if m["id"].startswith("gpt-image")]
+    pre = "openai/gpt-image" if PROVIDER == "vercel" else "gpt-image"
+    ids = [m["id"] for m in r.json()["data"] if m["id"].startswith(pre)]
     def rank(i):
         v = re.search(r"gpt-image-(\d+(?:\.\d+)?)", i)
         return (0 if "mini" in i else 1, float(v.group(1)) if v else 0, -len(i))
@@ -76,6 +82,20 @@ def build_prompt(key, chars, refs):
 
 def call(model, prompt, refs, quality):
     data = {"model": model, "prompt": prompt, "size": "1024x1536", "quality": quality, "n": "1"}
+    if PROVIDER == "vercel":
+        body = {k: v for k, v in data.items() if k != "n"} | {"n": 1}
+        if refs:
+            body["images"] = [{"image_url": "data:image/jpeg;base64," +
+                               base64.b64encode((FR / f"{r}.jpg").read_bytes()).decode()} for r in refs]
+        ep = "images/edits" if refs else "images/generations"
+        r = requests.post(f"{API}/{ep}", headers={**HDR, "Content-Type": "application/json"},
+                          data=json.dumps(body), timeout=600)
+        if r.status_code != 200:
+            raise RuntimeError(f"HTTP {r.status_code}: {r.text[:400]}")
+        js = r.json()
+        d0 = js["data"][0]
+        img = base64.b64decode(d0["b64_json"]) if d0.get("b64_json") else requests.get(d0["url"], timeout=120).content
+        return img, js.get("usage")
     if refs:
         files = [("image[]", (f"{r}.jpg", open(FR / f"{r}.jpg", "rb"), "image/jpeg")) for r in refs]
         if model.startswith("gpt-image-1"):
@@ -97,7 +117,12 @@ def main():
     ap.add_argument("--quality", default="medium")
     ap.add_argument("--max-calls", type=int, default=25)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--provider", choices=["openai", "vercel"], default="openai")
     a = ap.parse_args()
+    global API, PROVIDER
+    PROVIDER = a.provider
+    if PROVIDER == "vercel":
+        API = "https://ai-gateway.vercel.sh/v1"
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     log_p = out / "calls.json"
     log = json.load(open(log_p)) if log_p.exists() else {"calls": 0, "items": []}
@@ -117,7 +142,7 @@ def main():
             print("FAILED", key, e)
             log["items"].append({"key": key, "error": str(e)})
             json.dump(log, open(log_p, "w"), indent=1)
-            if "401" in str(e) or "billing" in str(e).lower() or "quota" in str(e).lower():
+            if any(w in str(e).lower() for w in ("401", "billing", "quota", "credit", "insufficient")):
                 raise SystemExit("stopping: authentication/billing problem")
             continue
         dst.write_bytes(img)
