@@ -14,7 +14,11 @@ H=$(ffprobe -v error -select_streams v -show_entries stream=height -of csv=p=0 "
 if [ "$H" -gt 1920 ]; then
   ffmpeg -y -v error -i "$V" -i build/mix_norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart "$OUT/${NAME}_4K_2160x3840.mp4"
 fi
-ffmpeg -y -v error -i "$V" -i build/mix_norm.wav -map 0:v -map 1:a -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset slow -crf 16 -profile:v high -pix_fmt yuv420p \
-  -c:a aac -b:a 320k -shortest -movflags +faststart "$OUT/${NAME}_1080x1920_HQ.mp4"
+if [ "$H" -gt 1920 ]; then
+  ffmpeg -y -v error -i "$V" -i build/mix_norm.wav -map 0:v -map 1:a -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset slow -crf 16 -profile:v high -pix_fmt yuv420p \
+    -c:a aac -b:a 320k -shortest -movflags +faststart "$OUT/${NAME}_1080x1920_HQ.mp4"
+else
+  ffmpeg -y -v error -i "$V" -i build/mix_norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart "$OUT/${NAME}_1080x1920_HQ.mp4"
+fi
 ffmpeg -y -v error -i "$OUT/${NAME}_1080x1920_HQ.mp4" -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$OUT/${NAME}_1080x1920_share.mp4"
 ls -la "$OUT"
