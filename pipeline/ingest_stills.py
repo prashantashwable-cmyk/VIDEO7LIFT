@@ -2,10 +2,13 @@
 """Turn user-supplied images (singles + storyboard collages) into film stills.
 
 Splits collages (collage.py), trims gutter remnants / corner marks / baked-in
-caption bands, AI-upscales small panels 4x (upscale.py, Real-ESRGAN general v3)
+caption bands, AI-upscales small images 4x (upscale.py, Real-ESRGAN general v3)
 and writes assets/frames/<key>.jpg at 1152 px wide.
 
-Usage: ingest_stills.py SRC_DIR MODEL.pth
+script/stills_source.json lists batches (v1, v2, ...): for each, which file or
+collage panel becomes which still key.
+
+Usage: ingest_stills.py MODEL.pth --batch v1=DIR [--batch v2=DIR ...]
 """
 import json, sys
 from pathlib import Path
@@ -19,6 +22,7 @@ import collage, upscale  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/frames"
 SW = 1152
+MIN_W = 900  # singles narrower than this get the 4x AI upscale
 
 
 def caption_top(im):
@@ -39,16 +43,20 @@ def finish(im):
     return im.filter(ImageFilter.UnsharpMask(radius=1.2, percent=35, threshold=2))
 
 
-def main():
-    src, model = Path(sys.argv[1]), sys.argv[2]
-    cfg = json.load(open(ROOT / "script/stills_source.json"))
-    OUT.mkdir(parents=True, exist_ok=True)
-    torch.set_num_threads(4)
-    net = upscale.load(model)
-    for fn, key in cfg["singles"].items():
-        finish(Image.open(src / fn).convert("RGB")).save(OUT / f"{key}.jpg", quality=92)
-        print("single", key)
-    for stem, keys in cfg["panels"].items():
+def enhance(net, p):
+    """4x Real-ESRGAN, blended with a plain resize to keep a natural look."""
+    up = upscale.upscale(net, p)
+    return Image.blend(p.resize(up.size, Image.LANCZOS), up, 0.85)
+
+
+def ingest(net, cfg, src):
+    for fn, key in cfg.get("singles", {}).items():
+        im = Image.open(src / fn).convert("RGB")
+        if im.width < MIN_W:
+            im = enhance(net, im)
+        finish(im).save(OUT / f"{key}.jpg", quality=92)
+        print("single", key, Image.open(src / fn).size)
+    for stem, keys in cfg.get("panels", {}).items():
         f = next(src.glob(f"{stem}_*collage*.png"))
         panels = collage.split(f)
         assert len(panels) == len(keys), (stem, len(panels))
@@ -57,13 +65,21 @@ def main():
                 continue
             w, h = p.size
             top = 24 if stem == "04-13" else 3          # corner marks on the first collage
-            bot = min(caption_top(p), round(h * 0.79)) if stem in cfg["captioned"] else h - 3
+            bot = min(caption_top(p), round(h * 0.79)) if stem in cfg.get("captioned", []) else h - 3
             p = p.crop((4, top, w - 3, bot))
-            up = upscale.upscale(net, p)
-            soft = p.resize(up.size, Image.LANCZOS)
-            im = Image.blend(soft, up, 0.85)
-            finish(im).save(OUT / f"{key}.jpg", quality=92)
-            print("panel", stem, key, p.size, "->", up.size)
+            finish(enhance(net, p)).save(OUT / f"{key}.jpg", quality=92)
+            print("panel", stem, key, p.size)
+
+
+def main():
+    model = sys.argv[1]
+    batches = [a.split("=", 1) for i, a in enumerate(sys.argv) if i > 0 and sys.argv[i - 1] == "--batch"]
+    cfg = json.load(open(ROOT / "script/stills_source.json"))["batches"]
+    OUT.mkdir(parents=True, exist_ok=True)
+    torch.set_num_threads(4)
+    net = upscale.load(model)
+    for name, d in batches:
+        ingest(net, cfg[name], Path(d))
 
 
 if __name__ == "__main__":

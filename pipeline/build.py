@@ -244,8 +244,22 @@ def parts(tl, only=None, src=None):
         print(f"part {p['n']}: {d + 2.8:.1f}s, {sz:.1f} MB")
 
 
+def delivery():
+    """Compact 720x1280 copy of the full film (fits chat upload limits and git)."""
+    dst = ROOT / "output/ek_liftchi_goshta_full_9x16_720p.mp4"
+    vf = "hqdn3d=1.5:1.5:4:4,scale=720:1280:flags=lanczos"
+    common = ["-vf", vf, "-c:v", "libx264", "-preset", "slow", "-b:v", "1000k", "-maxrate", "1500k",
+              "-bufsize", "3000k", "-passlogfile", str(B / "p720")]
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(FULL)] + common + ["-pass", "1", "-an", "-f", "mp4", "/dev/null"])
+    tmp = dst.with_suffix(".part.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(FULL)] + common +
+        ["-pass", "2", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-f", "mp4", str(tmp)])
+    tmp.replace(dst)
+    print(f"delivery copy: {dst.stat().st_size / 1e6:.1f} MB")
+
+
 def main():
-    flags = {f for f in sys.argv[1:] if f in ("--subs", "--mix", "--full", "--parts")} or {"--subs", "--mix", "--full", "--parts"}
+    flags = {f for f in sys.argv[1:] if f in ("--subs", "--mix", "--full", "--parts", "--delivery")} or {"--subs", "--mix", "--full", "--parts", "--delivery"}
     global FULL
     if "--out" in sys.argv:
         FULL = Path(sys.argv[sys.argv.index("--out") + 1]); flags.discard("--out"); flags.discard(str(FULL))
@@ -262,6 +276,8 @@ def main():
             only = {int(x) for x in sys.argv[sys.argv.index("--part") + 1].split(",")}
         src = sys.argv[sys.argv.index("--src") + 1] if "--src" in sys.argv else None
         parts(tl, only, src)
+    if "--delivery" in flags:
+        delivery()
 
 
 if __name__ == "__main__":

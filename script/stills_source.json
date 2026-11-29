@@ -1,14 +1,107 @@
 {
- "_note": "Where each still came from: user-supplied ChatGPT images (singles + storyboard collages). Panels are listed row-major as split by pipeline/collage.py. Panels with baked-in text, invented claims or off-brand UI are not used.",
- "singles": {"01_building_dawn.png": "building_dawn", "02_oldman_stairs.png": "oldman_stairs", "03_vinayak_closeup_worried.png": "vinayak_closeup_worried"},
- "panels": {
-  "04-13": ["nikhil_site_photo", "swati_office_evening", "kavita_desk", "nilesh_portrait", "shekhar_warehouse", "vijay_team", "sagar_arrive", "rohit_phones", "arun_window", "rain_building_night"],
-  "14-23": ["lift_doors_open", "mother_smile", "city_rise", "lift_shaft_light", "vinayak_desk_notebooks", "vinayak_balcony", "swati_vinayak_phone", "nilesh_shaft_measure", "sagar_site_rain", "truck_unloading"],
-  "24-33": ["sagar_mismatch", "installation_team", "nilesh_inspection", "inside_lift_button", "celebration", "oldman_lift", "qr_scan", "stairs_pov", "vinayak_window_city", "vinayak_phone_call"],
-  "34-43": ["ten_paths", "nikhil_street", "vinayak_relief", "vinayak_rainy_office", "vinayak_resolve", "nikhil_dawn_scooter", "nikhil_stopped_safely", "nikhil_evening_phone", "swati_busy_office", "swati_explaining"],
-  "44-53": ["swati_portrait", "kavita_closeup_checking", "nilesh_clipboard", "shekhar_serial", "shekhar_portrait", "vijay_portrait", "sagar_safety_check", "rohit_portrait", "arun_desk", "vijay_office"],
-  "54-63": ["alt_rain_building", "alt_sagar_pump", "alt_vinayak_pointing", "alt_team_plan", null, null, "alt_nilesh_tablet", "alt_trial_run", null, "alt_vinayak_sunset"],
-  "64-70": ["alt_tech_fix", null, null, null, null, null, null, null, null, null]
- },
- "captioned": ["54-63", "64-70"]
+ "_note": "Where each still came from: user-supplied ChatGPT images (singles + storyboard collages). Panels are listed row-major as split by pipeline/collage.py. Panels with baked-in text, invented claims or off-brand UI are not used. Batches: v1 = first ChatGPT pack (singles + collages); v2 = the 17 missing shots as separate images.",
+ "batches": {
+  "v1": {
+   "singles": {
+    "01_building_dawn.png": "building_dawn",
+    "02_oldman_stairs.png": "oldman_stairs",
+    "03_vinayak_closeup_worried.png": "vinayak_closeup_worried"
+   },
+   "panels": {
+    "04-13": [
+     "nikhil_site_photo",
+     "swati_office_evening",
+     "kavita_desk",
+     "nilesh_portrait",
+     "shekhar_warehouse",
+     "vijay_team",
+     "sagar_arrive",
+     "rohit_phones",
+     "arun_window",
+     "rain_building_night"
+    ],
+    "14-23": [
+     "lift_doors_open",
+     "mother_smile",
+     "city_rise",
+     "lift_shaft_light",
+     "vinayak_desk_notebooks",
+     "vinayak_balcony",
+     "swati_vinayak_phone",
+     "nilesh_shaft_measure",
+     "sagar_site_rain",
+     "truck_unloading"
+    ],
+    "24-33": [
+     "sagar_mismatch",
+     "installation_team",
+     "nilesh_inspection",
+     "inside_lift_button",
+     "celebration",
+     "oldman_lift",
+     "qr_scan",
+     "stairs_pov",
+     "vinayak_window_city",
+     "vinayak_phone_call"
+    ],
+    "34-43": [
+     "ten_paths",
+     "nikhil_street",
+     "vinayak_relief",
+     "vinayak_rainy_office",
+     "vinayak_resolve",
+     "nikhil_dawn_scooter",
+     "nikhil_stopped_safely",
+     "nikhil_evening_phone",
+     "swati_busy_office",
+     "swati_explaining"
+    ],
+    "44-53": [
+     "swati_portrait",
+     "kavita_closeup_checking",
+     "nilesh_clipboard",
+     "shekhar_serial",
+     "shekhar_portrait",
+     "vijay_portrait",
+     "sagar_safety_check",
+     "rohit_portrait",
+     "arun_desk",
+     "vijay_office"
+    ],
+    "54-63": [
+     "alt_rain_building",
+     "alt_sagar_pump",
+     "alt_vinayak_pointing",
+     "alt_team_plan",
+     null,
+     null,
+     "alt_nilesh_tablet",
+     "alt_trial_run",
+     null,
+     "alt_vinayak_sunset"
+    ],
+    "64-70": [
+     "alt_tech_fix",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "captioned": [
+    "54-63",
+    "64-70"
+   ]
+  },
+  "v2": {
+   "singles": {},
+   "panels": {},
+   "captioned": []
+  }
+ }
 }
