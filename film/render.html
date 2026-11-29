@@ -1,0 +1,718 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mukta;font-weight:300;src:url(fonts/mukta-devanagari-300-normal.woff2)}
+@font-face{font-family:Mukta;font-weight:400;src:url(fonts/mukta-devanagari-400-normal.woff2)}
+@font-face{font-family:Mukta;font-weight:600;src:url(fonts/mukta-devanagari-600-normal.woff2)}
+@font-face{font-family:Mukta;font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2)}
+@font-face{font-family:MuktaL;font-weight:400;src:url(fonts/mukta-latin-400-normal.woff2)}
+@font-face{font-family:MuktaL;font-weight:600;src:url(fonts/mukta-latin-600-normal.woff2)}
+@font-face{font-family:MuktaL;font-weight:700;src:url(fonts/mukta-latin-700-normal.woff2)}
+@font-face{font-family:Tiro;src:url(fonts/tiro-devanagari-marathi-devanagari-400-normal.woff2)}
+@font-face{font-family:TiroL;src:url(fonts/tiro-devanagari-marathi-latin-400-normal.woff2)}
+@font-face{font-family:NotoS;font-weight:700;src:url(fonts/noto-serif-devanagari-devanagari-700-normal.woff2)}
+@font-face{font-family:NotoSL;font-weight:700;src:url(fonts/noto-serif-devanagari-latin-700-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W = 1920, H = 1080, BAR = 120;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const F = (w, s, fam) => `${w} ${s}px ${fam === 'serif' ? 'NotoSL, NotoS' : fam === 'tiro' ? 'TiroL, Tiro' : 'MuktaL, Mukta'}`;
+let TL = null;
+
+// ---------- utils ----------
+function rnd(seed) { let s = (seed * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eOut = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const ramp = (t, a, b) => ease((t - a) / (b - a));
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function glow(c, x, y, r, col, a = 1) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = a; c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore(); }
+function vgrad(c, y0, y1, stops) { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
+function text(c, s, x, y, font, col, align = 'center', a = 1, spacing = 0) { c.save(); c.globalAlpha *= a; c.font = font; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'alphabetic'; if (spacing) c.letterSpacing = spacing + 'px'; c.fillText(s, x, y); c.restore(); }
+function wrap(c, s, maxW) { const words = s.split(' '); const lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
+function segLine(seg, i) { return seg.lines[i] ? seg.lines[i].start - seg.start : 1e9; }
+function segLineEnd(seg, i) { return seg.lines[i] ? seg.lines[i].end - seg.start : 1e9; }
+function speaking(seg, lt) { return seg.lines.some(l => lt >= l.start - seg.start && lt <= l.end - seg.start); }
+
+// ---------- environment ----------
+let thunderTimes = [];
+function flash(T) { let f = 0; for (const tt of thunderTimes) { const d = T - tt; if (d > -0.05 && d < 1.6) { const k = d < 0.08 ? 1 : Math.exp(-(d - 0.08) * 5); const flick = (Math.sin(d * 90) > -0.2 ? 1 : 0.35) * (d < 0.5 ? 1 : 0.6); f = Math.max(f, k * flick); } } return f; }
+
+const RAIN = (() => { const r = rnd(11), a = []; for (let i = 0; i < 900; i++) a.push([r() * W * 1.3 - W * 0.15, r() * H, 1300 + r() * 1100, 18 + r() * 36, 0.25 + r() * 0.75]); return a; })();
+function rain(c, t, n = 600, col = '200,215,235', alpha = 0.35, slant = 0.16, scale = 1) {
+  c.save(); c.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const [x0, y0, sp, len, z] = RAIN[i % RAIN.length]; const y = ((y0 + sp * t * scale) % (H + 120)) - 60; const x = x0 + y * slant; c.strokeStyle = `rgba(${col},${alpha * z})`; c.lineWidth = 0.8 + z * 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x - len * slant * z, y - len * z); c.stroke(); }
+  c.restore();
+}
+function particles(c, t, n, col, seed = 3, size = 2.5, speed = 12) { const r = rnd(seed); c.save(); for (let i = 0; i < n; i++) { const x = (r() * W + Math.sin(t * 0.3 + i) * 30 + t * speed * (r() - 0.3)) % W; const y = (r() * H + Math.cos(t * 0.2 + i * 1.7) * 20 - t * speed * 0.3 * r() + H) % H; const a = 0.2 + 0.6 * r() * (0.5 + 0.5 * Math.sin(t * 1.3 + i)); c.fillStyle = `rgba(${col},${a})`; c.beginPath(); c.arc(x, y, size * (0.4 + r()), 0, 7); c.fill(); } c.restore(); }
+function bokeh(c, t, n, cols, seed = 5, rmin = 10, rmax = 50, yr = [0.2, 0.8], alpha = 0.35) { const r = rnd(seed); c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const x = r() * W, y = H * (yr[0] + r() * (yr[1] - yr[0])), rad = rmin + r() * (rmax - rmin), col = cols[Math.floor(r() * cols.length)]; const tw = 0.6 + 0.4 * Math.sin(t * (0.5 + r()) + i); const g = c.createRadialGradient(x, y, rad * 0.6, x, y, rad); g.addColorStop(0, `rgba(${col},${alpha * tw})`); g.addColorStop(0.85, `rgba(${col},${alpha * tw * 0.7})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill(); } c.restore(); }
+
+function windows(c, x, y, w, h, floors, cols, seed, litP, lit = '255,196,110', dark = 'rgba(10,14,22,0.9)', mw = 0.55, mh = 0.5) {
+  const r = rnd(seed); const fw = w / cols, fh = h / floors;
+  for (let f = 0; f < floors; f++) for (let k = 0; k < cols; k++) { const on = r() < litP; const ww = fw * mw, wh = fh * mh; const wx = x + k * fw + (fw - ww) / 2, wy = y + f * fh + (fh - wh) / 2; if (on) { const v = 0.6 + r() * 0.4; c.fillStyle = `rgba(${lit},${v})`; c.fillRect(wx, wy, ww, wh); glow(c, wx + ww / 2, wy + wh / 2, ww * 1.4, `rgba(${lit},0.25)`); } else { c.fillStyle = dark; c.fillRect(wx, wy, ww, wh); } }
+}
+function skyline(c, base, n, hmin, hmax, col, seed, litP = 0.25, lit = '255,200,120', wmin = 60, wmax = 180) {
+  const r = rnd(seed); let x = -40;
+  while (x < W + 40) { const w = wmin + r() * (wmax - wmin), h = hmin + r() * (hmax - hmin); c.fillStyle = col; c.fillRect(x, base - h, w, h); if (litP > 0) { const fl = Math.floor(h / 26), cl = Math.max(2, Math.floor(w / 22)); windows(c, x + 4, base - h + 6, w - 8, h - 10, fl, cl, Math.floor(r() * 1e6), litP, lit, 'rgba(0,0,0,0)', 0.45, 0.4); } x += w + r() * 14; }
+}
+function crane(c, x, base, h, arm, col, lw = 6) {
+  c.save(); c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x, base); c.lineTo(x, base - h); c.moveTo(x - arm * 0.3, base - h); c.lineTo(x + arm, base - h); c.moveTo(x, base - h - 40); c.lineTo(x + arm * 0.7, base - h); c.moveTo(x, base - h - 40); c.lineTo(x - arm * 0.3, base - h); c.stroke();
+  c.lineWidth = lw * 0.4; for (let y = base; y > base - h; y -= 30) { c.beginPath(); c.moveTo(x - 8, y); c.lineTo(x + 8, y - 30); c.stroke(); }
+  c.beginPath(); c.moveTo(x + arm * 0.75, base - h); c.lineTo(x + arm * 0.75, base - h + 160); c.stroke(); c.restore();
+}
+
+// ---------- people ----------
+function person(c, x, y, h, o = {}) {
+  const col = o.color || '#06080c'; c.save(); c.fillStyle = col; c.strokeStyle = col; c.lineCap = 'round'; c.lineJoin = 'round';
+  const child = o.child, k = h; const hr = k * (child ? 0.1 : 0.068); const hy = y - k + hr; const sh = hy + hr * 1.9; const shw = k * (child ? 0.12 : o.female ? 0.115 : 0.135); const hip = y - k * 0.47; const hw = k * (o.female ? 0.11 : 0.095);
+  const lean = o.lean || 0; c.translate(x, y); c.rotate(lean); c.translate(-x, -y);
+  // legs / skirt
+  if (o.saree) { c.beginPath(); c.moveTo(x - shw * 0.9, sh + k * 0.05); c.quadraticCurveTo(x - hw * 1.3, hip, x - hw * 1.55, y); c.lineTo(x + hw * 1.55, y); c.quadraticCurveTo(x + hw * 1.3, hip, x + shw * 0.9, sh + k * 0.05); c.closePath(); c.fill(); }
+  else { const st = o.stride || 0; c.lineWidth = k * 0.06; c.beginPath(); c.moveTo(x - hw * 0.45, hip); c.lineTo(x - hw * 0.5 - st * k * 0.12, y - 2); c.moveTo(x + hw * 0.45, hip); c.lineTo(x + hw * 0.5 + st * k * 0.12, y - 2); c.stroke(); }
+  // torso: sloped shoulders, tapered waist
+  const nk = hr * 0.42, wa = (o.female ? hw * 0.85 : hw * 0.95), sy0 = sh - hr * 0.55;
+  c.beginPath(); c.moveTo(x - nk, sy0 - hr * 0.2);
+  c.quadraticCurveTo(x - shw * 0.55, sy0 - hr * 0.05, x - shw * 0.9, sy0 + hr * 0.35);
+  c.quadraticCurveTo(x - shw * 1.08, sy0 + hr * 0.7, x - shw * 1.0, sy0 + hr * 1.6);
+  c.quadraticCurveTo(x - shw * 0.86, sh + k * 0.12, x - wa, sh + k * 0.2);
+  c.quadraticCurveTo(x - hw * 1.08, hip - k * 0.02, x - hw * 1.02, hip + k * 0.03);
+  c.lineTo(x + hw * 1.02, hip + k * 0.03);
+  c.quadraticCurveTo(x + hw * 1.08, hip - k * 0.02, x + wa, sh + k * 0.2);
+  c.quadraticCurveTo(x + shw * 0.86, sh + k * 0.12, x + shw * 1.0, sy0 + hr * 1.6);
+  c.quadraticCurveTo(x + shw * 1.08, sy0 + hr * 0.7, x + shw * 0.9, sy0 + hr * 0.35);
+  c.quadraticCurveTo(x + shw * 0.55, sy0 - hr * 0.05, x + nk, sy0 - hr * 0.2);
+  c.closePath(); c.fill();
+  // neck + head
+  c.fillRect(x - hr * 0.35, hy + hr * 0.6, hr * 0.7, hr * 1.2);
+  c.beginPath(); c.ellipse(x, hy, hr * 0.88, hr, 0, 0, 7); c.fill();
+  if (o.bun) { c.beginPath(); c.arc(x - hr * 0.7 * (o.face || 1), hy + hr * 0.1, hr * 0.42, 0, 7); c.fill(); }
+  if (o.pallu) { c.beginPath(); c.moveTo(x - hr, hy - hr * 0.2); c.quadraticCurveTo(x, hy - hr * 1.35, x + hr, hy - hr * 0.2); c.lineTo(x + shw * 1.1, sh + k * 0.2); c.lineTo(x - shw * 1.1, sh + k * 0.2); c.closePath(); c.fill(); }
+  if (o.helmet) { c.fillStyle = o.helmet; c.beginPath(); c.ellipse(x, hy - hr * 0.25, hr * 1.08, hr * 0.85, 0, Math.PI, 0); c.fill(); c.fillRect(x - hr * 1.3, hy - hr * 0.3, hr * 2.6, hr * 0.22); c.fillStyle = col; }
+  // arms
+  c.lineWidth = k * 0.046; const ax = shw * 0.93, ay = sh - hr * 0.05;
+  const arm = (side, mode) => { const sx = x + side * ax; c.beginPath(); c.moveTo(sx, ay); if (mode === 'ear') { c.lineTo(sx + side * k * 0.06, ay + k * 0.14); c.lineTo(x + side * hr * 0.95, hy + hr * 0.2); } else if (mode === 'phone') { c.lineTo(sx + side * k * 0.03, ay + k * 0.17); c.lineTo(x + side * k * 0.02, ay + k * 0.12); } else if (mode && mode.to) { c.quadraticCurveTo(sx + side * k * 0.05, ay + k * 0.15, mode.to[0], mode.to[1]); } else if (mode === 'up') { c.lineTo(sx + side * k * 0.08, ay - k * 0.12); c.lineTo(sx + side * k * 0.05, ay - k * 0.28); } else { c.quadraticCurveTo(sx + side * k * 0.045, ay + k * 0.16, sx + side * k * 0.035, hip + k * 0.0); } c.stroke(); };
+  arm(-1, o.armL); arm(1, o.armR);
+  c.restore();
+  return { headX: x, headY: hy, hr, sh, hip };
+}
+function rimLight(c, fn, col, dx, dy, blur = 0) { // draw silhouette offset in rim colour, then silhouette on top
+  c.save(); if (blur) c.filter = `blur(${blur}px)`; fn(col, dx, dy); c.restore(); fn(null, 0, 0);
+}
+
+// ---------- phone device ----------
+function phone(c, cx, cy, w, h, rot, screen, o = {}) {
+  c.save(); c.translate(cx, cy); c.rotate(rot || 0);
+  c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
+  rr(c, -w / 2, -h / 2, w, h, w * 0.12); c.fillStyle = '#0b0c10'; c.fill(); c.shadowColor = 'transparent';
+  c.strokeStyle = 'rgba(160,170,190,0.35)'; c.lineWidth = 3; c.stroke();
+  const m = w * 0.035, sw = w - 2 * m, sh = h - 2 * m;
+  c.save(); rr(c, -sw / 2, -sh / 2, sw, sh, w * 0.095); c.clip(); c.translate(-sw / 2, -sh / 2); screen(c, sw, sh); c.restore();
+  c.fillStyle = '#000'; rr(c, -w * 0.12, -h / 2 + m + 14, w * 0.24, 26, 13); c.fill();
+  // glass reflection
+  const g = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.45, 'rgba(255,255,255,0.0)'); g.addColorStop(1, 'rgba(255,255,255,0.04)'); c.fillStyle = g; rr(c, -sw / 2, -sh / 2, sw, sh, w * 0.095); c.fill();
+  if (o.drops) { const r = rnd(9); for (let i = 0; i < o.drops; i++) { const x = (r() - 0.5) * sw, y = (r() - 0.5) * sh, s = 4 + r() * 12; c.fillStyle = 'rgba(255,255,255,0.10)'; c.beginPath(); c.ellipse(x, y, s * 0.8, s, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,0.25)'; c.beginPath(); c.arc(x - s * 0.25, y - s * 0.35, s * 0.25, 0, 7); c.fill(); } }
+  c.restore();
+}
+function hand(c, cx, cy, w, h, rot, skin = '#2a1c16') { c.save(); c.translate(cx, cy); c.rotate(rot || 0); c.fillStyle = skin; c.beginPath(); c.moveTo(-w * 0.62, h * 0.05); c.quadraticCurveTo(-w * 0.75, h * 0.45, -w * 0.4, h * 0.75); c.lineTo(-w * 0.3, h * 1.4); c.lineTo(w * 0.55, h * 1.4); c.lineTo(w * 0.62, h * 0.55); c.quadraticCurveTo(w * 0.72, h * 0.3, w * 0.55, h * 0.15); c.lineTo(w * 0.5, h * 0.32); c.lineTo(-w * 0.5, h * 0.4); c.closePath(); c.fill(); for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(w * 0.53, -h * 0.05 + i * h * 0.12, w * 0.07, h * 0.055, 0, 0, 7); c.fill(); } c.beginPath(); c.ellipse(-w * 0.53, h * 0.1, w * 0.08, h * 0.12, 0.3, 0, 7); c.fill(); c.restore(); }
+function statusBar(c, w, col = '#fff') { text(c, '९:४१', 40, 46, F(600, 26), col, 'left'); c.fillStyle = col; for (let i = 0; i < 4; i++) c.fillRect(w - 130 + i * 9, 40 - i * 6, 6, 6 + i * 6); rr(c, w - 80, 26, 46, 22, 5); c.strokeStyle = col; c.lineWidth = 2; c.stroke(); c.fillRect(w - 76, 30, 30, 14); }
+function appHeader(c, w, title = 'AIEC Elevator OS') { c.fillStyle = '#0f2a3d'; c.fillRect(0, 0, w, 150); statusBar(c, w); rr(c, 34, 78, 52, 52, 12); c.fillStyle = '#ffb02e'; c.fill(); text(c, '७', 60, 118, F(700, 34), '#0f2a3d'); text(c, title, 104, 116, F(600, 32), '#fff', 'left'); }
+function qr(c, x, y, s, seed = 4) { const n = 25, cs = s / n, r = rnd(seed); c.fillStyle = '#fff'; c.fillRect(x - cs, y - cs, s + 2 * cs, s + 2 * cs); c.fillStyle = '#111'; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const inF = (a, b) => i >= a && i < a + 7 && j >= b && j < b + 7; if (inF(0, 0) || inF(0, 18) || inF(18, 0)) continue; if (r() < 0.5) c.fillRect(x + i * cs, y + j * cs, cs + 0.5, cs + 0.5); } const fp = (a, b) => { c.fillRect(x + a * cs, y + b * cs, 7 * cs, 7 * cs); c.fillStyle = '#fff'; c.fillRect(x + (a + 1) * cs, y + (b + 1) * cs, 5 * cs, 5 * cs); c.fillStyle = '#111'; c.fillRect(x + (a + 2) * cs, y + (b + 2) * cs, 3 * cs, 3 * cs); }; fp(0, 0); fp(18, 0); fp(0, 18); }
+function speakerWave(c, x, y, t, on, col = '#5fd3c6') { for (let i = 0; i < 5; i++) { const hgt = on ? 8 + 22 * Math.abs(Math.sin(t * 9 + i * 1.3)) : 6; c.fillStyle = col; rr(c, x + i * 12, y - hgt / 2, 7, hgt, 3.5); c.fill(); } }
+function lockIcon(c, x, y, s, closed, col) { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = s * 0.14; c.beginPath(); const lift = closed ? 0 : s * 0.25; c.arc(x, y - s * 0.15 - lift, s * 0.3, Math.PI, 0); c.lineTo(x + s * 0.3, y - lift + (closed ? 0 : -s * 0.05)); c.moveTo(x - s * 0.3, y - s * 0.15 - lift); c.lineTo(x - s * 0.3, y); c.stroke(); rr(c, x - s * 0.45, y - s * 0.05, s * 0.9, s * 0.7, s * 0.1); c.fill(); c.restore(); }
+
+// ---------- lift door ----------
+function steel(c, x, y, w, h, tone = 1) { const g = c.createLinearGradient(x, 0, x + w, 0); for (let i = 0; i <= 10; i++) { const v = (110 + 50 * Math.sin(i * 1.7) + 20 * (i % 2)) * tone; g.addColorStop(i / 10, `rgb(${v * 0.92},${v * 0.96},${v})`); } c.fillStyle = g; c.fillRect(x, y, w, h); c.save(); c.globalAlpha = 0.08; c.strokeStyle = '#fff'; c.lineWidth = 1; for (let i = 0; i < w; i += 3) { c.beginPath(); c.moveTo(x + i, y); c.lineTo(x + i, y + h); c.stroke(); } c.restore(); }
+
+// ================= SHOTS =================
+const SHOTS = {};
+SHOTS.black = () => { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); };
+
+function nightStreet(c, t, T, o = {}) {
+  const fl = flash(T);
+  c.fillStyle = vgrad(c, 0, H, [[0, `rgb(${8 + fl * 120},${14 + fl * 130},${26 + fl * 150})`], [0.6, '#0a1420'], [1, '#05080c']]); c.fillRect(0, 0, W, H);
+  skyline(c, 700, 0, 160, 360, `rgba(${12 + fl * 60},${18 + fl * 60},${28 + fl * 70},1)`, 21, 0.08, '255,190,110', 120, 260);
+  // old 4 storey building
+  const bx = 640, bw = 760, top = 230, base = 860;
+  c.fillStyle = vgrad(c, top, base, [[0, `rgb(${46 + fl * 90},${52 + fl * 90},${58 + fl * 90})`], [1, '#1c2228']]); c.fillRect(bx, top, bw, base - top);
+  const sr = rnd(31); c.save(); c.globalAlpha = 0.35; for (let i = 0; i < 40; i++) { c.fillStyle = 'rgba(0,0,0,0.5)'; const sx = bx + sr() * bw; c.fillRect(sx, top + sr() * 300, 3 + sr() * 6, 60 + sr() * 240); } c.restore();
+  c.fillStyle = '#12171c'; for (let f = 1; f < 4; f++) c.fillRect(bx - 12, top + f * 150 - 8, bw + 24, 14);
+  const late = o.late ? ramp(t, 2, 4) : 0;
+  windows(c, bx + 20, top + 20, bw - 40, 450, 3, 6, 7, 0.45 - late * 0.25, '255,190,105', 'rgba(8,10,14,0.95)', 0.5, 0.55);
+  // entrance + lift door
+  c.fillStyle = '#0c1014'; c.fillRect(bx + 290, 700, 180, 160); c.fillStyle = '#2b2f33'; c.fillRect(bx + 280, 690, 200, 14);
+  steel(c, bx + 305, 715, 150, 145, 0.35);
+  c.fillStyle = '#000'; c.fillRect(bx + 360, 715, 38, 145); // half-open gap
+  glow(c, bx + 380, 730, 30, 'rgba(255,60,40,0.5)', 0.6 + 0.4 * Math.sin(t * 3));
+  // street lamp
+  const lx = 330; c.strokeStyle = '#0d1116'; c.lineWidth = 12; c.beginPath(); c.moveTo(lx, 900); c.lineTo(lx, 380); c.quadraticCurveTo(lx, 340, lx + 70, 345); c.stroke();
+  c.fillStyle = '#ffcf7a'; c.beginPath(); c.ellipse(lx + 80, 352, 28, 9, 0, 0, 7); c.fill();
+  c.save(); c.globalCompositeOperation = 'lighter'; const cone = c.createLinearGradient(0, 355, 0, 900); cone.addColorStop(0, 'rgba(255,190,90,0.35)'); cone.addColorStop(1, 'rgba(255,170,70,0.02)'); c.fillStyle = cone; c.beginPath(); c.moveTo(lx + 60, 356); c.lineTo(lx + 100, 356); c.lineTo(lx + 330, 900); c.lineTo(lx - 170, 900); c.closePath(); c.fill(); c.restore();
+  glow(c, lx + 80, 352, 220, 'rgba(255,180,90,0.45)');
+  // ground and puddle reflection
+  c.fillStyle = vgrad(c, 860, H, [[0, '#0b0f14'], [1, '#040608']]); c.fillRect(0, 860, W, H - 860);
+  c.save(); c.globalAlpha = 0.28; c.translate(0, 1720); c.scale(1, -1); c.beginPath(); c.rect(0, 0, W, 860); c.clip();
+  c.fillStyle = '#222'; c.fillRect(bx, top, bw, base - top); windows(c, bx + 20, top + 20, bw - 40, 450, 3, 6, 7, 0.45 - late * 0.25, '255,190,105', 'rgba(0,0,0,0)', 0.5, 0.55); glow(c, lx + 80, 352, 220, 'rgba(255,180,90,0.6)'); c.restore();
+  c.save(); c.strokeStyle = 'rgba(255,200,130,0.10)'; c.lineWidth = 2; const pr = rnd(8); for (let i = 0; i < 26; i++) { const px = pr() * W, py = 880 + pr() * 180, ph = (t * 1.3 + pr()) % 1; c.globalAlpha = 1 - ph; c.beginPath(); c.ellipse(px, py, 6 + ph * 40, 2 + ph * 10, 0, 0, 7); c.stroke(); } c.restore();
+  rain(c, T, 700, '190,205,230', 0.32);
+  if (fl > 0) { c.fillStyle = `rgba(200,215,255,${fl * 0.18})`; c.fillRect(0, 0, W, H); }
+}
+SHOTS.rain_building = (seg, t, d, T) => { const z = 1 + 0.06 * t / d; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2 - t * 4); nightStreet(ctx, t, T, seg.params); ctx.restore(); };
+
+SHOTS.tarun_phone = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = vgrad(c, 0, H, [[0, '#06101a'], [1, '#020407']]); c.fillRect(0, 0, W, H);
+  bokeh(c, T, 26, ['255,180,90', '255,140,60', '120,170,255'], 4, 30, 110, [0.15, 0.75], 0.32);
+  rain(c, T, 300, '200,210,230', 0.18, 0.1, 0.7);
+  const sway = Math.sin(t * 2.2) * 8, x = 1060 + sway, y = 1250;
+  // face glow from phone
+  c.save(); c.filter='blur(8px)'; c.globalCompositeOperation='lighter'; person(c, x-10, y-6, 1150, { color: 'rgba(255,165,80,0.55)', armR: 'ear' }); c.restore(); person(c, x, y, 1150, { color: '#05070b', armR: 'ear' });
+  glow(c, x + 70, 470, 180, 'rgba(120,180,255,0.35)', 0.8 + 0.2 * Math.sin(t * 20));
+  // rim light from lamp behind-left
+  c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,170,80,0.55)'; c.lineWidth = 5; c.filter = 'blur(2px)'; c.beginPath(); c.ellipse(x, 1250 - 1150 + 78, 69, 78, 0, Math.PI * 0.75, Math.PI * 1.45); c.stroke(); c.beginPath(); c.moveTo(x - 155, 1250 - 1150 + 175); c.quadraticCurveTo(x - 160, 450, x - 120, 700); c.stroke(); c.restore();
+  rain(c, T + 3, 160, '220,225,240', 0.4, 0.1, 1.3);
+};
+
+function callScreen(c, w, h, t, mode, name, T) {
+  const ans = mode === 'answered'; const endT = 7.2;
+  c.fillStyle = vgrad(c, 0, h, [[0, ans ? '#0c2a25' : '#141b2b'], [1, '#05070c']]); c.fillRect(0, 0, w, h); statusBar(c, w);
+  const ended = !ans && t > endT;
+  text(c, ended ? 'कॉल संपला' : ans ? 'कनेक्टेड' : 'कॉल करत आहे…', w / 2, 230, F(400, 34), ended ? '#ff6b6b' : '#9fb3c8');
+  text(c, name, w / 2, 310, F(600, 56), '#fff');
+  text(c, ans ? '१८००-२००-७७७' : '०२०-२४४५ ३३१०', w / 2, 360, F(400, 30), '#8a9bb0');
+  const cy = h * 0.47; c.save();
+  if (!ended) for (let i = 0; i < 3; i++) { const ph = ((t * 0.7 + i / 3) % 1); c.strokeStyle = ans ? `rgba(80,220,170,${1 - ph})` : `rgba(140,170,255,${1 - ph})`; c.lineWidth = 3; c.beginPath(); c.arc(w / 2, cy, 90 + ph * 150, 0, 7); c.stroke(); }
+  c.restore(); c.fillStyle = ans ? '#1f6f5c' : '#2a3550'; c.beginPath(); c.arc(w / 2, cy, 90, 0, 7); c.fill();
+  text(c, ans ? 'ब' : 'ल', w / 2, cy + 30, F(600, 80), '#fff');
+  if (ans) { const s = Math.floor(t); text(c, `००:${['००', '०१', '०२', '०३', '०४', '०५', '०६', '०७', '०८', '०९', '१०', '११', '१२'][Math.min(12, s)]}`, w / 2, cy + 200, F(400, 40), '#8fe3c8'); for (let i = 0; i < 24; i++) { const hh = 6 + 40 * Math.abs(Math.sin(T * 7 + i * 0.6)) * (0.4 + 0.6 * Math.sin(i * 0.4)); c.fillStyle = '#4fd1a5'; rr(c, w / 2 - 190 + i * 16, cy + 270 - hh / 2, 9, hh, 4); c.fill(); } }
+  else if (ended) { text(c, 'उत्तर नाही', w / 2, cy + 200, F(600, 44), '#ff6b6b'); }
+  else { text(c, 'रिंग वाजत आहे…', w / 2, cy + 200, F(400, 36), '#9fb3c8', 'center', 0.6 + 0.4 * Math.sin(t * 6)); }
+  c.fillStyle = '#e5484d'; c.beginPath(); c.arc(w / 2, h - 170, 64, 0, 7); c.fill(); c.save(); c.translate(w / 2, h - 170); c.rotate(2.35); c.fillStyle = '#fff'; rr(c, -34, -12, 68, 24, 12); c.fill(); c.restore();
+}
+SHOTS.phone_call = (seg, t, d, T) => {
+  const c = ctx, ans = seg.params.mode === 'answered';
+  c.fillStyle = '#04060a'; c.fillRect(0, 0, W, H);
+  if (!ans) { bokeh(c, T, 22, ['255,180,90', '255,150,70'], 12, 40, 140, [0.1, 0.9], 0.22); rain(c, T, 250, '200,210,230', 0.15, 0.12, 0.6); }
+  else { bokeh(c, T, 18, ['255,60,50', '120,150,255'], 22, 50, 140, [0.1, 0.9], 0.18); }
+  const shake = ans ? 3 : 2; const sx = Math.sin(T * 13) * shake, sy = Math.cos(T * 11) * shake;
+  const z = 1 + 0.08 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  glow(c, W / 2, H / 2, 600, ans ? 'rgba(80,220,170,0.12)' : 'rgba(120,150,255,0.12)');
+  phone(c, W / 2 + sx, H / 2 + 40 + sy, 470, 960, -0.04, (cc, w, h) => callScreen(cc, w, h, t, seg.params.mode, seg.params.name, T), { drops: ans ? 0 : 26 });
+  hand(c, W / 2 + sx, H / 2 + 330 + sy, 470, 300, -0.04, '#1b120e');
+  c.restore();
+};
+
+SHOTS.young_tech = (seg, t, d, T) => {
+  const c = ctx, fl = flash(T);
+  c.fillStyle = vgrad(c, 0, H, [[0, '#0a141f'], [1, '#03060a']]); c.fillRect(0, 0, W, H);
+  // lift lobby wall
+  c.fillStyle = '#161c22'; c.fillRect(0, 120, W, 760);
+  steel(c, 760, 220, 400, 640, 0.32); c.fillStyle = '#05070a'; c.fillRect(950, 220, 20, 640);
+  c.fillStyle = '#0d1014'; c.fillRect(740, 200, 440, 24); c.fillRect(740, 220, 22, 660); c.fillRect(1158, 220, 22, 660);
+  c.fillStyle = '#120808'; rr(c, 1210, 480, 50, 110, 8); c.fill(); glow(c, 1235, 510, 40, 'rgba(255,80,60,0.5)', 0.5 + 0.5 * Math.sin(t * 2));
+  c.fillStyle = '#1e1a10'; c.fillRect(890, 150, 140, 46); text(c, '- -', 960, 186, F(700, 34), '#ff5040', 'center', 0.4 + 0.3 * Math.sin(t * 5));
+  c.fillStyle = vgrad(c, 860, H, [[0, '#0e1318'], [1, '#05070a']]); c.fillRect(0, 860, W, H);
+  const x = 600 + t * 6; person(c, x, 1120, 900, { color: '#030406', armR: { to: [x + 90, 760] }, helmet: '#c88a1d' });
+  c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(1500, 0, 600, 0); g.addColorStop(0, 'rgba(90,130,200,0.22)'); g.addColorStop(1, 'rgba(90,130,200,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+  text(c, 'तेव्हा तो एका मोठ्या कंपनीचा तरुण तंत्रज्ञ होता.', 1560, 300, F(300, 34), '#c9d4e2', 'center', ramp(t, 1.2, 2.6) * (1 - ramp(t, d - 1.2, d - 0.3)));
+  if (fl > 0) { c.fillStyle = `rgba(200,215,255,${fl * 0.12})`; c.fillRect(0, 0, W, H); }
+};
+
+SHOTS.title = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+  // floor indicator counting to 7
+  const n = Math.min(7, 1 + Math.floor(t / 0.32)); const digs = '०१२३४५६७';
+  c.fillStyle = '#0b0b0b'; rr(c, W / 2 - 70, 230, 140, 120, 14); c.fill(); c.strokeStyle = '#222'; c.lineWidth = 2; c.stroke();
+  text(c, digs[n], W / 2, 322, F(700, 92), '#ff3b2f', 'center', 0.85); glow(c, W / 2, 290, 120, 'rgba(255,50,30,0.35)');
+  text(c, n < 7 ? '▲' : '●', W / 2 + 100, 310, F(400, 28), '#ff3b2f', 'center', n < 7 ? 0.8 : 0.4);
+  const a = ramp(t, 2.3, 3.6); const sweep = ramp(t, 2.3, 4.6);
+  c.save(); c.globalAlpha = a; c.font = F(700, 190, 'serif'); c.textAlign = 'center'; c.fillStyle = '#e9e2d0'; c.shadowColor = 'rgba(255,190,120,0.55)'; c.shadowBlur = 50; c.fillText('सातवा मजला', W / 2, 610); c.shadowBlur = 0;
+  c.globalCompositeOperation = 'source-atop'; const g = c.createLinearGradient(W * (sweep * 1.6 - 0.4), 0, W * (sweep * 1.6 - 0.1), 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,240,200,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 380, W, 300); c.restore();
+  c.fillStyle = `rgba(200,170,110,${a * 0.7})`; c.fillRect(W / 2 - 300 * eOut((t - 3) / 1.5), 668, 600 * eOut((t - 3) / 1.5), 2);
+  text(c, 'लिफ्ट बसवणं सोपं असतं.', W / 2, 750, F(300, 44), '#cfc6b4', 'center', ramp(t, 4.2, 5.2));
+  text(c, 'माणसांवर विश्वास बसवणं अवघड.', W / 2, 812, F(300, 44), '#cfc6b4', 'center', ramp(t, 5.0, 6.0));
+  particles(c, T, 60, '255,210,150', 17, 1.6, 8);
+};
+
+SHOTS.office = (seg, t, d, T) => {
+  const c = ctx; const z = 1 + 0.04 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  c.fillStyle = vgrad(c, 0, H, [[0, '#3a2f25'], [1, '#18120d']]); c.fillRect(0, 0, W, H);
+  // window with blinds and cranes
+  const wx = 980, wy = 150, ww = 820, wh = 560;
+  c.fillStyle = vgrad(c, wy, wy + wh, [[0, '#f3d6a5'], [1, '#d99a5c']]); c.fillRect(wx, wy, ww, wh);
+  c.save(); c.beginPath(); c.rect(wx, wy, ww, wh); c.clip(); skyline(c, wy + wh, 0, 120, 330, 'rgba(150,100,70,0.6)', 44, 0, '', 60, 160); crane(c, wx + 220, wy + wh, 420, 380, 'rgba(110,70,45,0.8)', 7); crane(c, wx + 640, wy + wh, 360, 260, 'rgba(110,70,45,0.7)', 6); c.restore();
+  c.fillStyle = 'rgba(40,28,18,0.55)'; for (let y = wy; y < wy + wh; y += 26) c.fillRect(wx, y, ww, 9);
+  c.fillStyle = '#20170f'; c.fillRect(wx - 20, wy - 20, ww + 40, 20); c.fillRect(wx - 20, wy + wh, ww + 40, 24); c.fillRect(wx + ww / 2 - 8, wy, 16, wh);
+  // light shafts
+  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.18; for (let i = 0; i < 6; i++) { c.fillStyle = 'rgba(255,200,130,0.5)'; c.beginPath(); c.moveTo(wx + i * 140, wy + 40); c.lineTo(wx + i * 140 + 60, wy + 40); c.lineTo(wx + i * 140 - 500, H); c.lineTo(wx + i * 140 - 640, H); c.closePath(); c.fill(); } c.restore();
+  particles(c, T, 80, '255,220,170', 41, 1.8, 6);
+  // desk & papers
+  c.fillStyle = '#2a1d13'; c.fillRect(0, 760, W, 320); c.fillStyle = '#3b2a1c'; c.fillRect(0, 750, W, 18);
+  const pr = rnd(5); for (let s = 0; s < 4; s++) { const px = 120 + s * 170, ph = 40 + pr() * 90; for (let k = 0; k < ph / 6; k++) { c.fillStyle = k % 2 ? '#e9e2d2' : '#d8cfbb'; c.fillRect(px + pr() * 8, 750 - k * 6, 130, 5); } }
+  // saheb silhouette seated, white hair rim
+  const sx = 760; person(c, sx, 1180, 760, { color: '#0d0907', armL: { to: [sx - 40, 820] }, armR: { to: [sx + 140, 830] } });
+  c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,235,210,0.7)'; c.lineWidth = 7; c.filter = 'blur(2px)'; c.beginPath(); c.ellipse(sx, 1180 - 760 + 52, 46, 52, 0, -Math.PI * 0.95, -Math.PI * 0.05); c.stroke(); c.restore();
+  // phone on desk w/ notifications
+  phone(c, 1130, 880, 190, 360, -0.35, (cc, w, h) => { cc.fillStyle = '#0b141a'; cc.fillRect(0, 0, w, h); cc.fillStyle = '#1f2c34'; cc.fillRect(0, 0, w, 40); }, {});
+  const pings = [0.8, 1.3, 1.7, 2.4, 2.7, 3.5, 4.4, 5.1, 6.2, 7.0, 8.1, 9.3];
+  const names = ['साइट टीम – हिंजवडी', 'राजू पवार', 'बिल्डर्स ग्रुप', 'कावेरी सप्लाय', 'सर्व्हिस कॉल्स', 'विक्री टीम', 'पेमेंट्स', 'QC ग्रुप', 'बाणेर साइट', 'तक्रारी', 'वाकड प्रकल्प', 'ऑफिस'];
+  const msgs = ['काम झालं, पैसे पाठवा', 'फोटो पाठवतो…', 'भाव कधी?', 'माल निघाला का?', 'लिफ्ट बंद आहे!', 'सूट मिळेल का?', 'स्क्रीनशॉट पाठवला', 'उद्या तपासणी', 'कुणी फोन उचलत नाही', 'तीन तक्रारी', 'पेमेंट बाकी', 'मीटिंग ४ वाजता'];
+  let shown = 0; pings.forEach((p, i) => { if (t > p) shown = i + 1; });
+  for (let i = Math.max(0, shown - 5); i < shown; i++) { const age = t - pings[i]; const slot = shown - 1 - i; const y = 210 + slot * 104; const a = eOut(age / 0.35); c.save(); c.globalAlpha = a * (slot > 3 ? 0.5 : 0.95); c.translate(60 + (1 - a) * -60, y); rr(c, 0, 0, 560, 88, 18); c.fillStyle = 'rgba(18,30,36,0.92)'; c.fill(); c.fillStyle = '#25d366'; c.beginPath(); c.arc(44, 44, 24, 0, 7); c.fill(); text(c, names[i], 84, 38, F(600, 26), '#e8f0f2', 'left'); text(c, msgs[i], 84, 72, F(400, 24), '#a9bcc4', 'left'); c.restore(); }
+  text(c, `${['', '१', '२', '३', '४', '५', '६', '७', '८', '९', '१०', '११', '१२', '१३', '१४'][Math.min(14, shown + 2)]} ग्रुप`, 1130, 720, F(700, 30), '#25d366', 'center', shown ? 0.9 : 0);
+  // Sunita enters
+  const se = ramp(t, segLine(seg, 1) - 1.2, segLine(seg, 1)); if (se > 0) { person(c, lerp(2050, 1720, se), 1240, 820, { color: '#0a0705', female: true, bun: true, face: -1 }); }
+  c.restore();
+};
+
+SHOTS.saheb_window = (seg, t, d, T) => {
+  const c = ctx; const z = 1.02 + 0.05 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  c.fillStyle = vgrad(c, 0, H, [[0, '#f0b678'], [0.55, '#e08a4a'], [1, '#6b3b22']]); c.fillRect(0, 0, W, H);
+  glow(c, 1300, 520, 500, 'rgba(255,230,170,0.8)'); c.fillStyle = '#fff3d6'; c.beginPath(); c.arc(1300, 520, 70, 0, 7); c.fill();
+  skyline(c, 820, 0, 180, 420, 'rgba(120,64,40,0.55)', 77, 0, '', 80, 200); skyline(c, 860, 0, 100, 300, 'rgba(80,40,26,0.85)', 78, 0, '', 70, 170);
+  crane(c, 520, 860, 520, 420, 'rgba(60,30,18,0.95)', 9); crane(c, 1500, 860, 460, 330, 'rgba(60,30,18,0.9)', 8);
+  // unfinished buildings with "future lift" glow
+  [[330, 8], [1100, 10], [1700, 7]].forEach(([x, f], i) => { c.fillStyle = 'rgba(50,26,16,0.95)'; c.fillRect(x, 860 - f * 48, 130, f * 48); c.fillStyle = 'rgba(255,190,90,0.0)'; const gl = 0.35 + 0.25 * Math.sin(T * 1.5 + i); c.fillStyle = `rgba(255,200,110,${gl})`; c.fillRect(x + 55, 860 - f * 48 + 10, 20, f * 48 - 10); });
+  particles(c, T, 70, '255,220,160', 9, 2, 10);
+  // window frame
+  c.fillStyle = '#140b06'; c.fillRect(0, 0, W, 110); c.fillRect(0, 860, W, 220); c.fillRect(0, 0, 170, H); c.fillRect(W - 170, 0, 170, H); c.fillRect(W / 2 - 10, 0, 20, 870);
+  // saheb from behind, white hair rim
+  const x = 760; person(c, x, 1320, 1080, { color: '#0c0705' });
+  c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,240,220,0.85)'; c.lineWidth = 9; c.filter = 'blur(3px)'; c.beginPath(); c.ellipse(x, 1320 - 1080 + 73, 64, 73, 0, -Math.PI * 0.9, -Math.PI * 0.1); c.stroke(); c.strokeStyle = 'rgba(255,190,120,0.5)'; c.lineWidth = 6; c.beginPath(); c.moveTo(x + 146, 1320 - 1080 + 170); c.quadraticCurveTo(x + 150, 600, x + 110, 900); c.stroke(); c.restore();
+  c.restore();
+};
+
+SHOTS.four_locks = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = vgrad(c, 0, H, [[0, '#2e241b'], [1, '#15100b']]); c.fillRect(0, 0, W, H);
+  const pr = rnd(3); c.save(); c.globalAlpha = 0.25; for (let i = 0; i < 300; i++) { c.fillStyle = pr() < 0.5 ? '#000' : '#4a3a2a'; c.fillRect(pr() * W, pr() * H, 2, 2); } c.restore();
+  const z = 1 + 0.05 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.rotate(-0.015); c.translate(-W / 2, -H / 2);
+  c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 40; c.shadowOffsetY = 18; c.fillStyle = '#efe5cf'; c.fillRect(470, 150, 980, 790); c.shadowColor = 'transparent';
+  c.fillStyle = 'rgba(160,120,70,0.25)'; c.fillRect(870, 130, 180, 46);
+  c.strokeStyle = 'rgba(80,110,160,0.25)'; c.lineWidth = 2; for (let y = 300; y < 920; y += 62) { c.beginPath(); c.moveTo(500, y); c.lineTo(1420, y); c.stroke(); }
+  text(c, 'चार कुलपं', W / 2, 270, F(400, 78, 'tiro'), '#1d2a44', 'center', ramp(t, segLine(seg, 0) - 0.3, segLine(seg, 0) + 0.4));
+  const rules = ['पैसे आले नाहीत, तर माल निघणार नाही.', 'पुरावा नाही, तर पगार नाही.', 'आमच्या मागून कुणीही ग्राहक पळवणार नाही.', 'परवाना नाही, तर लिफ्ट सुरू नाही.'];
+  rules.forEach((r, i) => { const st = segLine(seg, i + 1) - 0.2; const a = ramp(t, st, st + 0.6); const y = 400 + i * 130; c.save(); c.beginPath(); c.rect(560, y - 70, 1000 * ramp(t, st, st + 1.4), 100); c.clip(); text(c, `${'१२३४'[i]}.  ${r}`, 640, y, F(400, 46, 'tiro'), '#1d2a44', 'left'); c.restore(); lockIcon(c, 585, y - 14, 52, t > st + 0.9, a > 0 ? `rgba(160,40,30,${a})` : 'rgba(0,0,0,0)'); });
+  c.restore();
+  glow(ctx, 300, 200, 700, 'rgba(255,190,120,0.12)');
+};
+
+SHOTS.chapter = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); const a = ramp(t, 0.15, 0.8) * (1 - ramp(t, d - 0.7, d - 0.1));
+  text(c, seg.params.n, W / 2, 470, F(400, 38), '#b49a6a', 'center', a);
+  c.fillStyle = `rgba(180,154,106,${a})`; const lw = 360 * eOut((t - 0.2) / 1.2); c.fillRect(W / 2 - lw / 2, 500, lw, 2);
+  c.save(); c.globalAlpha = a; c.font = F(700, 110, 'serif'); c.textAlign = 'center'; c.fillStyle = '#eee5d2'; c.shadowColor = 'rgba(255,200,130,0.35)'; c.shadowBlur = 30; c.fillText(seg.params.t, W / 2, 640); c.restore();
+};
+
+SHOTS.road = (seg, t, d, T) => {
+  const c = ctx; const z = 1 + 0.05 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  c.fillStyle = vgrad(c, 0, H, [[0, '#d9b98d'], [0.5, '#e9c89a'], [1, '#a87e55']]); c.fillRect(0, 0, W, H);
+  glow(c, 400, 260, 600, 'rgba(255,240,200,0.7)');
+  skyline(c, 640, 0, 120, 300, 'rgba(160,120,85,0.45)', 52, 0, '', 80, 200);
+  crane(c, 300, 650, 480, 380, 'rgba(110,80,55,0.6)', 7); crane(c, 1650, 650, 520, 300, 'rgba(110,80,55,0.55)', 7);
+  // seven storey unfinished building
+  const bx = 980, bw = 520, fh = 62, base = 650; for (let f = 0; f < 7; f++) { const y = base - (f + 1) * fh; c.fillStyle = 'rgba(120,98,80,0.95)'; c.fillRect(bx, y + fh - 10, bw, 10); for (let k = 0; k <= 5; k++) c.fillRect(bx + k * (bw - 14) / 5, y, 14, fh); if (f < 4) { c.fillStyle = 'rgba(150,125,100,0.8)'; c.fillRect(bx + 14, y + 6, bw - 28, fh - 16); } }
+  c.strokeStyle = 'rgba(90,60,40,0.9)'; c.lineWidth = 3; for (let k = 0; k < 16; k++) { c.beginPath(); c.moveTo(bx + 10 + k * 33, base - 7 * fh); c.lineTo(bx + 14 + k * 33, base - 7 * fh - 50); c.stroke(); }
+  c.fillStyle = 'rgba(60,40,28,0.5)'; c.fillRect(bx + 230, base - 7 * fh, 60, 7 * fh); // lift shaft
+  // road
+  c.fillStyle = vgrad(c, 650, H, [[0, '#8f6c4a'], [1, '#5a4130']]); c.beginPath(); c.moveTo(0, H); c.lineTo(820, 650); c.lineTo(900, 650); c.lineTo(W, H); c.closePath(); c.fill();
+  c.fillStyle = vgrad(c, 650, H, [[0, '#a5835f'], [1, '#6e523b']]); c.fillRect(0, 650, 820 - 0, 0);
+  // bike + rider decelerating from left
+  const p = eOut(t / 3.2); const bxp = lerp(-300, 640, p), by = 960;
+  c.save(); c.translate(bxp, by); const cc = '#1a120c'; c.fillStyle = cc; c.strokeStyle = cc; c.lineWidth = 10;
+  c.beginPath(); c.arc(-120, 0, 62, 0, 7); c.stroke(); c.beginPath(); c.arc(140, 0, 62, 0, 7); c.stroke();
+  c.beginPath(); c.moveTo(-120, 0); c.lineTo(-30, -80); c.lineTo(90, -80); c.lineTo(140, 0); c.stroke(); c.fillRect(-60, -120, 140, 46); c.beginPath(); c.moveTo(90, -80); c.lineTo(120, -150); c.lineTo(80, -160); c.stroke();
+  c.restore(); person(c, bxp - 10, by - 10, 330, { color: '#1a120c', armR: { to: [bxp + 90, by - 190] }, helmet: '#20160f', stride: 0.3 });
+  // dust
+  c.save(); for (let i = 0; i < 40; i++) { const r = rnd(i + 3); const age = (t * 0.6 + r()) % 1; c.fillStyle = `rgba(210,180,140,${0.25 * (1 - age) * (1 - p * 0.7)})`; c.beginPath(); c.arc(bxp - 200 - age * 300 + r() * 60, by - 20 - age * 90 * r(), 20 + age * 70, 0, 7); c.fill(); } c.restore();
+  particles(c, T, 90, '255,235,200', 19, 2.2, 20);
+  c.fillStyle = 'rgba(230,190,140,0.15)'; c.fillRect(0, 0, W, H);
+  c.restore();
+};
+
+// app screens -------------------------------------------------
+function appBg(c, T, kind) {
+  if (kind === 'day') { c.fillStyle = vgrad(c, 0, H, [[0, '#cfa77a'], [1, '#6e5038']]); c.fillRect(0, 0, W, H); c.save(); c.filter = 'blur(18px)'; skyline(c, 760, 0, 150, 420, 'rgba(120,90,65,0.6)', 52, 0, '', 80, 200); crane(c, 1600, 760, 560, 300, 'rgba(100,70,50,0.6)', 10); c.restore(); particles(c, T, 60, '255,235,200', 19, 2.5, 14); }
+  else if (kind === 'night') { c.fillStyle = vgrad(c, 0, H, [[0, '#0c1520'], [1, '#04070b']]); c.fillRect(0, 0, W, H); bokeh(c, T, 26, ['255,190,110', '110,150,230'], 31, 30, 120, [0.1, 0.9], 0.22); }
+  else { c.fillStyle = vgrad(c, 0, H, [[0, '#0e1116'], [1, '#05060a']]); c.fillRect(0, 0, W, H); bokeh(c, T, 20, ['255,60,40', '255,220,180'], 61, 40, 140, [0.1, 0.9], 0.15); }
+}
+SHOTS.app = (seg, t, d, T) => {
+  const c = ctx, s = seg.params.screen;
+  appBg(c, T, s === 'safety' || s === 'camera' ? 'day' : s === 'masked' ? 'night' : 'dark');
+  const z = 1 + 0.035 * t / d, sx = Math.sin(T * 0.9) * 6, sy = Math.cos(T * 0.7) * 5;
+  c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  const px = W / 2 + 0 + sx, py = H / 2 + 60 + sy, pw = 500, ph = 1020;
+  phone(c, px, py, pw, ph, 0.03, (cc, w, h) => APPS[s](cc, w, h, t, seg, T));
+  hand(c, px, py + 340, pw, 300, 0.03, s === 'safety' || s === 'camera' ? '#4a2f22' : '#1f150f');
+  // side captions
+  const cap = { safety: ['सुरक्षा आधी', 'गाडी चालू असताना लीड घेता येत नाही'], camera: ['फोटोच पुरावा', 'गॅलरीतला जुना फोटो चालत नाही'], masked: ['ग्राहकाचा नंबर संरक्षित', 'बाहेरच्यांना नंबर दिसत नाही'], qr: ['लिफ्ट QR', 'लॉगिन नाही · थेट मदत'] }[s];
+  if (cap) { const a = ramp(t, 0.8, 1.6) * (1 - ramp(t, d - 0.8, d - 0.2)); c.fillStyle = `rgba(255,176,46,${a})`; c.fillRect(1320, 470, 4, 110); text(c, cap[0], 1350, 515, F(600, 44), '#fff', 'left', a); text(c, cap[1], 1350, 565, F(300, 30), '#d8dde4', 'left', a); }
+  c.restore();
+};
+const APPS = {};
+APPS.safety = (c, w, h, t, seg, T) => {
+  c.fillStyle = '#f4f1ea'; c.fillRect(0, 0, w, h); appHeader(c, w);
+  const a = ramp(t, 0.2, 0.7); c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 40);
+  rr(c, 30, 220, w - 60, 520, 28); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#e4ddcf'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#ffb02e'; c.beginPath(); c.moveTo(w / 2, 270); c.lineTo(w / 2 + 70, 300); c.lineTo(w / 2 + 60, 390); c.quadraticCurveTo(w / 2, 440, w / 2, 440); c.quadraticCurveTo(w / 2, 440, w / 2 - 60, 390); c.lineTo(w / 2 - 70, 300); c.closePath(); c.fill(); text(c, '✓', w / 2, 385, F(700, 70), '#fff');
+  c.font = F(600, 38); wrap(c, 'तुम्ही सुरक्षित जागी थांबला आहात का?', w - 120).forEach((l, i) => text(c, l, w / 2, 520 + i * 50, F(600, 38), '#1b2733'));
+  speakerWave(c, w / 2 - 30, 660, T, speaking(seg, t) && t < segLineEnd(seg, 0));
+  const tap = segLine(seg, 1) + 0.6; const pressed = t > tap;
+  rr(c, 40, 790, w - 80, 110, 24); c.fillStyle = pressed ? '#1f8a5b' : '#2aa36d'; c.fill(); text(c, pressed ? '✓  हो, गाडी थांबवली' : 'हो, थांबलो आहे', w / 2, 862, F(600, 38), '#fff');
+  rr(c, 40, 920, w - 80, 100, 24); c.fillStyle = '#e9e4da'; c.fill(); text(c, 'नाही', w / 2, 985, F(600, 36), '#5a6470');
+  if (t > tap - 0.3 && t < tap + 0.5) { const k = (t - tap + 0.3) / 0.8; c.fillStyle = `rgba(255,255,255,${0.6 * (1 - k)})`; c.beginPath(); c.arc(w / 2, 845, 30 + 80 * k, 0, 7); c.fill(); }
+  c.restore();
+};
+APPS.camera = (c, w, h, t, seg, T) => {
+  c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
+  c.save(); c.beginPath(); c.rect(0, 120, w, h - 420); c.clip(); c.fillStyle = vgrad(c, 120, h - 300, [[0, '#d8b88e'], [1, '#9c7a58']]); c.fillRect(0, 120, w, h - 420);
+  const shots = [0, 1.2, 3.0]; let k = 0; shots.forEach((s, i) => { if (t > s) k = i; });
+  c.save(); c.translate(w / 2, 450); c.scale(1 + k * 0.25, 1 + k * 0.25); for (let f = 0; f < 7; f++) { c.fillStyle = 'rgba(110,90,72,1)'; c.fillRect(-150, 200 - f * 50, 300, 8); for (let q = 0; q <= 4; q++) c.fillRect(-150 + q * 72, 160 - f * 50, 10, 48); } c.fillStyle = 'rgba(60,40,28,0.6)'; c.fillRect(-20, -150, 40, 350); c.restore();
+  c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2; [[w / 3, 120, w / 3, h - 300], [2 * w / 3, 120, 2 * w / 3, h - 300]].forEach(([a, b, x2, y2]) => { c.beginPath(); c.moveTo(a, b); c.lineTo(x2, y2); c.stroke(); });
+  // stamp strip
+  c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(0, h - 380, w, 80); text(c, '२९ नोव्हें · १०:४२ · हिंजवडी, पुणे', 20, h - 348, F(600, 24), '#ffd27a', 'left'); text(c, 'रमेश जाधव · कुमार हाइट्स, बी विंग', 20, h - 314, F(400, 22), '#fff', 'left');
+  c.restore();
+  statusBar(c, w); text(c, 'ॲप कॅमेरा', w / 2, 100, F(600, 28), '#fff');
+  // flash
+  shots.slice(1).forEach(s => { if (t > s && t < s + 0.25) { c.fillStyle = `rgba(255,255,255,${1 - (t - s) / 0.25})`; c.fillRect(0, 0, w, h); } });
+  // bottom: thumbnails, shutter, gallery disabled
+  c.fillStyle = '#000'; c.fillRect(0, h - 300, w, 300);
+  c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.arc(w / 2, h - 170, 62, 0, 7); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(w / 2, h - 170, 50, 0, 7); c.fill();
+  for (let i = 0; i <= k && i < 3; i++) { rr(c, 30 + i * 34, h - 205, 70, 70, 10); c.fillStyle = '#b08d66'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); }
+  c.save(); c.globalAlpha = 0.5; rr(c, w - 120, h - 210, 84, 84, 14); c.strokeStyle = '#888'; c.lineWidth = 3; c.stroke(); c.beginPath(); c.moveTo(w - 125, h - 120); c.lineTo(w - 30, h - 215); c.strokeStyle = '#ff5a5a'; c.lineWidth = 5; c.stroke(); c.restore(); text(c, 'गॅलरी बंद', w - 78, h - 90, F(400, 20), '#ff8a8a');
+  text(c, `${['०', '१', '२', '३'][k + 1]} / ३ फोटो`, w / 2, h - 50, F(600, 26), '#ffd27a');
+};
+APPS.masked = (c, w, h, t, seg, T) => {
+  c.fillStyle = '#0f1720'; c.fillRect(0, 0, w, h); appHeader(c, w, 'माझी कामं');
+  rr(c, 30, 190, w - 60, 400, 26); c.fillStyle = '#17222e'; c.fill();
+  text(c, 'कुमार बिल्डर्स', 70, 260, F(600, 40), '#fff', 'left'); text(c, 'कुमार हाइट्स · बी विंग · ७ मजले', 70, 305, F(400, 26), '#8ea2b8', 'left');
+  rr(c, 60, 340, w - 120, 90, 18); c.fillStyle = '#0d141c'; c.fill(); lockIcon(c, 110, 395, 44, true, '#ffb02e');
+  text(c, '+91 ••••• •••••', 160, 405, F(600, 36), '#c9d4e2', 'left');
+  text(c, 'ग्राहकाचा नंबर संरक्षित', w / 2, 480, F(400, 26), '#ffb02e'); text(c, 'चॅटमध्येही लपवला जातो', w / 2, 525, F(300, 24), '#8ea2b8');
+  const p = ramp(t, segLine(seg, 1), segLine(seg, 1) + 0.8);
+  c.save(); c.globalAlpha = p; c.translate(0, (1 - p) * 40);
+  rr(c, 30, 630, w - 60, 200, 26); c.fillStyle = '#123326'; c.fill(); text(c, 'माझे तारे', 70, 690, F(400, 28), '#9fd9bf', 'left'); text(c, '★ ४.८', 70, 760, F(700, 60), '#ffd166', 'left'); text(c, '४२ कामं · ० तक्रारी', w - 70, 690, F(400, 26), '#9fd9bf', 'right');
+  rr(c, 30, 850, w - 60, 140, 26); c.fillStyle = '#1d2a3a'; c.fill(); text(c, 'रविवारी तुम्हाला', 70, 905, F(400, 28), '#c9d4e2', 'left'); text(c, '₹ ४,८५० मिळतील', 70, 960, F(700, 44), '#fff', 'left');
+  c.restore();
+};
+APPS.qr = (c, w, h, t, seg, T) => {
+  const open = 1.2; if (t < open) {
+    c.fillStyle = '#2a2f36'; c.fillRect(0, 0, w, h); steel(c, 0, 0, w, h, 0.35); c.fillStyle = 'rgba(0,0,0,0.45)'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#f2f2f2'; rr(c, w / 2 - 170, h / 2 - 230, 340, 440, 16); c.fill(); qr(c, w / 2 - 120, h / 2 - 190, 240, 4); text(c, 'अडकलात? स्कॅन करा', w / 2, h / 2 + 130, F(600, 28), '#c0261d');
+    const sc = (t * 1.6) % 1; c.fillStyle = 'rgba(60,255,160,0.7)'; c.fillRect(w / 2 - 150, h / 2 - 200 + sc * 270, 300, 4);
+    c.strokeStyle = '#3cffa0'; c.lineWidth = 6; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const x = w / 2 + a * 160, y = h / 2 - 70 + b * 160; c.beginPath(); c.moveTo(x, y - b * 50); c.lineTo(x, y); c.lineTo(x - a * 50, y); c.stroke(); });
+    statusBar(c, w); return;
+  }
+  c.fillStyle = '#fff6f4'; c.fillRect(0, 0, w, h); statusBar(c, w, '#222');
+  text(c, 'कुमार हाइट्स · विंग बी · लिफ्ट १', w / 2, 120, F(600, 28), '#5b2a26');
+  const press = 3.8; const pr = t > press; const pulse = pr ? 0 : 0.5 + 0.5 * Math.sin(t * 6);
+  c.save(); c.shadowColor = `rgba(229,40,30,${0.4 + 0.4 * pulse})`; c.shadowBlur = 40 + 30 * pulse; rr(c, 30, 170, w - 60, 420, 34); c.fillStyle = pr ? '#a81a12' : '#e1251b'; c.fill(); c.restore();
+  text(c, 'कोणी अडकलं आहे', w / 2, 330, F(700, 52), '#fff'); text(c, '— आधी फोन करा —', w / 2, 400, F(600, 40), '#ffe1dc');
+  c.save(); c.translate(w / 2, 500); c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 44, 0, 7); c.fill(); c.rotate(2.35); c.fillStyle = '#e1251b'; rr(c, -24, -9, 48, 18, 9); c.fill(); c.restore();
+  if (pr) text(c, 'फोन लागतोय…', w / 2, 570, F(600, 26), '#fff', 'center', 0.6 + 0.4 * Math.sin(t * 8));
+  rr(c, 30, 620, w - 60, 110, 22); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#f0c9c4'; c.lineWidth = 2; c.stroke(); text(c, 'बचाव पथक · १८००-२००-७७७', w / 2, 690, F(600, 30), '#7a1d16');
+  rr(c, 30, 750, w - 60, 110, 22); c.fillStyle = '#fff'; c.fill(); c.stroke(); text(c, 'आपत्कालीन · ११२', w / 2, 820, F(700, 34), '#7a1d16');
+  rr(c, 30, 880, w - 60, 90, 22); c.fillStyle = '#2b3440'; c.fill(); text(c, 'आत्ताच ऑफिसला कळवा', w / 2, 938, F(600, 30), '#fff');
+  if (t > press - 0.35 && t < press + 0.6) { const k = (t - press + 0.35) / 0.95; c.fillStyle = `rgba(255,255,255,${0.7 * (1 - k)})`; c.beginPath(); c.arc(w / 2, 430, 30 + 120 * k, 0, 7); c.fill(); }
+};
+
+SHOTS.meena = (seg, t, d, T) => {
+  const c = ctx, st = seg.params.stage; c.fillStyle = vgrad(c, 0, H, [[0, '#1c2430'], [1, '#0a0e14']]); c.fillRect(0, 0, W, H);
+  const z = 1 + 0.03 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  glow(c, 1100, 450, 700, 'rgba(120,170,255,0.12)');
+  // monitor with bank statement
+  const mx = 700, my = 170, mw = 960, mh = 600; c.fillStyle = '#0b0d11'; rr(c, mx - 20, my - 20, mw + 40, mh + 40, 18); c.fill(); c.fillStyle = '#f6f7f9'; c.fillRect(mx, my, mw, mh);
+  c.fillStyle = '#123a63'; c.fillRect(mx, my, mw, 70); text(c, 'बँक स्टेटमेंट · AIEC चालू खाते', mx + 30, my + 46, F(600, 30), '#fff', 'left');
+  const rows = [['२८ नोव्हें', 'शहा कन्स्ट्रक्शन', '₹ २,४०,०००'], ['२८ नोव्हें', 'देशमुख सोसायटी', '₹ ८५,०००'], ['२९ नोव्हें', 'पाटील रेसिडेन्सी', '₹ १,१०,०००']];
+  const newRow = st === 1 ? ramp(t, 1.6, 2.4) : 0; const allRows = st === 1 && newRow > 0 ? [['२९ नोव्हें', 'कुमार बिल्डर्स — पहिला हप्ता', '₹ ५,००,०००'], ...rows] : rows;
+  allRows.forEach((r, i) => { const y = my + 130 + i * 80; const isNew = st === 1 && i === 0 && newRow > 0; if (isNew) { c.fillStyle = `rgba(40,180,110,${0.22 * newRow})`; c.fillRect(mx + 10, y - 50, mw - 20, 72); } c.save(); c.globalAlpha = isNew ? newRow : 1; text(c, r[0], mx + 40, y, F(400, 28), '#4a5563', 'left'); text(c, r[1], mx + 250, y, F(isNew ? 700 : 400, 28), '#1c2733', 'left'); text(c, r[2], mx + mw - 40, y, F(600, 28), '#1c2733', 'right'); c.restore(); c.fillStyle = '#e3e6ea'; c.fillRect(mx + 20, y + 24, mw - 40, 2); });
+  if (st === 0) { const a = ramp(t, segLine(seg, 1), segLine(seg, 1) + 0.6); rr(c, mx + 40, my + mh - 150, mw - 80, 100, 16); c.fillStyle = `rgba(220,60,50,${0.12 * a})`; c.fill(); text(c, '“कुमार बिल्डर्स” — नोंद सापडली नाही', mx + mw / 2, my + mh - 88, F(600, 34), '#c0362c', 'center', a); }
+  // phone with screenshot on left
+  phone(c, 400, 610, 340, 680, -0.08, (cc, w, h) => { cc.fillStyle = '#eef2f6'; cc.fillRect(0, 0, w, h); statusBar(cc, w, '#333'); cc.fillStyle = '#1b8a4c'; cc.beginPath(); cc.arc(w / 2, 230, 60, 0, 7); cc.fill(); text(cc, '✓', w / 2, 255, F(700, 70), '#fff'); text(cc, 'पैसे गेले', w / 2, 350, F(600, 36), '#1b2733'); text(cc, '₹ ५,००,०००', w / 2, 420, F(700, 46), '#1b2733'); text(cc, 'कुमार बिल्डर्स → AIEC', w / 2, 470, F(400, 22), '#5a6470'); rr(cc, 30, h - 150, w - 60, 70, 14); cc.fillStyle = 'rgba(255,176,46,0.25)'; cc.fill(); text(cc, 'फक्त स्क्रीनशॉट', w / 2, h - 105, F(600, 26), '#a86a00'); });
+  if (st === 0) { const a = ramp(t, segLine(seg, 1) + 0.3, segLine(seg, 1) + 0.9); c.save(); c.globalAlpha = a; c.strokeStyle = '#e5484d'; c.lineWidth = 10; c.beginPath(); c.moveTo(250, 330); c.lineTo(560, 900); c.stroke(); c.restore(); }
+  // Meena silhouette foreground right
+  person(c, 1760, 1300, 980, { color: '#06080b', female: true, bun: true, face: 1 });
+  c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(140,180,255,0.5)'; c.lineWidth = 6; c.filter = 'blur(2px)'; c.beginPath(); c.ellipse(1760, 1300 - 980 + 66, 58, 66, 0, Math.PI * 0.6, Math.PI * 1.3); c.stroke(); c.restore();
+  // stamp
+  if (st === 1) { const stT = d - 1.6; const k = ramp(t, stT - 0.08, stT + 0.1); if (t > stT - 0.1) { const s = lerp(2.4, 1, eOut((t - stT + 0.1) / 0.2)); c.save(); c.translate(mx + mw / 2, my + mh - 110); c.rotate(-0.12); c.scale(s, s); c.globalAlpha = clamp(k * 1.2); c.strokeStyle = '#1f9d55'; c.lineWidth = 8; rr(c, -230, -64, 460, 128, 16); c.stroke(); text(c, 'सापडलं ✓', 0, 26, F(700, 74), '#1f9d55'); c.restore(); } }
+  c.restore();
+};
+
+SHOTS.raju_home = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = vgrad(c, 0, H, [[0, '#121a1f'], [1, '#07090b']]); c.fillRect(0, 0, W, H);
+  // window with night city
+  c.fillStyle = '#05090f'; c.fillRect(1150, 180, 520, 460); c.save(); c.beginPath(); c.rect(1150, 180, 520, 460); c.clip(); skyline(c, 640, 0, 100, 350, '#0b1119', 61, 0.25, '255,200,120', 40, 110); c.restore(); c.fillStyle = '#0d1115'; c.fillRect(1405, 180, 10, 460); c.fillRect(1140, 170, 540, 14); c.fillRect(1140, 636, 540, 14);
+  // tube light
+  c.fillStyle = '#e8f6ff'; c.fillRect(380, 130, 300, 12); glow(c, 530, 136, 500, 'rgba(160,220,255,0.25)');
+  c.fillStyle = '#0d1013'; c.fillRect(0, 820, W, 260);
+  // bed
+  c.fillStyle = '#1c242b'; c.fillRect(200, 760, 1000, 120);
+  // wife in doorway
+  c.fillStyle = '#20180f'; c.fillRect(110, 300, 240, 520); glow(c, 230, 500, 280, 'rgba(255,170,90,0.25)'); person(c, 230, 820, 470, { color: '#080605', female: true, saree: true, bun: true, face: 1 });
+  // Raju sitting, phone in hand
+  const vib = (t % 1.2) < 0.45 && t < segLine(seg, 0) - 0.2 ? Math.sin(t * 120) * 3 : 0;
+  person(c, 820, 1100, 760, { color: '#040506', armR: { to: [900, 760] }, armL: { to: [880, 790] } });
+  glow(c, 900 + vib, 740, 260, 'rgba(130,190,255,0.45)');
+  phone(c, 905 + vib, 730, 90, 170, -0.3, (cc, w, h) => { cc.fillStyle = '#1b2838'; cc.fillRect(0, 0, w, h); cc.fillStyle = '#2fd16b'; cc.beginPath(); cc.arc(w / 2, h * 0.8, 12, 0, 7); cc.fill(); });
+  // caller id card
+  const a = ramp(t, 0.2, 0.8); c.save(); c.globalAlpha = a; rr(c, 1260, 700, 520, 150, 22); c.fillStyle = 'rgba(14,22,32,0.9)'; c.fill(); text(c, 'अनोळखी नंबर', 1300, 760, F(600, 36), '#fff', 'left'); text(c, '+91 9•••• ••••• · इनकमिंग', 1300, 810, F(400, 26), '#8ea2b8', 'left'); c.restore();
+};
+
+SHOTS.sticker = (seg, t, d, T) => {
+  const c = ctx, night = seg.params.night;
+  if (!night) { steel(c, 0, 0, W, H, 1.05); c.fillStyle = 'rgba(255,240,220,0.08)'; c.fillRect(0, 0, W, H); }
+  else { steel(c, 0, 0, W, H, 0.22); c.fillStyle = 'rgba(0,10,30,0.55)'; c.fillRect(0, 0, W, H); }
+  c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(W / 2 - 6, 0, 12, H);
+  const z = 1 + 0.05 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  const p = night ? 1 : eOut((t - 0.6) / 1.4); const sx = lerp(W + 400, 520, p), sy = 190;
+  c.save(); c.translate(sx, sy); c.rotate(lerp(0.12, -0.02, p)); c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 20; c.fillStyle = '#ffffff'; rr(c, 0, 0, 560, 700, 20); c.fill(); c.shadowColor = 'transparent';
+  c.fillStyle = '#d62218'; rr(c, 0, 0, 560, 110, 20); c.fill(); c.fillRect(0, 60, 560, 50); text(c, 'लिफ्ट अडकली?', 280, 75, F(700, 50), '#fff');
+  qr(c, 150, 150, 260, 4); text(c, 'स्कॅन करा — आधी फोन करा', 280, 470, F(600, 30), '#7a1d16');
+  text(c, 'बचाव पथक: १८००-२००-७७७', 280, 545, F(700, 34), '#1c1c1c'); text(c, 'आपत्कालीन: ११२', 280, 605, F(700, 44), '#d62218'); text(c, 'कुमार हाइट्स · विंग बी · लिफ्ट १', 280, 665, F(400, 24), '#555'); c.restore();
+  if (!night && t < 2.4) { const hx = sx + 280, hy = sy + 720; c.save(); c.globalAlpha = 1 - ramp(t, 1.8, 2.4); hand(c, hx + 120, hy - 120, 320, 230, -0.6, '#3a2519'); c.restore(); }
+  if (!night) { const a = ramp(t, 2.6, 3.4); text(c, '“छत्री पावसाच्या आधी लागते.”', 1420, 560, F(400, 46, 'tiro'), '#20262d', 'center', a * ramp(t, segLine(seg, 2), segLine(seg, 2) + 1)); }
+  c.restore();
+  if (night) { // dark corridor, phone torch beam finds sticker
+    const fl = 0.85 + 0.15 * Math.sin(T * 31) * Math.sin(T * 7);
+    c.save(); c.fillStyle = `rgba(0,0,0,${0.55 * fl})`; c.fillRect(0, 0, W, H); const bx = lerp(1500, 800, eOut(t / 2.2)), by = lerp(800, 540, eOut(t / 2.2));
+    c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(bx, by, 0, bx, by, 520); g.addColorStop(0, 'rgba(255,250,235,0.55)'); g.addColorStop(0.5, 'rgba(255,240,210,0.15)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+    c.save(); c.globalCompositeOperation = 'multiply'; const m = c.createRadialGradient(bx, by, 200, bx, by, 900); m.addColorStop(0, 'rgba(255,255,255,1)'); m.addColorStop(1, 'rgba(10,15,30,1)'); c.fillStyle = m; c.fillRect(0, 0, W, H); c.restore();
+    glow(c, 160, 120, 200, 'rgba(255,60,40,0.4)', 0.5 + 0.5 * Math.sin(T * 4));
+  }
+};
+
+SHOTS.tower = (seg, t, d, T) => {
+  const c = ctx, fl = flash(T); const tilt = ease(t / d) * 140; c.save(); c.translate(0, tilt - 60);
+  c.fillStyle = vgrad(c, -200, H, [[0, `rgb(${10 + fl * 150},${14 + fl * 150},${30 + fl * 170})`], [1, '#05070c']]); c.fillRect(0, -300, W, H + 400);
+  if (fl > 0.5) { c.save(); c.strokeStyle = `rgba(230,235,255,${fl})`; c.lineWidth = 4; c.shadowColor = '#cde'; c.shadowBlur = 30; c.beginPath(); let x = 1500, y = -200; c.moveTo(x, y); const r = rnd(Math.floor(T)); while (y < 300) { x += (r() - 0.5) * 120; y += 40 + r() * 50; c.lineTo(x, y); } c.stroke(); c.restore(); }
+  skyline(c, 1000, 0, 200, 500, '#070a10', 91, 0.12, '255,190,110', 100, 220);
+  const bx = 640, bw = 640, fh = 110, base = 1000, top = base - 7 * fh - 40;
+  c.fillStyle = vgrad(c, top, base, [[0, `rgb(${34 + fl * 100},${40 + fl * 100},${52 + fl * 110})`], [1, '#141a22']]); c.fillRect(bx, top, bw, base - top);
+  text(c, 'कुमार हाइट्स', bx + bw / 2, top + 30, F(700, 26), '#ffd27a', 'center', 0.8);
+  windows(c, bx + 20, top + 40, bw - 40, 7 * fh, 7, 6, 13, 0.4, '255,190,110', 'rgba(8,10,14,0.95)', 0.55, 0.55);
+  // 7th floor highlighted window with two silhouettes
+  const wx = bx + 250, wy = top + 52; c.fillStyle = 'rgba(255,200,120,1)'; c.fillRect(wx, wy, 140, 70); glow(c, wx + 70, wy + 35, 200, 'rgba(255,190,110,0.5)'); person(c, wx + 45, wy + 72, 58, { color: '#2a1a0c', saree: true, bun: true }); person(c, wx + 95, wy + 72, 38, { color: '#2a1a0c', child: true });
+  c.restore();
+  rain(c, T, 800, '190,205,235', 0.35, 0.2, 1.1);
+  if (fl > 0) { c.fillStyle = `rgba(200,215,255,${fl * 0.2})`; c.fillRect(0, 0, W, H); }
+};
+
+function cabin(c, t, T, light, o = {}) {
+  c.fillStyle = '#0a0b0d'; c.fillRect(0, 0, W, H);
+  // walls with perspective
+  const L = 360, R = W - 360, Tp = 150, B = 1000;
+  c.fillStyle = vgrad(c, 0, H, [[0, '#3a3f45'], [1, '#202428']]); c.beginPath(); c.moveTo(0, 0); c.lineTo(L, Tp); c.lineTo(L, B); c.lineTo(0, H); c.fill();
+  c.beginPath(); c.moveTo(W, 0); c.lineTo(R, Tp); c.lineTo(R, B); c.lineTo(W, H); c.fill();
+  steel(c, L, Tp, R - L, B - Tp, 0.7); c.fillStyle = '#2b2b2b'; c.beginPath(); c.moveTo(0, H); c.lineTo(L, B); c.lineTo(R, B); c.lineTo(W, H); c.fill();
+  c.fillStyle = '#dcdcd0'; c.beginPath(); c.moveTo(0, 0); c.lineTo(L, Tp); c.lineTo(R, Tp); c.lineTo(W, 0); c.fill();
+  c.fillStyle = 'rgba(255,255,240,0.95)'; rr(c, 760, 60, 400, 50, 20); c.fill();
+  // handrail
+  c.strokeStyle = '#8a9098'; c.lineWidth = 10; c.beginPath(); c.moveTo(L, 640); c.lineTo(R, 640); c.stroke();
+  // indicator
+  c.fillStyle = '#080808'; rr(c, W / 2 - 90, 190, 180, 100, 10); c.fill();
+  const fl = o.floor || '६'; text(c, fl, W / 2 - 15, 268, F(700, 76), '#ff3b2f', 'center', o.blink ? (Math.sin(T * 8) > 0 ? 0.9 : 0.15) : 0.9); text(c, o.arrow || '▲', W / 2 + 50, 262, F(400, 30), '#ff3b2f', 'center', o.blink ? 0.2 : 0.8);
+  // people
+  person(c, 860, 1010, 640, { color: '#14100c', saree: true, bun: true, pallu: false, armR: { to: [960, 730] } });
+  person(c, 1010, 1010, 400, { color: '#14100c', child: true, armL: { to: [960, 730] } });
+  // light level
+  c.fillStyle = `rgba(0,0,0,${1 - light})`; c.fillRect(0, 0, W, H);
+}
+SHOTS.lift_in = (seg, t, d, T) => {
+  const c = ctx, da = seg.params.dark_at; let light = 1, shake = 0; const fl = Math.sin(T * 50) > 0.3 ? 1 : 0.2;
+  if (t > da - 0.3) { shake = Math.exp(-(t - da + 0.3) * 4) * 18; }
+  if (t > da) light = t < da + 0.6 ? 0.2 + 0.8 * (fl * Math.exp(-(t - da) * 3)) : 0.05;
+  const floor = t < 1.6 ? '५' : '६';
+  c.save(); c.translate(Math.sin(T * 60) * shake, Math.cos(T * 47) * shake); const z = 1 + 0.03 * t / d; c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  cabin(c, t, T, light, { floor, blink: t > da, arrow: t > da ? '■' : '▲' }); c.restore();
+  if (t > da + 0.6) { glow(c, W / 2 - 15, 240, 200, 'rgba(255,40,30,0.25)', Math.sin(T * 8) > 0 ? 1 : 0.2); }
+};
+SHOTS.lift_dark = (seg, t, d, T) => {
+  const c = ctx, calm = seg.params.calm; c.fillStyle = '#020203'; c.fillRect(0, 0, W, H);
+  // thin light from door gap
+  const g = c.createLinearGradient(W / 2 - 60, 0, W / 2 + 60, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, calm ? 'rgba(255,190,120,0.45)' : 'rgba(120,150,220,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(W / 2 - 60, 0, 120, H);
+  const z = 1.05 + 0.06 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  const breathe = Math.sin(t * (calm ? 1.6 : 3.4)) * (calm ? 4 : 7);
+  const rim = calm ? 'rgba(255,190,120,0.75)' : 'rgba(140,170,240,0.6)';
+  const draw = (col, dx, dy) => { person(c, 820 + dx, 1250 + dy, 1100, { color: col || '#020203', saree: true, bun: true, pallu: true, face: -1, armR: { to: [1010 + dx, 820 + dy] } }); person(c, 1140 + dx, 1260 + dy + breathe, 720, { color: col || '#020203', child: true, armL: { to: [1010 + dx, 830 + dy] } }); };
+  c.save(); c.filter = 'blur(6px)'; c.globalCompositeOperation = 'lighter'; draw(rim, 6, -4); c.restore(); draw(null, 0, 0);
+  // clasped hands glow
+  glow(c, 1012, 828, 90, calm ? 'rgba(255,200,140,0.35)' : 'rgba(150,180,255,0.25)');
+  c.restore();
+  if (calm) text(c, '॥ श्री ॥', W / 2, 260, F(400, 40, 'tiro'), '#f3c98a', 'center', 0.25 + 0.2 * Math.sin(t * 2));
+};
+
+SHOTS.callback = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+  const split = ramp(t, 0.2, 1.0);
+  c.save(); c.beginPath(); c.rect(0, 0, W / 2 - 4, H); c.clip(); c.filter = 'grayscale(1) brightness(0.7)'; bokeh(c, T, 14, ['255,190,110'], 3, 30, 120, [0.1, 0.9], 0.2); rain(c, T, 200, '200,210,230', 0.18); phone(c, W / 4, H / 2 + 30, 330, 680, -0.05, (cc, w, h) => callScreen(cc, w, h, 9, 'unanswered', 'लिफ्ट सर्व्हिस', T), { drops: 18 }); c.restore();
+  text(c, 'तेव्हा', W / 4, 200, F(300, 40), '#9aa4ae', 'center', split);
+  c.save(); c.globalAlpha = split; c.beginPath(); c.rect(W / 2 + 4, 0, W / 2, H); c.clip(); bokeh(c, T, 14, ['255,80,60', '120,200,170'], 7, 30, 120, [0.1, 0.9], 0.2); phone(c, 3 * W / 4, H / 2 + 30, 330, 680, 0.05, (cc, w, h) => callScreen(cc, w, h, Math.max(0, t - 1), 'answered', 'बचाव पथक', T)); c.restore();
+  text(c, 'आज', 3 * W / 4, 200, F(600, 40), '#7fe0bd', 'center', split);
+  c.fillStyle = `rgba(255,255,255,${0.25 * split})`; c.fillRect(W / 2 - 1, 140, 2, H - 280);
+};
+
+SHOTS.siren = (seg, t, d, T) => {
+  const c = ctx, ack = segLine(seg, 1) - 0.4; const on = t < ack; const pulse = on ? 0.5 + 0.5 * Math.sin(t * 12) : 0;
+  c.fillStyle = vgrad(c, 0, H, [[0, '#2a1d14'], [1, '#120c08']]); c.fillRect(0, 0, W, H);
+  // table top-down
+  c.fillStyle = '#3c2a1c'; c.fillRect(0, 0, W, H); const pr = rnd(2); c.save(); c.globalAlpha = 0.15; for (let i = 0; i < 30; i++) { c.fillStyle = '#000'; c.fillRect(0, pr() * H, W, 1 + pr() * 3); } c.restore();
+  // plate
+  c.fillStyle = '#d9d4ca'; c.beginPath(); c.arc(420, 420, 230, 0, 7); c.fill(); c.fillStyle = '#c9c2b4'; c.beginPath(); c.arc(420, 420, 170, 0, 7); c.fill(); c.fillStyle = '#c98a35'; c.beginPath(); c.arc(380, 400, 70, 0, 7); c.fill(); c.fillStyle = '#e8e0c8'; c.beginPath(); c.arc(470, 450, 60, 0, 7); c.fill();
+  c.fillStyle = '#9fa6ad'; c.fillRect(700, 260, 16, 340);
+  glow(c, W / 2, H / 2, 900, `rgba(255,40,30,${0.35 * pulse})`);
+  const sh = on ? Math.sin(T * 80) * 4 : 0;
+  phone(c, 1180 + sh, 560, 440, 880, 0.12, (cc, w, h) => {
+    if (on) { cc.fillStyle = `rgb(${170 + 60 * pulse},20,18)`; cc.fillRect(0, 0, w, h); statusBar(cc, w); text(cc, '⚠', w / 2, 260, F(700, 120), '#fff'); text(cc, 'लिफ्ट अडकली', w / 2, 380, F(700, 52), '#fff'); text(cc, 'कुमार हाइट्स, विंग बी', w / 2, 440, F(600, 32), '#ffe1dc'); text(cc, 'व्यक्ती आत', w / 2, 490, F(700, 36), '#fff'); rr(cc, 30, 600, w - 60, 110, 26); cc.fillStyle = '#fff'; cc.fill(); text(cc, 'मी हे हाताळते आहे', w / 2, 670, F(700, 34), '#b3160f'); text(cc, 'उत्तर दिल्याशिवाय सायरन थांबणार नाही', w / 2, 780, F(400, 22), '#ffd0ca'); }
+    else { cc.fillStyle = '#10241c'; cc.fillRect(0, 0, w, h); statusBar(cc, w); text(cc, '✓', w / 2, 260, F(700, 110), '#43d39e'); text(cc, 'सुनीता पाटील', w / 2, 370, F(700, 42), '#fff'); text(cc, 'हाताळत आहेत', w / 2, 420, F(400, 32), '#9fe3c8'); text(cc, 'कुमार हाइट्स · बी विंग', w / 2, 500, F(400, 26), '#8ea2b8'); rr(cc, 30, 580, w - 60, 100, 22); cc.fillStyle = '#1d3a2e'; cc.fill(); text(cc, '📞  राजू पवार — कॉल करत आहे', w / 2, 642, F(600, 26), '#fff'); }
+  });
+  if (t > ack - 0.3 && t < ack + 0.5) { const k = (t - ack + 0.3) / 0.8; c.fillStyle = `rgba(255,255,255,${0.6 * (1 - k)})`; c.beginPath(); c.arc(1170, 690, 30 + 120 * k, 0, 7); c.fill(); }
+  // Sunita's hand reaching
+  const hp = ramp(t, ack - 1.2, ack); if (hp > 0 && t < ack + 1.5) { c.save(); c.globalAlpha = 1 - ramp(t, ack + 0.6, ack + 1.4); hand(c, lerp(1700, 1300, hp), lerp(1100, 840, hp), 260, 200, -0.9, '#4a3022'); c.restore(); }
+};
+
+SHOTS.bike_rain = (seg, t, d, T) => {
+  const c = ctx, fl = flash(T); c.fillStyle = vgrad(c, 0, H, [[0, `rgb(${8 + fl * 120},${12 + fl * 120},${22 + fl * 140})`], [1, '#04060a']]); c.fillRect(0, 0, W, H);
+  // parallax city
+  c.save(); c.translate(-(t * 300) % 800, 0); for (let k = 0; k < 4; k++) { c.save(); c.translate(k * 800, 0); skyline(c, 800, 0, 200, 520, '#080c12', 100 + k % 2, 0.18, '255,190,110', 80, 200); c.restore(); } c.restore();
+  // street lights streaking
+  for (let i = 0; i < 6; i++) { const x = W - ((t * 1400 + i * 420) % (W + 600)); c.strokeStyle = '#0b0e12'; c.lineWidth = 10; c.beginPath(); c.moveTo(x, 860); c.lineTo(x, 380); c.stroke(); glow(c, x + 40, 380, 200, 'rgba(255,180,90,0.5)'); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,180,90,0.12)'; c.fillRect(x - 200, 380, 400, 4); c.restore(); }
+  c.fillStyle = vgrad(c, 860, H, [[0, '#0c1015'], [1, '#030406']]); c.fillRect(0, 860, W, H - 860);
+  for (let i = 0; i < 8; i++) { const x = W - ((t * 1800 + i * 300) % (W + 300)); c.fillStyle = 'rgba(255,220,150,0.5)'; c.fillRect(x, 950, 140, 6); }
+  // rider (raincoat) moving right->stays center w/ bob
+  const bx = 820 + Math.sin(t * 1.1) * 40, by = 900 + Math.sin(t * 14) * 3;
+  c.save(); c.translate(bx, by); c.fillStyle = '#050608'; c.strokeStyle = '#050608'; c.lineWidth = 12;
+  c.beginPath(); c.arc(-140, 0, 70, 0, 7); c.stroke(); c.beginPath(); c.arc(160, 0, 70, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-140, 0); c.lineTo(-40, -90); c.lineTo(100, -90); c.lineTo(160, 0); c.stroke(); c.fillRect(-80, -140, 170, 56); c.beginPath(); c.moveTo(100, -90); c.lineTo(140, -170); c.stroke();
+  c.restore(); person(c, bx - 10, by - 40, 420, { color: '#050608', armR: { to: [bx + 130, by - 205] }, helmet: '#c88a1d', lean: 0.18 });
+  // raincoat flap
+  c.fillStyle = '#050608'; c.beginPath(); c.moveTo(bx - 60, by - 280); c.quadraticCurveTo(bx - 160 - Math.sin(t * 20) * 20, by - 220, bx - 190, by - 150); c.lineTo(bx - 40, by - 170); c.fill();
+  // headlight
+  c.save(); c.globalCompositeOperation = 'lighter'; const hg = c.createLinearGradient(bx + 170, 0, W, 0); hg.addColorStop(0, 'rgba(255,245,220,0.6)'); hg.addColorStop(1, 'rgba(255,245,220,0)'); c.fillStyle = hg; c.beginPath(); c.moveTo(bx + 170, by - 150); c.lineTo(W, by - 330); c.lineTo(W, by + 160); c.closePath(); c.fill(); c.restore(); glow(c, bx + 170, by - 150, 80, 'rgba(255,250,230,0.9)');
+  c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,60,40,0.7)'; c.fillRect(bx - 110, by - 130, 18, 10); c.restore(); glow(c, bx - 100, by - 125, 60, 'rgba(255,50,30,0.5)');
+  rain(c, T, 900, '200,215,240', 0.45, -0.45, 1.4);
+  if (fl > 0) { c.fillStyle = `rgba(200,215,255,${fl * 0.2})`; c.fillRect(0, 0, W, H); }
+};
+
+SHOTS.corridor = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = '#06080c'; c.fillRect(0, 0, W, H);
+  // perspective corridor
+  const vx = W / 2, vy = 520; c.fillStyle = '#10151c'; c.beginPath(); c.moveTo(0, 0); c.lineTo(vx - 200, vy - 200); c.lineTo(vx - 200, vy + 200); c.lineTo(0, H); c.fill(); c.beginPath(); c.moveTo(W, 0); c.lineTo(vx + 200, vy - 200); c.lineTo(vx + 200, vy + 200); c.lineTo(W, H); c.fill(); c.fillStyle = '#0a0d12'; c.fillRect(vx - 200, vy - 200, 400, 400);
+  c.fillStyle = '#0d1116'; c.beginPath(); c.moveTo(0, H); c.lineTo(vx - 200, vy + 200); c.lineTo(vx + 200, vy + 200); c.lineTo(W, H); c.fill();
+  // lift door on left wall
+  c.fillStyle = '#2a3038'; c.beginPath(); c.moveTo(220, 260); c.lineTo(520, 360); c.lineTo(520, 760); c.lineTo(220, 900); c.fill(); c.strokeStyle = '#05070a'; c.lineWidth = 6; c.beginPath(); c.moveTo(370, 310); c.lineTo(370, 830); c.stroke();
+  glow(c, 150, 200, 150, 'rgba(255,60,40,0.5)', 0.5 + 0.5 * Math.sin(T * 4));
+  // torch beams
+  const a = ramp(t, 0.1, 0.9); c.save(); c.globalCompositeOperation = 'lighter';
+  [[1180, 560, -0.25 + Math.sin(T * 1.3) * 0.05], [1420, 600, -0.35 + Math.sin(T * 1.1 + 1) * 0.05]].forEach(([x, y, ang]) => { c.save(); c.translate(x, y); c.rotate(Math.PI + ang); const g = c.createLinearGradient(0, 0, 1000, 0); g.addColorStop(0, `rgba(255,245,220,${0.5 * a})`); g.addColorStop(1, 'rgba(255,245,220,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(0, -8); c.lineTo(1000, -200); c.lineTo(1000, 200); c.lineTo(0, 8); c.fill(); c.restore(); });
+  c.restore();
+  // people: Manisha by door, Raju with helmet, rescuer
+  person(c, 560, 1000, 560, { color: '#030405', female: true, bun: true, face: 1, armL: { to: [470, 640] } });
+  person(c, 1180 + (1 - a) * 160, 1040, 640, { color: '#030405', helmet: '#d79a24', armL: { to: [1130, 700] } });
+  person(c, 1420 + (1 - a) * 200, 1060, 660, { color: '#030405', helmet: '#d64a24', armL: { to: [1370, 720] }, armR: { to: [1500, 860] } });
+  c.fillStyle = '#030405'; c.fillRect(1480, 840, 90, 70);
+  particles(c, T, 50, '255,240,220', 23, 1.4, 4);
+};
+
+SHOTS.door_open = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = '#030405'; c.fillRect(0, 0, W, H);
+  const o = eOut((t - 0.3) / 1.6); const gap = o * 380;
+  // inside cabin lit by torches
+  c.save(); c.beginPath(); c.rect(W / 2 - gap, 120, gap * 2, 860); c.clip(); c.fillStyle = vgrad(c, 120, 980, [[0, '#4a4036'], [1, '#2a241e']]); c.fillRect(0, 0, W, H);
+  glow(c, W / 2, 500, 600, 'rgba(255,220,160,0.6)'); const run = ramp(t, 1.6, 3.2);
+  person(c, W / 2 - 80, 1000, 600, { color: '#120d09', saree: true, bun: true });
+  person(c, W / 2 + 90 + run * 500, 1000, 380, { color: '#120d09', child: true, stride: run > 0 && run < 1 ? Math.sin(t * 14) : 0, armL: 'up', armR: 'up' });
+  c.restore();
+  steel(c, W / 2 - 400 - gap, 120, 400, 860, 0.3); steel(c, W / 2 + gap, 120, 400, 860, 0.3);
+  c.fillStyle = '#0a0c10'; c.fillRect(0, 0, W / 2 - 400 - gap, H); c.fillRect(W / 2 + 400 + gap, 0, W, H); c.fillRect(0, 0, W, 120); c.fillRect(0, 980, W, 100);
+  // light spill
+  c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(0, 980, 0, H); g.addColorStop(0, `rgba(255,210,150,${0.4 * o})`); g.addColorStop(1, 'rgba(255,210,150,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(W / 2 - gap, 980); c.lineTo(W / 2 + gap, 980); c.lineTo(W / 2 + gap * 2.2, H); c.lineTo(W / 2 - gap * 2.2, H); c.fill(); c.restore();
+  // mother silhouette foreground receiving the child
+  person(c, 1500, 1350, 1000, { color: '#010101', female: true, bun: true, face: -1, armL: { to: [1380, 820] } });
+  particles(c, T, 60, '255,230,190', 27, 1.8, 6);
+};
+
+SHOTS.aaji_raju = (seg, t, d, T) => {
+  const c = ctx; const lightsOn = ramp(t, segLine(seg, 2), segLine(seg, 2) + 0.4) * (Math.sin(T * 40) > -0.6 || t > segLine(seg, 2) + 0.6 ? 1 : 0.3);
+  c.fillStyle = vgrad(c, 0, H, [[0, `rgb(${30 + 60 * lightsOn},${26 + 52 * lightsOn},${22 + 40 * lightsOn})`], [1, '#0c0a08']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = `rgba(255,240,210,${0.8 * lightsOn})`; c.fillRect(760, 80, 400, 14); glow(c, 960, 90, 600, `rgba(255,230,180,${0.35 * lightsOn})`);
+  glow(c, 960, 520, 700, 'rgba(255,200,140,0.22)');
+  const z = 1.02 + 0.04 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  const rimA = 'rgba(255,200,140,0.7)';
+  const draw = (col, dx, dy) => { person(c, 620 + dx, 1400 + dy, 1150, { color: col || '#0a0806', saree: true, bun: true, pallu: true, face: -1 }); person(c, 1320 + dx, 1420 + dy, 1250, { color: col || '#0a0806', helmet: col ? col : '#c88a1d' }); };
+  c.save(); c.filter = 'blur(7px)'; c.globalCompositeOperation = 'lighter'; draw(rimA, 0, -6); c.restore(); draw(null, 0, 0);
+  c.restore();
+  // name tag on phone in last line
+  const p = ramp(t, segLine(seg, 3) + 0.6, segLine(seg, 3) + 1.4); if (p > 0) { c.save(); c.globalAlpha = p; rr(c, 1450, 300, 380, 150, 20); c.fillStyle = 'rgba(10,20,26,0.85)'; c.fill(); text(c, 'राजू पवार', 1480, 360, F(700, 40), '#fff', 'left'); text(c, 'श्री लिफ्ट वर्क्स · ★ ४.८', 1480, 410, F(400, 26), '#ffd166', 'left'); c.restore(); }
+};
+
+SHOTS.rooftop = (seg, t, d, T) => {
+  const c = ctx; const z = 1 + 0.05 * t / d; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  c.fillStyle = vgrad(c, 0, H, [[0, '#3b2a4a'], [0.4, '#d9774a'], [0.62, '#ffbf6e'], [1, '#55301f']]); c.fillRect(0, 0, W, H);
+  const sunY = 640 + t * 6; glow(c, 1250, sunY, 600, 'rgba(255,220,150,0.8)'); c.fillStyle = '#fff1cf'; c.beginPath(); c.arc(1250, sunY, 85, 0, 7); c.fill();
+  const lit = ramp(t, 4, d); skyline(c, 760, 0, 160, 420, 'rgba(110,55,40,0.75)', 133, 0.0, '', 60, 160); skyline(c, 820, 0, 100, 380, 'rgba(60,28,20,0.95)', 134, 0.1 + 0.3 * lit, '255,210,130', 70, 170);
+  crane(c, 300, 820, 420, 300, 'rgba(40,18,12,0.95)', 7);
+  // birds
+  for (let i = 0; i < 9; i++) { const bx = (200 + t * 60 + i * 47) % W, by = 260 + Math.sin(i * 1.7) * 60 + Math.sin(t * 2 + i) * 6; c.strokeStyle = '#2a1510'; c.lineWidth = 3; c.beginPath(); c.moveTo(bx - 14, by); c.quadraticCurveTo(bx - 6, by - 8 * Math.abs(Math.sin(t * 6 + i)), bx, by); c.quadraticCurveTo(bx + 6, by - 8 * Math.abs(Math.sin(t * 6 + i)), bx + 14, by); c.stroke(); }
+  // terrace parapet + table + team
+  c.fillStyle = '#1a0d08'; c.fillRect(0, 830, W, 250); c.fillStyle = '#25140c'; c.fillRect(0, 820, W, 20);
+  c.fillStyle = '#0d0604'; c.fillRect(700, 870, 520, 18); c.fillRect(730, 888, 14, 140); c.fillRect(1176, 888, 14, 140);
+  const ppl = [[330, 760, { female: true, bun: true }], [520, 800, {}], [1420, 780, { female: true, bun: true, face: 1 }], [1610, 820, { female: true, face: 1 }]];
+  ppl.forEach(([x, h, o]) => person(c, x, 1200, h, Object.assign({ color: '#0d0604' }, o)));
+  person(c, 960, 1160, 820, { color: '#0d0604', armL: { to: [880, 870] } });
+  c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,230,190,0.8)'; c.lineWidth = 7; c.filter = 'blur(2px)'; c.beginPath(); c.ellipse(960, 1160 - 820 + 55, 49, 56, 0, -Math.PI * 0.95, -Math.PI * 0.05); c.stroke(); c.restore();
+  c.fillStyle = '#e9dcc5'; c.fillRect(870, 850, 22, 22); c.fillRect(1040, 850, 22, 22);
+  for (let i = 0; i < 3; i++) { const ph = (t * 0.4 + i / 3) % 1; c.strokeStyle = `rgba(255,255,255,${0.25 * (1 - ph)})`; c.lineWidth = 3; c.beginPath(); c.moveTo(881, 845 - ph * 60); c.quadraticCurveTo(870 + Math.sin(ph * 6 + t) * 10, 830 - ph * 80, 885, 800 - ph * 90); c.stroke(); }
+  particles(c, T, 50, '255,230,180', 51, 1.8, 6);
+  c.restore();
+};
+
+SHOTS.end_title = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = '#04050a'; c.fillRect(0, 0, W, H);
+  c.save(); c.filter = 'blur(3px)'; bokeh(c, T, 60, ['255,200,120', '255,170,90', '160,190,255'], 81, 6, 30, [0.55, 0.95], 0.35); c.restore();
+  skyline(c, 1000, 0, 150, 420, '#05060b', 141, 0.3 * ramp(t, 0, 4), '255,200,120', 50, 140);
+  const a = ramp(t, 0.8, 2.4); c.save(); c.globalAlpha = a; c.font = F(700, 170, 'serif'); c.textAlign = 'center'; c.fillStyle = '#efe6d2'; c.shadowColor = 'rgba(255,200,130,0.45)'; c.shadowBlur = 40; c.fillText('सातवा मजला', W / 2, 470); c.restore();
+  text(c, 'जिथे कुणीतरी तुमचं नाव लक्षात ठेवतं.', W / 2, 580, F(300, 48), '#d9cdb5', 'center', ramp(t, 2.8, 4.2));
+  text(c, 'ऑल इंडिया एलिव्हेटर्स कंपनी · AIEC', W / 2, 700, F(400, 28), '#9d927c', 'center', ramp(t, 5, 6.2));
+  // lit lift in a building far: 7th floor
+  glow(c, 1450, 760, 40, 'rgba(255,210,140,0.9)', 0.4 + 0.3 * Math.sin(T * 2));
+};
+
+SHOTS.credits = (seg, t, d, T) => {
+  const c = ctx; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+  const lines = [['कलाकार (आवाज)', ''], ['साहेब', 'मालक'], ['रमेश जाधव', 'शोधक'], ['प्रिया कुलकर्णी', 'विक्री'], ['मीना जोशी', 'फायनान्स'], ['विजय शिंदे', 'तपासणी'], ['सुनीता पाटील', 'ॲडमिन'], ['राजू पवार', 'तंत्रज्ञ'], ['कुमार', 'बिल्डर'], ['शारदा आजी आणि चिंटू', 'सातवा मजला'], ['', ''], ['“AIEC Elevator OS” या ॲपवर आधारित काल्पनिक कथा', '']];
+  const y0 = H + 40 - t * 175; lines.forEach(([a, b], i) => { const y = y0 + i * 80; if (!b) text(c, a, W / 2, y, F(i === 0 ? 600 : 300, i === 0 ? 40 : 30), i === 0 ? '#b49a6a' : '#cfc6b4'); else { text(c, a, W / 2 - 30, y, F(600, 34), '#eee', 'right'); text(c, b, W / 2 + 30, y, F(300, 34), '#9d927c', 'left'); } });
+  c.fillStyle = vgrad(c, 0, H, [[0, 'rgba(0,0,0,1)'], [0.2, 'rgba(0,0,0,0)'], [0.8, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,1)']]); c.fillRect(0, 0, W, H);
+};
+
+// ================= POST =================
+let grains = [];
+function makeGrain() { for (let k = 0; k < 6; k++) { const g = document.createElement('canvas'); g.width = 480; g.height = 270; const gc = g.getContext('2d'); const id = gc.createImageData(480, 270); const r = rnd(100 + k); for (let i = 0; i < id.data.length; i += 4) { const v = r() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); grains.push(g); } }
+const HARD = { app: 1, meena: 1 };
+function render(T) {
+  const segs = TL.segments; let seg = segs[segs.length - 1]; for (const s of segs) { if (T >= s.start && T < s.start + s.dur) { seg = s; break; } }
+  const t = T - seg.start, d = seg.dur;
+  ctx.save(); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  (SHOTS[seg.shot] || SHOTS.black)(seg, t, d, T); ctx.restore();
+  ctx.save();
+  // grade: slight teal-orange & contrast vignette
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.05); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.72)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.07; ctx.drawImage(grains[Math.floor(T * 24) % grains.length], 0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  // fades
+  const fi = seg.shot === 'chapter' || seg.shot === 'title' || seg.shot === 'black' ? 0.5 : 0.35;
+  let fade = 0; const prev = segs[seg.i - 1], next = segs[seg.i + 1];
+  if (!(HARD[seg.shot] && prev && HARD[prev.shot])) fade = Math.max(fade, 1 - clamp(t / fi));
+  if (!(HARD[seg.shot] && next && HARD[next.shot])) fade = Math.max(fade, 1 - clamp((d - t) / fi));
+  if (seg.i === 0) fade = Math.max(fade, 1 - clamp(t / 1.5));
+  if (seg.shot === 'credits') fade = Math.max(fade, 1 - clamp((d - t) / 1.5));
+  if (fade > 0) { ctx.fillStyle = `rgba(0,0,0,${ease(fade)})`; ctx.fillRect(0, 0, W, H); }
+  // letterbox
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, BAR); ctx.fillRect(0, H - BAR, W, BAR);
+  // location card
+  if (seg.card) { const ca = ramp(t, 0.5, 1.2) * (1 - ramp(t, 3.4, 4.0)); if (ca > 0) { ctx.globalAlpha = ca; ctx.fillStyle = '#ffb02e'; ctx.fillRect(140, H - BAR - 140, 4, 56); text(ctx, seg.card, 168, H - BAR - 97, F(400, 38), '#f1ead9', 'left', 1); ctx.globalAlpha = 1; } }
+  // subtitles
+  for (const l of seg.lines) { if (T >= l.start - 0.05 && T <= l.end + 0.25) { const a = clamp((T - l.start + 0.05) / 0.15) * clamp((l.end + 0.25 - T) / 0.2); ctx.font = F(500, 40); const ls = wrap(ctx, l.text, 1500); const app = l.who === 'APP'; const base = H - 52 - (ls.length - 1) * 50; ls.forEach((s, i) => { ctx.save(); ctx.globalAlpha = a; ctx.font = F(500, 40); ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineJoin = 'round'; const y = ls.length > 1 ? base + i * 50 : H - 48; ctx.strokeText(s, W / 2, y); ctx.fillStyle = app ? '#8fe3d6' : '#f4efe2'; ctx.fillText(s, W / 2, y); ctx.restore(); }); } }
+  ctx.restore();
+}
+window.setup = async (tl) => { TL = tl; thunderTimes = []; tl.segments.forEach(s => s.sfx.forEach(x => { if (x.name === 'thunder') thunderTimes.push(x.t); })); makeGrain(); await document.fonts.load(F(400, 40)); for (const f of [F(300, 40), F(400, 40), F(600, 40), F(700, 40), F(700, 40, 'serif'), F(400, 40, 'tiro')]) { await document.fonts.load(f, 'सातवा मजला abc'); } await document.fonts.ready; return true; };
+window.render = render;
+</script></body></html>
