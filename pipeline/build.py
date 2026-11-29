@@ -204,6 +204,7 @@ def full():
     fonts = ROOT / "assets/fonts"
     run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", str(B / "video/picture.mp4"), "-i", str(B / "audio/mix.wav"),
          "-vf", f"ass={B / 'subs.ass'}:fontsdir={fonts}", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+         "-maxrate", "6000k", "-bufsize", "12000k",
          "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
          "-movflags", "+faststart", "-shortest", str(FULL)])
 
@@ -234,6 +235,9 @@ def parts(tl):
 
 def main():
     flags = set(sys.argv[1:]) or {"--subs", "--mix", "--full", "--parts"}
+    global FULL
+    if "--out" in sys.argv:
+        FULL = Path(sys.argv[sys.argv.index("--out") + 1]); flags.discard("--out"); flags.discard(str(FULL))
     tl = timeline.build()
     if "--subs" in flags:
         print("subtitle events:", write_subs(tl, B / "subs.ass"))
