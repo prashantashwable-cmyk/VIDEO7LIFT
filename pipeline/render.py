@@ -110,29 +110,43 @@ def resolve_still(key, crop):
     return None, crop
 
 
-def load_still(key, crop, seq):
+try:
+    ANCHOR = json.load(open(ROOT / "script/stills_plan.json")).get("anchor", {})
+except FileNotFoundError:
+    ANCHOR = {}
+
+
+def load_still(key, crop, seq, mv="static"):
+    """Load a still as RGB at width SW. Normally cropped to 9:16 around the
+    still's vertical anchor; tilt shots keep extra height for real camera travel."""
     p, crop = resolve_still(key, crop)
     if p is None:
         return designed(key, seq)
+    real = p.stem
     img = cv2.cvtColor(cv2.imread(str(p)), cv2.COLOR_BGR2RGB)
     h, w = img.shape[:2]
-    # centre-crop to 9:16
-    if w / h > SW / SH:
+    if w / h > SW / SH:                       # too wide: centre-crop width
         nw = int(h * SW / SH); x0 = (w - nw) // 2; img = img[:, x0:x0 + nw]
-    elif w / h < SW / SH:
-        nh = int(w * SH / SW); y0 = (h - nh) // 2; img = img[y0:y0 + nh]
+    elif w / h < SW / SH:                     # too tall: crop height around the anchor
+        nh = int(w * SH / SW)
+        if mv.startswith("tilt") and not crop:
+            nh = min(h, int(nh * 1.45))       # keep extra height for the tilt
+        cyf = ANCHOR.get(real, 0.42)
+        y0 = int(min(max(0, cyf * h - nh / 2), h - nh))
+        img = img[y0:y0 + nh]
     if crop:
         h, w = img.shape[:2]
         cx, cy, cw = crop
-        x0, y0, ww = int(cx * w), int(cy * h), int(cw * w)
-        hh = int(ww * SH / SW)
-        y0 = min(max(0, y0), h - hh); x0 = min(max(0, x0), w - ww)
+        ww = int(cw * w); hh = int(ww * SH / SW)
+        hh = min(hh, h); ww = int(hh * SW / SH)
+        x0 = min(max(0, int(cx * w)), w - ww); y0 = min(max(0, int(cy * h)), h - hh)
         img = img[y0:y0 + hh, x0:x0 + ww]
         img = cv2.resize(img, (SW, SH), interpolation=cv2.INTER_LANCZOS4)
         blur = cv2.GaussianBlur(img, (0, 0), 1.2)
-        img = cv2.addWeighted(img, 1.35, blur, -0.35, 0)  # mild unsharp after upscale
+        img = cv2.addWeighted(img, 1.3, blur, -0.3, 0)  # mild unsharp after upscale
     elif img.shape[1] != SW:
-        img = cv2.resize(img, (SW, SH), interpolation=cv2.INTER_AREA if img.shape[1] > SW else cv2.INTER_LANCZOS4)
+        nh = round(img.shape[0] * SW / img.shape[1])
+        img = cv2.resize(img, (SW, nh), interpolation=cv2.INTER_AREA if img.shape[1] > SW else cv2.INTER_LANCZOS4)
     return img
 
 
@@ -152,12 +166,15 @@ def ease(p):
 
 def warp(src, mv, p, t):
     z0, z1, fx0, fx1, fy0, fy1, hh = MOTIONS.get(mv, MOTIONS["static"])
+    sh_, sw_ = src.shape[:2]
+    if mv.startswith("tilt") and sh_ > sw_ * SH / SW * 1.08:   # tall source: travel, not zoom
+        z0, z1 = 1.02, 1.04 if mv != "tilt_up_long" else 1.0
     e = ease(p)
     z = z0 + (z1 - z0) * e
-    s = (W / SW) * z
-    mdx, mdy = (SW - W / s) / 2, (SH - H / s) / 2
-    cx = SW / 2 + (fx0 + (fx1 - fx0) * e) * mdx
-    cy = SH / 2 + (fy0 + (fy1 - fy0) * e) * mdy
+    s = (W / sw_) * z
+    mdx, mdy = max(0.0, (sw_ - W / s) / 2), max(0.0, (sh_ - H / s) / 2)
+    cx = sw_ / 2 + (fx0 + (fx1 - fx0) * e) * mdx
+    cy = sh_ / 2 + (fy0 + (fy1 - fy0) * e) * mdy
     ang, ox, oy = 0.0, 0.0, 0.0
     if hh:
         ox = 5.0 * (math.sin(2 * math.pi * .37 * t + 1.3) + .6 * math.sin(2 * math.pi * .91 * t + .4) + .25 * math.sin(2 * math.pi * 2.3 * t))
@@ -198,7 +215,7 @@ def fx_assets():
 def shot_assets(sid):
     s = SHOTS[sid]
     if s.get("img"):
-        src = grade(load_still(s["img"], s.get("crop"), s["seq"]), s.get("grade", "day"))
+        src = grade(load_still(s["img"], s.get("crop"), s["seq"], s.get("mv", "static")), s.get("grade", "day"))
         if s.get("bg") == "blur":
             src = (cv2.GaussianBlur(src, (0, 0), 26).astype(np.float32) * 0.55).astype(np.uint8)
     else:

@@ -31,10 +31,19 @@ pipeline/overlays.py     title/act/chapter/location cards, Marathi app-UI cards,
 pipeline/render.py       camera motion over stills, per-act colour grade, rain, light leaks, grain, vignette, dissolves
 pipeline/build.py        ASS subtitles, ducked mix + 2-pass loudnorm, final encode, episode cuts
 pipeline/images.py       prompt expansion, still download/status
+pipeline/ingest_stills.py  user images/collages -> trimmed, 4x-upscaled stills (collage.py, upscale.py)
+pipeline/storyboard.py   one rendered frame per shot -> contact sheets for review
 pipeline/make_film.sh    run everything
 ```
 
-The stills (`assets/frames/<key>.jpg`) come from an image model, Seedream 5.5 at 1152×2048, run through the Vercel AI Gateway. No text is ever requested inside an image; all Marathi text is drawn in post, so it's always correct.
+The stills (`assets/frames/<key>.jpg`) were made in ChatGPT image generation from `script/chatgpt_prompts.md`. They came back as 3 single images plus storyboard collages, and `pipeline/ingest_stills.py` turned them into film stills:
+- it splits each collage into panels (`collage.py`)
+- it trims gutter remnants and baked-in captions
+- it upscales the small panels 4× with Real-ESRGAN general-x4v3 (`upscale.py`, a plain PyTorch port)
+
+`script/stills_source.json` records which panel became which still. Panels that contained text, invented compliance or marketing claims, or off-brand app screens were not used.
+
+Shots without their own still use the closest related image (`script/stills_plan.json` → `fallback`). Each still has a vertical framing anchor (`anchor`), and tilt shots use the full tall image. All Marathi text is drawn in post, so it is always correct.
 
 ## Rebuild
 

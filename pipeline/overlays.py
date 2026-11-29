@@ -177,16 +177,18 @@ def card_act(c, s):
 
 
 def card_chapter(c, s):
-    a = layer(); scrim(a, 0, 820, 0, 190, top_dark=True)
+    """Lower-third chapter card (faces in these stills sit high in the frame)."""
+    a = layer(); scrim(a, 760, 1300, 0, 200)
+    sc = layer(); ImageDraw.Draw(sc).rectangle((0, 1300, W, H), fill=(0, 0, 0, 200)); a.alpha_composite(sc)
     d = ImageDraw.Draw(a)
     x = 92
-    gold_text(a, (x - 6, 250), c["num"], font("serif", 170), glow=True)
-    d.line([(x, 500), (x + 120, 500)], fill=GOLD + (255,), width=4)
-    nm = font("bold", 78)
-    s1 = layer(); ImageDraw.Draw(s1).text((x + 3, 528), c["name"], font=nm, fill=(0, 0, 0, 160))
+    gold_text(a, (x - 4, 868), c["num"], font("serif", 118), glow=True)
+    d.line([(x, 1030), (x + 110, 1030)], fill=GOLD + (255,), width=4)
+    nm = font("bold", 74)
+    s1 = layer(); ImageDraw.Draw(s1).text((x + 3, 1048), c["name"], font=nm, fill=(0, 0, 0, 160))
     a.alpha_composite(s1.filter(ImageFilter.GaussianBlur(6)))
-    d.text((x, 524), c["name"], font=nm, fill=WHITE + (255,))
-    d.text((x, 636), c["role"], font=font("med", 44), fill=GOLD_L + (255,))
+    d.text((x, 1044), c["name"], font=nm, fill=WHITE + (255,))
+    d.text((x, 1146), c["role"], font=font("med", 42), fill=GOLD_L + (255,))
     return [(a, 0.35, 4.4)]
 
 
@@ -268,6 +270,8 @@ def card_safety(c, s):
 
 def card_closing(c, s):
     out = []
+    sc = layer(); scrim(sc, 380, 760, 0, 150); scrim(sc, 760, 1260, 150, 0)
+    out.append((sc, 0.1, None))
     starts = [ln["start"] - s["start"] for ln in s["lines"]]
     f = font("serif", 68)
     y = 640
@@ -282,11 +286,11 @@ def card_closing(c, s):
 
 
 def card_word(c, s):
-    a = layer()
-    f = font("serif", 210)
+    a = layer(); scrim(a, 820, 1500, 0, 210); scrim(a, 1500, H, 210, 230)
+    f = font("serif", 200)
     d = ImageDraw.Draw(a)
     w, h, b = tsize(d, c["text"], f)
-    gold_text(a, ((W - w) // 2 - b[0], 760), c["text"], f)
+    gold_text(a, ((W - w) // 2 - b[0], 1080), c["text"], f)
     return [(a, 0.25, None)]
 
 

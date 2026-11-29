@@ -1013,7 +1013,7 @@
   {
    "id": "s051",
    "seq": "act2",
-   "img": "rain_building_night",
+   "img": "alt_rain_building",
    "bg": "blur",
    "mv": "static",
    "grade": "rain",
@@ -1124,7 +1124,7 @@
   {
    "id": "s057",
    "seq": "act2",
-   "img": "rohit_night_call",
+   "img": "alt_sagar_pump",
    "bg": "blur",
    "mv": "push_slow",
    "grade": "rain",
@@ -1504,7 +1504,7 @@
   {
    "id": "s075",
    "seq": "act3",
-   "img": "sagar_fixing",
+   "img": "alt_nilesh_tablet",
    "bg": "blur",
    "mv": "push_slow",
    "grade": "work",

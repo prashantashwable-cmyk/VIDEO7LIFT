@@ -203,7 +203,7 @@ def full():
     FULL.parent.mkdir(parents=True, exist_ok=True)
     fonts = ROOT / "assets/fonts"
     run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", str(B / "video/picture.mp4"), "-i", str(B / "audio/mix.wav"),
-         "-vf", f"ass={B / 'subs.ass'}:fontsdir={fonts}", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+         "-vf", f"ass={B / 'subs.ass'}:fontsdir={fonts}", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
          "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
          "-movflags", "+faststart", "-shortest", str(FULL)])
 
@@ -226,7 +226,7 @@ def parts(tl):
               "[intro][ia][main][ma]concat=n=2:v=1:a=1[v][aud]").format(a=a, b=b, a2=a + 0.1, fo=b - a - 0.8)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(FULL), "-loop", "1", "-t", "2.8", "-i", str(card),
              "-i", str(B / "audio/sting.wav"), "-filter_complex", fc, "-map", "[v]", "-map", "[aud]",
-             "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "4500k", "-bufsize", "9000k",
+             "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "4500k", "-bufsize", "9000k",
              "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-r", "30", str(dst)])
         sz = dst.stat().st_size / 1e6
         print(f"part {p['n']}: {b - a + 2.8:.1f}s, {sz:.1f} MB")
