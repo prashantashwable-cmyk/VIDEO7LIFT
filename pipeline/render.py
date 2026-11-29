@@ -54,21 +54,66 @@ def grade(img, name):
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
-def placeholder(key, seq):
-    """Stand-in frame used only when a still has not been generated yet."""
+PALETTE = {  # designed-background colours per sequence (top, bottom, light)
+    "cold": ((22, 30, 48), (196, 128, 70), (255, 200, 140)), "title": ((6, 8, 14), (40, 34, 30), (255, 210, 150)),
+    "act1": ((18, 26, 40), (120, 96, 70), (255, 214, 160)), "ten": ((14, 22, 36), (70, 80, 96), (230, 210, 170)),
+    "act2": ((6, 12, 22), (30, 52, 70), (150, 200, 230)), "act3": ((20, 18, 22), (150, 104, 60), (255, 200, 130)),
+    "epi": ((24, 30, 40), (210, 160, 96), (255, 226, 170)), "end": ((6, 8, 14), (20, 22, 30), (200, 180, 140)),
+}
+
+
+def designed(key, seq):
+    """Cinematic stand-in when no still exists: graded gradient, bokeh and light shafts."""
     rng = np.random.default_rng(abs(hash(key)) % 2 ** 32)
-    c1, c2 = rng.integers(30, 120, 3), rng.integers(80, 200, 3)
-    t = np.linspace(0, 1, SH, dtype=np.float32)[:, None, None]
-    img = (c1 * (1 - t) + c2 * t) * np.ones((1, SW, 1), np.float32)
-    img = img.astype(np.uint8).copy()
-    cv2.putText(img, key, (60, SH // 2), cv2.FONT_HERSHEY_SIMPLEX, 2.0, (255, 255, 255), 4, cv2.LINE_AA)
-    return img
+    top, bot, light = [np.array(c, np.float32) for c in PALETTE.get(seq, PALETTE["ten"])]
+    t = np.linspace(0, 1, SH, dtype=np.float32)[:, None, None] ** 1.3
+    img = (top * (1 - t) + bot * t) * np.ones((1, SW, 1), np.float32)
+    bok = np.zeros((SH // 4, SW // 4), np.float32)
+    for _ in range(38):
+        x, y = rng.uniform(0, SW // 4), rng.uniform(SH // 8, SH // 4)
+        cv2.circle(bok, (int(x), int(y)), int(rng.uniform(4, 22)), float(rng.uniform(0.15, 0.6)), -1, cv2.LINE_AA)
+    bok = cv2.resize(cv2.GaussianBlur(bok, (0, 0), 2.5), (SW, SH))[..., None]
+    img = img + bok * light * 0.55
+    rays = np.zeros((SH // 4, SW // 4), np.float32)
+    for k in range(5):
+        x0 = rng.uniform(0, SW // 4)
+        pts = np.array([[x0, 0], [x0 + 18, 0], [x0 + 80 + k * 10, SH // 4], [x0 + 40, SH // 4]], np.int32)
+        cv2.fillPoly(rays, [pts], 0.08)
+    rays = cv2.resize(cv2.GaussianBlur(rays, (0, 0), 12), (SW, SH))[..., None]
+    img = img + rays * light
+    return np.clip(img, 0, 255).astype(np.uint8)
+
+
+def placeholder(key, seq):
+    return designed(key, seq)
+
+
+try:
+    PLAN = json.load(open(ROOT / "script/stills_plan.json"))["fallback"]
+except FileNotFoundError:
+    PLAN = {}
+
+
+def resolve_still(key, crop):
+    """Return (path, crop) for a still, following the fallback plan if it is missing."""
+    seen = set()
+    while key and key not in seen:
+        seen.add(key)
+        p = ROOT / "assets/frames" / f"{key}.jpg"
+        if p.exists():
+            return p, crop
+        nxt = PLAN.get(key)
+        if not nxt:
+            return None, crop
+        key, fcrop = nxt
+        crop = crop or fcrop
+    return None, crop
 
 
 def load_still(key, crop, seq):
-    p = ROOT / "assets/frames" / f"{key}.jpg"
-    if not p.exists():
-        return placeholder(key, seq)
+    p, crop = resolve_still(key, crop)
+    if p is None:
+        return designed(key, seq)
     img = cv2.cvtColor(cv2.imread(str(p)), cv2.COLOR_BGR2RGB)
     h, w = img.shape[:2]
     # centre-crop to 9:16
