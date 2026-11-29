@@ -209,32 +209,43 @@ def full():
          "-movflags", "+faststart", "-shortest", str(FULL)])
 
 
-def parts(tl):
+def parts(tl, only=None, src=None):
+    """Cut the episode files from the finished full film (subtitles already burned in)."""
+    src = Path(src or FULL)
     out = ROOT / "output/parts"; out.mkdir(parents=True, exist_ok=True)
     ids = {s["id"]: s for s in tl["shots"]}
     sting()
     for p in tl["parts"]:
+        if only and p["n"] not in only:
+            continue
         a, b = ids[p["from"]]["start"], ids[p["to"]]["end"]
+        d = b - a
         card = B / f"overlays/parts/part_{p['n']}.png"
         dst = out / f"bhag_{p['n']}_9x16.mp4"
-        fc = ("[0:v]trim=start={a}:end={b},setpts=PTS-STARTPTS,fade=t=out:st={fo}:d=0.6[main];"
-              "[0:a]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,afade=t=in:d=0.25,afade=t=out:st={fo}:d=0.8[ma];"
-              "[0:v]trim=start={a}:end={a2},setpts=PTS-STARTPTS,boxblur=30:4,eq=brightness=-0.22,tpad=stop_mode=clone:stop_duration=3,"
-              "trim=duration=2.8,format=rgba[bg];"
+        tmp = dst.with_suffix(".part.mp4")
+        # seek the input to the episode start (no decoding of the earlier film)
+        fc = ("[0:v]split=2[v0][v1];"
+              "[v0]setpts=PTS-STARTPTS,fade=t=out:st={fo}:d=0.6[main];"
+              "[0:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.25,afade=t=out:st={fo}:d=0.8[ma];"
+              "[v1]trim=end=0.1,setpts=PTS-STARTPTS,boxblur=30:4,eq=brightness=-0.22,"
+              "tpad=stop_mode=clone:stop_duration=3,trim=duration=2.8,format=rgba[bg];"
               "[1:v]format=rgba,fade=t=in:st=0:d=0.5:alpha=1,fade=t=out:st=2.2:d=0.6:alpha=1[cd];"
               "[bg][cd]overlay=0:0,fade=t=in:d=0.4,format=yuv420p[intro];"
               "[2:a]atrim=duration=2.8,asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo[ia];"
-              "[intro][ia][main][ma]concat=n=2:v=1:a=1[v][aud]").format(a=a, b=b, a2=a + 0.1, fo=b - a - 0.8)
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(FULL), "-loop", "1", "-t", "2.8", "-i", str(card),
-             "-i", str(B / "audio/sting.wav"), "-filter_complex", fc, "-map", "[v]", "-map", "[aud]",
+              "[intro][ia][main][ma]concat=n=2:v=1:a=1[v][aud]").format(fo=d - 0.8)
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", str(src),
+             "-loop", "1", "-t", "2.8", "-i", str(card), "-i", str(B / "audio/sting.wav"),
+             "-filter_complex", fc, "-map", "[v]", "-map", "[aud]",
              "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "4500k", "-bufsize", "9000k",
-             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-r", "30", str(dst)])
+             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-r", "30",
+             "-f", "mp4", str(tmp)])
+        tmp.replace(dst)  # only a complete file ever appears under its final name
         sz = dst.stat().st_size / 1e6
-        print(f"part {p['n']}: {b - a + 2.8:.1f}s, {sz:.1f} MB")
+        print(f"part {p['n']}: {d + 2.8:.1f}s, {sz:.1f} MB")
 
 
 def main():
-    flags = set(sys.argv[1:]) or {"--subs", "--mix", "--full", "--parts"}
+    flags = {f for f in sys.argv[1:] if f in ("--subs", "--mix", "--full", "--parts")} or {"--subs", "--mix", "--full", "--parts"}
     global FULL
     if "--out" in sys.argv:
         FULL = Path(sys.argv[sys.argv.index("--out") + 1]); flags.discard("--out"); flags.discard(str(FULL))
@@ -246,7 +257,11 @@ def main():
     if "--full" in flags:
         full()
     if "--parts" in flags:
-        parts(tl)
+        only = None
+        if "--part" in sys.argv:
+            only = {int(x) for x in sys.argv[sys.argv.index("--part") + 1].split(",")}
+        src = sys.argv[sys.argv.index("--src") + 1] if "--src" in sys.argv else None
+        parts(tl, only, src)
 
 
 if __name__ == "__main__":
