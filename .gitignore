@@ -5,5 +5,4 @@ assets/frames/.*.dl
 __pycache__/
 *.pyc
 output/ek_liftchi_goshta_full_9x16.mp4
-output/*_full_*.mp4
 output/parts/*.part.mp4
