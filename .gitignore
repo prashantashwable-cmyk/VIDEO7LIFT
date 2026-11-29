@@ -1,0 +1,5 @@
+build/
+assets/audio/vo/*.wav
+assets/frames/.*.dl
+__pycache__/
+*.pyc
