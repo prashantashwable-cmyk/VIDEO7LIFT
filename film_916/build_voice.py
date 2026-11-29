@@ -10,7 +10,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from script import SEGMENTS, VOICES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "build", "voice")
+# HQ=1: re-synthesise every line at 96 kbps and write build/timeline_hq.json with the SAME timings
+# (so an already-rendered picture stays in sync); build_audio.py then uses TIMELINE=build/timeline_hq.json
+HQ = os.environ.get("HQ") == "1"
+if HQ:
+    import inspect, edge_tts.communicate as _c
+    exec(compile(inspect.getsource(_c).replace("audio-24khz-48kbitrate-mono-mp3", "audio-24khz-96kbitrate-mono-mp3"), _c.__file__, "exec"), _c.__dict__)
+    edge_tts.Communicate = _c.Communicate
+OUT = os.path.join(HERE, "build", "voice96" if HQ else "voice")
 os.makedirs(OUT, exist_ok=True)
 SR = 48000
 PROXY = os.environ.get("HTTPS_PROXY")
@@ -96,6 +103,26 @@ async def main():
     for i in range(0, len(jobs), 8):
         await asyncio.gather(*jobs[i:i + 8])
 
+    if HQ:
+        tl = json.load(open(os.path.join(HERE, "build", "timeline.json"), encoding="utf8"))
+        k = 0
+        for seg in SEGMENTS:
+            for ln in seg.get("lines", []):
+                pass
+        flat = [ln for seg in SEGMENTS for ln in seg.get("lines", [])]
+        tlines = [l for s_ in tl["segments"] for l in s_["lines"]]
+        assert len(flat) == len(tlines)
+        for ln, tlin in zip(flat, tlines):
+            v = VOICES[ln["who"]]
+            x = fx(load(ln["mp3"]), v[3])
+            want = int(round((tlin["end"] - tlin["start"]) * SR))
+            x = np.pad(x, (0, max(0, want - len(x))))[:max(want, len(x)) if len(x) - want < int(0.05 * SR) else want]
+            wpath = ln["mp3"].replace(".mp3", f".{v[3] or 'dry'}.wav")
+            wavfile.write(wpath, SR, (np.clip(x, -1, 1) * 32767).astype(np.int16))
+            tlin["wav"] = wpath
+        json.dump(tl, open(os.path.join(HERE, "build", "timeline_hq.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+        print("HQ voices aligned to existing timeline:", len(flat), "lines")
+        return
     tl = {"segments": []}
     t = 0.0
     for si, seg in enumerate(SEGMENTS):

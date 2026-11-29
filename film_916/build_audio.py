@@ -8,7 +8,7 @@ from scipy.signal import butter, sosfilt, oaconvolve
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 48000
-TL = json.load(open(os.path.join(HERE, "build", "timeline.json"), encoding="utf8"))
+TL = json.load(open(os.path.join(HERE, os.environ.get("TIMELINE", "build/timeline.json")), encoding="utf8"))
 N = int((TL["total"] + 2) * SR)
 rng = np.random.default_rng(7)
 
@@ -393,6 +393,8 @@ for s in TL["segments"]:
         extra = None
         if e["name"] == "siren": extra = min(4.0, s["start"] + s["dur"] - e["t"])
         add(fx, sfx(e["name"], extra), e["t"])
+voice = f32(hp(voice, 75))
+voice = f32(voice + 0.22 * bp(voice, 2500, 6000))  # gentle presence lift for clarity on phone speakers
 voice = reverb(voice, 0.9, 0.07)
 fx = reverb(fx, 1.6, 0.18)
 

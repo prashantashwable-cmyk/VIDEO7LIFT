@@ -1,6 +1,6 @@
 // ===== post: grade, grain, transitions, cards, subtitles =====
 let grains = [];
-function makeGrain() { for (let k = 0; k < 6; k++) { const g = document.createElement('canvas'); g.width = 360; g.height = 640; const gc = g.getContext('2d'); const id = gc.createImageData(360, 640); const r = rnd(100 + k); for (let i = 0; i < id.data.length; i += 4) { const v = r() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); grains.push(g); } }
+function makeGrain() { for (let k = 0; k < 6; k++) { const g = document.createElement('canvas'); const gw = Math.round(360 * S), gh = Math.round(640 * S); g.width = gw; g.height = gh; const gc = g.getContext('2d'); const id = gc.createImageData(gw, gh); const r = rnd(100 + k); for (let i = 0; i < id.data.length; i += 4) { const v = r() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); grains.push(g); } }
 const HARD = { phone: 1, stat: 1, cases: 1, qa: 1 };
 let ACT = [];
 function computeActs() { let a = 'cold'; ACT = TL.segments.map(s => { if (s.shot === 'chapter') a = { '१': 'cold', '२': 'neutral', '३': 'warm', '४': 'warm', '५': 'warm' }[s.params.n] || a; return a; }); }
@@ -22,10 +22,10 @@ function subtitles(seg, T) {
 function render(T) {
   const segs = TL.segments; let seg = segs[segs.length - 1]; for (const s of segs) { if (T >= s.start && T < s.start + s.dur) { seg = s; break; } }
   const t = T - seg.start, d = seg.dur, act = ACT[seg.i];
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.setTransform(S, 0, 0, S, 0, 0);
   ctx.save(); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   (SHOTS[seg.shot] || SHOTS.black)(seg, t, d, T); ctx.restore();
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
   // colour grade per act
   const graded = !['chapter', 'black', 'credits', 'roadmap', 'stat', 'roi', 'cases'].includes(seg.shot);
   if (graded) {

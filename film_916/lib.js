@@ -3,6 +3,14 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const F = (w, s, fam) => `${w} ${s}px ${fam === 'serif' ? 'NotoSL, NotoS' : fam === 'tiro' ? 'TiroL, Tiro' : 'MuktaL, Mukta'}`;
 let TL = null;
+// supersampling: ?s=2 renders 2160x3840 while all drawing stays in 1080x1920 units
+const S = parseFloat(new URLSearchParams(location.search).get('s') || '1');
+cv.width = W * S; cv.height = H * S;
+if (S !== 1) {
+  const P = CanvasRenderingContext2D.prototype;
+  ['shadowBlur', 'shadowOffsetX', 'shadowOffsetY'].forEach(n => { const d = Object.getOwnPropertyDescriptor(P, n); Object.defineProperty(ctx, n, { get() { return d.get.call(this) / S; }, set(v) { d.set.call(this, v * S); } }); });
+  const fd = Object.getOwnPropertyDescriptor(P, 'filter'); Object.defineProperty(ctx, 'filter', { get() { return fd.get.call(this); }, set(v) { fd.set.call(this, String(v).replace(/blur\(([\d.]+)px\)/g, (m, n) => `blur(${n * S}px)`)); } });
+}
 const SHOTS = {};
 const DIG = '०१२३४५६७८९';
 const dn = n => String(n).replace(/[0-9]/g, d => DIG[+d]);
