@@ -1,0 +1,19 @@
+{
+ "id": "LIPSYNC_RAJESH",
+ "character": "CHAR_RAJESH",
+ "duration": 14.2,
+ "plate": "aiec/build/lipsync/plate_city.png",
+ "yaw": -16,
+ "exposure": 0.0,
+ "camera": {"dist_start": 1.32, "dist_end": 1.08, "side": 0.12, "height": 0.0, "look_drop": -0.11, "lens": 85, "fstop": 2.0},
+ "lines": [
+  {"wav": "aiec/build/proof/voice/RAJESH_97b3e2c2ef68.wav", "start": 0.6,
+   "text": "माझ्या कंपनीत किती लिफ्ट्स आहेत, हे मला माहिती आहे."},
+  {"wav": "aiec/build/proof/voice/RAJESH_ffa8d072d64b.wav", "start": 5.05,
+   "text": "पण या क्षणी कोणती बंद आहे, कोणता टेक्निशियन कुठे आहे, आणि पैसे कुठे अडकलेत — हे मला माहिती नसतं."}
+ ],
+ "subs": [
+  {"png": "aiec/build/proof/ov/sub_03.png", "start": 0.55, "end": 4.95},
+  {"png": "aiec/build/proof/ov/sub_04.png", "start": 5.0, "end": 13.6}
+ ]
+}
