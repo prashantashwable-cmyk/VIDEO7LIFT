@@ -24,6 +24,8 @@ before replacing a copy here.
 | `cinematic-director` | Director's book: beat sheet, shot list, lighting, continuity, QC | wuwangzhang1216/DirectorSKILL `c65ae0d` | MIT |
 | `ffmpeg-skill` | Local FFmpeg tools: cut, join, captions, loudness, 9:16 reframe, exports | kajisho5/ffmpeg-skill `d9da1d1` (docs/demos left out) | MIT |
 | `stock-images` | Free reference photos from Pexels, Unsplash, Pixabay | jeanpfs/stock-images `9d7b179` | MIT |
+| `blender-core` + 27 `blender-*` skills (modelling, materials, rigging, facial shape keys, animation, clothing, hair, environments, time of day, weather, simulation, rendering, video editing, QA, workflow recipes) | Full 3D pipeline in Blender 5.2+, headless or live; 78/79 of its tests pass here (the failing one needs Blender's UI) | EL4CTEO/blender-skills `ab601e2` | MIT |
+| `blender-film`, `blender-car-film`, `blender-forest` | Complete cinematic-shot workflows: storyboard, set building, camera, night/snow, render speed-ups, overnight render queues | mromidev/claude-blender-skills `567116b` | MIT |
 
 Already available without vendoring: `canvas-design`, `algorithmic-art`, `theme-factory`,
 `frontend-design`, `pptx`, `skill-creator` from anthropics/skills (the `anthropic-skills`
@@ -43,6 +45,13 @@ plugin).
   in Marathi or English.
 - **Stock image keys.** In a cloud session, add the Pexels / Unsplash / Pixabay keys as
   environment network secrets instead of pasting them into chat, as `stock-images` suggests.
+- **Blender.** Install it with `film3d/tools/install_blender.sh` (official 5.3 build, checksum
+  checked, plus Mesa so EEVEE renders without a GPU). The `blender-*` skills run it headless
+  (`blender-core/scripts/run_in_blender.py`); a Blender MCP server is optional.
+- **mromidev film skills.** Their sound step calls ElevenLabs (paid; use `media-use` or
+  `film3d/tools/shot_audio.py` instead). Their optional live bridge (`tools/bridge.py`) runs
+  Python sent to it, but only listens on 127.0.0.1. They assume a GPU for Cycles.
 - **Not installed:** `howseen-ai/claude-motion-design` (hard-wired to its author's macOS
   folders and services); Remotion skills (company licence needed for teams over 3 people);
-  ElevenLabs skills (free plan forbids commercial use).
+  ElevenLabs skills (free plan forbids commercial use); `arjun988/blender-skills` (needs
+  Blender's UI with the MCP add-on connected); `achimala/dream-loop` (needs the paid fal.ai API).

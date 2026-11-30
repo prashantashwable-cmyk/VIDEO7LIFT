@@ -1,0 +1,12 @@
+{
+  "frames": "film3d/build/frames_s01",
+  "pattern": "f_*.png",
+  "rendered_fps": 12,
+  "fps": 24,
+  "audio": "film3d/build/s01_audio.wav",
+  "out": "film3d/build/s01_building.mp4",
+  "overlays": [
+    {"png": "film3d/build/cards_s01/s01_location.png", "start": 0.3, "end": 2.9, "fade": 0.45},
+    {"png": "film3d/build/cards_s01/s01_sub_oldman.png", "start": 0.7, "end": 6.1, "fade": 0.2}
+  ]
+}

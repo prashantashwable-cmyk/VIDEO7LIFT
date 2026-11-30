@@ -1,0 +1,47 @@
+# एका लिफ्टची गोष्ट — 3D, 9:16
+
+A 3D version of the AIEC story, built and rendered with Blender from Python, one shot at a time.
+Everything is procedural (no downloaded models), so any shot can be rebuilt from its script.
+
+## Shot 01 — सह्याद्री निवास, सकाळ
+
+Old man and grandson at the entrance of the new building looking at the stairs; the camera cranes
+up the facade to Vinayak on the top-floor balcony. 8 s, 1080x1920.
+
+```bash
+sudo bash film3d/tools/install_blender.sh                       # Blender 5.3 + software GL
+S=.claude/skills
+blender -b --factory-startup -P film3d/scenes/s01_building.py -- --save film3d/build/s01.blend
+blender -b film3d/build/s01.blend --factory-startup -P $S/blender-time-of-day/scripts/scene_mood.py -- \
+    --time morning --heading 235 --fog-visibility 2500 --save film3d/build/s01_lit.blend
+blender -b film3d/build/s01_lit.blend --factory-startup -P film3d/tools/cpu_render_settings.py \
+    -o film3d/build/frames_s01/f_#### -F PNG -s 1 -e 192 -j 2 -a -- 16 720 1280
+SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3 $S/marathi-voice/scripts/marathi_voice.py batch \
+    film3d/scenes/s01_lines.json --cast $S/marathi-voice/assets/cast-aiec.json -o film3d/build/voice_s01
+python3 film3d/tools/shot_audio.py film3d/scenes/s01_lines.json film3d/build/voice_s01 8.0 film3d/build/s01_audio.wav
+node film3d/tools/text_cards.js film3d/scenes/s01_cards.json film3d/build/cards_s01
+python3 film3d/tools/assemble_shot.py film3d/scenes/s01_shot.json      # -> film3d/build/s01_building.mp4
+```
+
+## Files
+
+| Path | What |
+|---|---|
+| `scenes/s01_building.py` | Builds the set, the three characters, their animation and the crane camera |
+| `scenes/s01_lines.json` | The shot's Marathi line and when it starts |
+| `scenes/s01_cards.json`, `s01_shot.json` | Text overlays and the assembly spec |
+| `tools/cpu_render_settings.py` | Cycles settings for CPU-only renders (16 samples + OpenImageDenoise, persistent data) |
+| `tools/shot_audio.py` | Morning ambience (traffic, birds), a soft tanpura drone, voice placement, -16 LUFS |
+| `tools/text_cards.js` | Marathi subtitles and location cards as transparent PNGs (Blender and libass here can't shape Devanagari conjuncts) |
+| `tools/assemble_shot.py` | Frame interpolation (12 → 24 fps), upscale to 1080x1920, grade, grain, overlays, audio |
+| `assets/make_sign.js` | The "सह्याद्री निवास" name board texture |
+
+Lighting comes from the `blender-time-of-day` skill (measured sky + sun, haze); the other
+`blender-*` skills in `.claude/skills/` cover characters, rigging, faces, weather and rendering.
+
+## Render cost on this cloud machine (4 CPU cores, no GPU)
+
+Cycles at 720x1280, 16 samples, denoised: about 40 s per frame for this set. Rendering every
+second frame and interpolating, one second of film costs about 8 minutes of rendering. The
+characters here are stand-in figures; real modelled and rigged characters, interiors and hair
+will cost several times more.
