@@ -12,7 +12,8 @@ Marathi UI textures, edge-tts (scratch voices) or AI4Bharat IndicF5 (local voice
 |---|---|---|
 | **M1** | पटकथा + पात्र-बायबल + shot manifest | ✅ 24 प्रकरणे, 50 shots, 43,200 frames = 30:00 ([SCREENPLAY_MARATHI.md](production/generated/SCREENPLAY_MARATHI.md)) |
 | **M2** | 60-सेकंदांचा Proof of Quality (राजेश सर, रात्री 2:00) | 🟡 रेंडर पूर्ण, QC 12/12 PASS — **मंजुरीच्या प्रतीक्षेत** (खालील मर्यादा पाहा) |
-| M3 | 3-मिनिटांचा pilot | ⏳ M2 मंजुरीनंतर |
+| **M2b** | पात्र-संच (12 rigged पात्रे) + चेहरा / मराठी lip-sync test | 🟡 तयार — **मंजुरीच्या प्रतीक्षेत** ([पाहा](#पात्र-संच-आणि-मराठी-lip-sync-m2b)) |
+| M3 | 3-मिनिटांचा pilot (एक संपूर्ण कथा) | ⏳ M2 + M2b मंजुरीनंतर |
 | M4–M6 | सर्व shots, post, 30-min master | ⏳ GPU workstation वर |
 
 ### 60-second proof — काय सिद्ध होते, काय नाही
@@ -41,6 +42,34 @@ H.264 yuv420p · 60.000 s · AAC 48 kHz, audio/video sync · −14.6 LUFS · क
 - **अंतिम आवाज.** edge-tts हा scratch/temp track आहे (इंटरनेट लागते). अंतिम चित्रपटासाठी IndicF5
   (licensed reference voices सह) किंवा व्यावसायिक मराठी voice artists वापरा.
 
+## पात्र-संच आणि मराठी lip-sync (M2b)
+
+![Cast sheet](characters/review/AIEC_CAST_v1.jpg)
+
+M2 च्या मंजुरी-निकषात "lip-sync" आहे, जो silhouette proof तपासू शकत नव्हता. म्हणून:
+
+- **12 पात्रे, एकाच स्रोतातून.** `characters/specs.py` = character bible → MakeHuman parameters (वय, लिंग,
+  उंची, बांधा, चेहऱ्याचा आकार, त्वचेचा रंग, केस, कपडे). `build_characters.py` प्रत्येक पात्राची स्वतंत्र
+  `.blend` बनवते: 53-bone rig + MakeHuman weights, कपडे/केस/डोळे/भुवया/दात fitted, आणि चेहऱ्याच्या
+  21 shape keys (तोंड उघडणे/गोल/रुंद, ओठ मिटणे, पापण्या, भुवया). स्पेक बदला → rebuild → सर्व shots मध्ये
+  तेच पात्र (continuity rule).
+- **Add-on कोड नाही.** MakeHuman चा फक्त CC0 डेटा (base mesh, targets, weights, system assets) वापरला;
+  `characters/mh.py` हा स्वतःचा loader आहे. Licenses: [characters/LICENSES.md](characters/LICENSES.md).
+- **मराठी lip-sync, offline.** `characters/lipsync.py` देवनागरी मजकुराचे अक्षर-विभाजन करतो
+  (अ/आ = उघडे, इ/ए = रुंद, उ/ओ = गोल, प/ब/म = ओठ मिटणे, शब्दान्ती अकार-लोप) आणि आवाजाच्या ऊर्जेनुसार
+  ते वेळेत बसवतो. सोबत पापण्यांची उघडझाप, भुवया आणि डोक्याची हालचाल.
+- **Test shot:** `characters/talk_shot.py` + `shots/LIPSYNC_RAJESH.json` — राजेश सरांचे proof मधील दोन
+  संवाद, 85mm close-up, रात्रीच्या शहराचा defocused plate. Render 720×1280 (CPU, EEVEE 8 samples) →
+  `post_talk.py` → 1080×1920 MP4 + QC.
+
+मर्यादा (प्रामाणिकपणे):
+- MakeHuman चेहरे "game-quality" आहेत, photoreal नाहीत; त्वचेचे pores, wrinkles, केसांचे strands नाहीत.
+  Hero close-ups (राजेश, पूजा, विक्रम) साठी 3D artist ने sculpt/texture सुधारणे हा पर्याय.
+- Lip-sync heuristic आहे (मजकूर + ऊर्जा), phoneme-aligned नाही. Close-up मध्ये पुरेसा; अंतिम आवाज आल्यावर
+  forced aligner लावता येईल.
+- CC0 system pack मध्ये साडी, कुर्ता, हेल्मेट, हेडसेट, hi-vis jacket नाहीत — जवळचे कपडे वापरले;
+  उरलेले `specs.py → PROPS_TODO`. पुढे तपासायचे CC0 packs: `glasses01`, `hats01/02`, `equipment01`, `dress01`.
+
 ## महत्त्वाचा निष्कर्ष: पटकथेत संवाद कमी आहे
 
 Blueprint मधील सर्व संवाद/निवेदन ≈ **3.9 मिनिटे** आहे (30 पैकी, ~13%). प्रत्येक प्रकरणाची coverage
@@ -67,6 +96,15 @@ aiec/
     ui/                    Marathi phone/clock/dashboard screens + subtitle/card overlays (HTML → PNG)
     scenes.py              procedural Blender scenes, one .blend per shot
     post.py                grade, upscale, overlays, audio, soft SRT → MP4
+  characters/              cast + lip-sync (Milestone M2b)
+    specs.py               character bible → MakeHuman parameters (edit THIS to change a character)
+    mh.py                  own loader for the CC0 MakeHuman data: shape, clothes fitting, rig, face keys
+    build_characters.py    one rigged .blend per CHAR_ID + lineup/face renders
+    lipsync.py             Marathi (Devanagari) syllables + voice energy → visemes, blinks, nods
+    talk_shot.py           dialogue close-up builder (config in shots/*.json)
+    post_talk.py           frames → graded MP4 with voice, room tone, subtitles + QC
+    cast_sheet.py          labelled review sheet → review/AIEC_CAST_v1.jpg
+    LICENSES.md            license register for every character asset
   blender/
     render_shot.py         render one shot from its .blend (resumable, logged)  — blueprint §8
     render_queue.py        batch queue over the manifest: render → frame QC → ProRes → status/approve
@@ -100,6 +138,15 @@ python aiec/tools/mix_audio.py aiec/build/proof/timeline.json aiec/build/proof/m
 python aiec/proof/post.py
 python aiec/tools/qc.py video aiec/build/proof/AIEC_PROOF_60S_MARATHI_1080x1920.mp4 --duration 60
 
+# Characters + lip-sync test
+bash   aiec/tools/fetch_mh_assets.sh             # CC0 MakeHuman data (sha256-pinned), data only
+python aiec/characters/build_characters.py --lineup --faces
+python aiec/characters/cast_sheet.py
+python aiec/characters/talk_shot.py --config aiec/characters/shots/LIPSYNC_RAJESH.json
+python aiec/blender/render_shot.py --blend aiec/build/lipsync/LIPSYNC_RAJESH.blend --shot LIPSYNC_RAJESH \
+       --out aiec/build/lipsync/frames --percent 67 --chunk 30     # repeat until all 341 frames exist
+python aiec/characters/post_talk.py LIPSYNC_RAJESH
+
 # Full film on the workstation (Windows)
 powershell -ExecutionPolicy Bypass -File aiec\tools\setup_project.ps1 -Root D:\AIEC_MOVIE
 python aiec\blender\render_queue.py --project D:\AIEC_MOVIE --chapter 01
@@ -113,6 +160,6 @@ Inside Blender instead of the wheel: `blender -b SHOT.blend --python aiec/blende
 
 1. **Proof मंजुरी** — कॅमेरा, प्रकाश, आवाज, subtitles, 9:16 framing ठीक आहेत का?
 2. **Hardware** — Windows/Linux PC, RAM, GPU (NVIDIA शिफारस), storage. 30 मिनिटे = 43,200 frames.
-3. **पात्रांचा मार्ग** — MPFB2/MakeHuman (free, CC0) ने 12 पात्रे बनवायची की 3D artist?
+3. **पात्रांचा मार्ग** — MakeHuman CC0 मार्ग चालतो (cast sheet पाहा). हा look मंजूर, की hero पात्रांचे चेहरे 3D artist कडून?
 4. **आवाजांचा मार्ग** — IndicF5 + licensed reference voices, की मराठी voice artists?
 5. **पटकथा विस्तार** — 42-page PDF देऊन प्रत्येक प्रकरणाचे अतिरिक्त निवेदन लिहायचे.
