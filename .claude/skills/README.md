@@ -26,6 +26,7 @@ before replacing a copy here.
 | `stock-images` | Free reference photos from Pexels, Unsplash, Pixabay | jeanpfs/stock-images `9d7b179` | MIT |
 | `blender-core` + 27 `blender-*` skills (modelling, materials, rigging, facial shape keys, animation, clothing, hair, environments, time of day, weather, simulation, rendering, video editing, QA, workflow recipes) | Full 3D pipeline in Blender 5.2+, headless or live; 78/79 of its tests pass here (the failing one needs Blender's UI) | EL4CTEO/blender-skills `ab601e2` | MIT |
 | `blender-film`, `blender-car-film`, `blender-forest` | Complete cinematic-shot workflows: storyboard, set building, camera, night/snow, render speed-ups, overnight render queues | mromidev/claude-blender-skills `567116b` | MIT |
+| `bb-video` | Code-drawn narrated explainers and promos in 40+ styles (whiteboard with characters, chat, isometric, manga, pixel…); Chrome renders every frame, edge-tts voice, ffmpeg | BubbleBrainBB/BB-Video `da7617b` (`skills/bb-video`; one local patch, see Notes) | MIT |
 
 Already available without vendoring: `canvas-design`, `algorithmic-art`, `theme-factory`,
 `frontend-design`, `pptx`, `skill-creator` from anthropics/skills (the `anthropic-skills`
@@ -55,3 +56,9 @@ plugin).
   folders and services); Remotion skills (company licence needed for teams over 3 people);
   ElevenLabs skills (free plan forbids commercial use); `arjun988/blender-skills` (needs
   Blender's UI with the MCP add-on connected); `achimala/dream-loop` (needs the paid fal.ai API).
+- **bb-video local patch.** `explainer/runtime/whiteboard.js` writes Indic text (Devanagari and
+  the other Indian scripts) one akshara at a time instead of one code point at a time, so vowel
+  signs, viramas and conjuncts shape correctly (upstream showed them as dotted circles). Keep this
+  patch when updating from upstream. Running it here: `film_bb/tools/chrome.sh` (Chromium with
+  `--no-sandbox`) as `CHROME_PATH`, and `film_bb/tools/bb_tts.py` instead of its `tts.py`
+  (proxy CA, marathi-voice cast and lexicon). See `film_bb/README.md`.
