@@ -41,7 +41,12 @@ Lighting comes from the `blender-time-of-day` skill (measured sky + sun, haze); 
 
 ## Render cost on this cloud machine (4 CPU cores, no GPU)
 
-Cycles at 720x1280, 16 samples, denoised: about 40 s per frame for this set. Rendering every
-second frame and interpolating, one second of film costs about 8 minutes of rendering. The
-characters here are stand-in figures; real modelled and rigged characters, interiors and hair
-will cost several times more.
+`tools/cpu_render_settings.py` (Cycles, 8 samples, trimmed bounces with the fast-GI
+approximation, OpenImageDenoise) renders this set at 720x1280 in about 14-16 s per frame, down
+from 37 s at 16 samples with full bounces, with no visible difference after denoising.
+Rendering every second frame and interpolating to 24 fps, one second of film costs about
+3 minutes of rendering on 4 CPU cores. A mid-range GPU is roughly 10-20x faster again.
+
+The characters are stylised clay-animation figures (fused ellipsoids, modelled faces with eyes,
+brows, ears, moustache and spectacles). Detailed sculpted and rigged characters, interiors and
+hair will cost more.

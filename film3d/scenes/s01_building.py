@@ -113,7 +113,15 @@ def build_materials():
     M["chappal"] = mat("M_Chappal", (0.25, 0.15, 0.08), 0.6)
     M["bag"] = mat("M_Cloth_Bag", (0.75, 0.62, 0.30), 0.9)
     M["bagpack"] = mat("M_School_Bag", (0.55, 0.08, 0.06), 0.7)
-    M["eye"] = mat("M_Eye", (0.01, 0.01, 0.01), 0.2)
+    M["eye"] = mat("M_Eye", (0.012, 0.008, 0.006), 0.15)
+    M["eye_white"] = mat("M_Eye_White", (0.85, 0.83, 0.80), 0.3)
+    M["lips"] = mat("M_Lips", (0.30, 0.12, 0.10), 0.5)
+    M["moustache_white"] = mat("M_Moustache_White", (0.78, 0.78, 0.76), 0.7)
+    M["moustache_black"] = mat("M_Moustache_Black", (0.02, 0.018, 0.015), 0.6)
+    M["glasses"] = mat("M_Glasses", (0.05, 0.04, 0.03), 0.3, 0.6)
+    M["scooter"] = mat("M_Scooter", (0.55, 0.05, 0.05), 0.3)
+    M["seat"] = mat("M_Seat", (0.03, 0.03, 0.03), 0.6)
+    M["tyre"] = mat("M_Tyre", (0.02, 0.02, 0.02), 0.8)
 
 
 # ----------------------------------------------------------------- geometry helpers
@@ -402,61 +410,178 @@ def hair_cap(name, r, center, material, c):
     return ob
 
 
-def person(name, c, height, top, bottom, skin, hair, shoes, kurta=False, stoop=0.0, child=False):
-    """A stylised figure built from primitives, parented to <name>_Root at the feet.
-    Returns dict of key parts so they can be animated."""
+def ellipsoid(bm, center, radii, rot=(0, 0, 0), seg=20, rings=12):
+    geom = bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
+    vs = geom["verts"]
+    bmesh.ops.scale(bm, vec=Vector(radii), verts=vs)
+    from mathutils import Euler
+    bmesh.ops.rotate(bm, verts=vs, cent=(0, 0, 0), matrix=Euler(rot).to_matrix())
+    bmesh.ops.translate(bm, vec=Vector(center), verts=vs)
+
+
+def soft_body(name, blobs, material, c, voxel):
+    """Overlapping ellipsoids fused by a voxel remesh into one smooth clay-like surface."""
+    bm = bmesh.new()
+    for blob in blobs:
+        ellipsoid(bm, *blob)
+    ob = mesh_obj(name, bm, material, c, smooth=True)
+    rm = ob.modifiers.new("Fuse", "REMESH")
+    rm.mode = "VOXEL"
+    rm.voxel_size = voxel
+    rm.use_smooth_shade = True
+    sm = ob.modifiers.new("Soften", "SMOOTH")
+    sm.factor = 0.75
+    sm.iterations = 8
+    return ob
+
+
+def torus(name, R, r, loc, rot, material, c, seg=24, ring=8):
+    bm = bmesh.new()
+    verts = []
+    for i in range(seg):
+        u = 2 * math.pi * i / seg
+        row = []
+        for j in range(ring):
+            v = 2 * math.pi * j / ring
+            row.append(bm.verts.new(((R + r * math.cos(v)) * math.cos(u), (R + r * math.cos(v)) * math.sin(u), r * math.sin(v))))
+        verts.append(row)
+    for i in range(seg):
+        for j in range(ring):
+            bm.faces.new((verts[i][j], verts[(i + 1) % seg][j], verts[(i + 1) % seg][(j + 1) % ring], verts[i][(j + 1) % ring]))
+    ob = mesh_obj(name, bm, material, c, smooth=True)
+    ob.location = loc
+    ob.rotation_euler = rot
+    return ob
+
+
+def person(name, c, height, top, bottom, skin, hair, shoes, kurta=False, stoop=0.0, child=False,
+           sleeves="half", glasses=False, moustache=None):
+    """A stylised clay-animation figure parented to <name>_Root at the feet (front = -Y).
+    Returns (root, parts) with pivots spine, neck, shoulder-1/1 and hand-1/1 for animation."""
     root = bpy.data.objects.new(f"{name}_Root", None)
     c.objects.link(root)
-    s = height / 1.75
+    s = height / (1.75 if not child else 1.45)
+    vox = 0.011 * s
     parts = {}
 
-    def add(ob, key=None, parent=None):
-        ob.parent = parent or root
+    def empty(nm, parent, loc):
+        e = bpy.data.objects.new(nm, None)
+        c.objects.link(e)
+        e.parent = parent
+        e.location = loc
+        return e
+
+    def attach(ob, parent, key=None):
+        ob.parent = parent
         if key:
             parts[key] = ob
         return ob
 
-    leg_h = 0.82 * s
+    hip = 0.90 * s if not child else 0.74 * s
+    k = hip / 0.90
+    # legs + pelvis (bottom material)
+    legs = []
     for side in (-1, 1):
-        add(cone(f"{name}_Leg{side}", 0.075 * s, 0.06 * s, leg_h, (side * 0.1 * s, 0, leg_h / 2 + 0.05 * s), bottom, c, seg=12))
-        add(box(f"{name}_Foot{side}", (0.11 * s, 0.26 * s, 0.07 * s), (side * 0.1 * s, -0.06 * s, 0.035 * s), shoes, c))
-    hip = leg_h + 0.05 * s
-    torso_h = 0.58 * s
-    spine = bpy.data.objects.new(f"{name}_Spine", None)
-    c.objects.link(spine)
-    spine.parent = root
-    spine.location = (0, 0, hip)
+        x = side * 0.095 * s
+        legs += [((x, 0, 0.68 * k), (0.080 * s, 0.085 * s, 0.24 * k)),
+                 ((x * 0.95, 0.01, 0.30 * k), (0.062 * s, 0.066 * s, 0.24 * k))]
+    legs.append(((0, 0, hip), (0.175 * s, 0.115 * s, 0.11 * s)))
+    attach(soft_body(f"{name}_Legs", legs, bottom, c, vox), root)
+    for side in (-1, 1):
+        sh = soft_body(f"{name}_Shoe{side}", [((side * 0.095 * s, -0.05 * s, 0.045 * s), (0.065 * s, 0.13 * s, 0.05 * s))],
+                       shoes, c, vox)
+        attach(sh, root)
+    spine = empty(f"{name}_Spine", root, (0, 0, hip))
     spine.rotation_euler = (stoop, 0, 0)
     parts["spine"] = spine
-    add(cone(f"{name}_Torso", 0.17 * s, 0.21 * s, torso_h, (0, 0, torso_h / 2), top, c, seg=20), "torso", spine)
-    parts["torso"].scale = (1.0, 0.62, 1.0)
-    if kurta:  # long kurta flares down to the knees
-        add(cone(f"{name}_Kurta", 0.27 * s, 0.18 * s, 0.42 * s, (0, 0, -0.16 * s), top, c, seg=20), "kurta", spine)
-        parts["kurta"].scale = (1.0, 0.7, 1.0)
-    shoulder_z = torso_h - 0.04 * s
-    arm_len = 0.62 * s
+    th = 0.56 * s if not child else 0.46 * s
+    torso = [((0, 0, th * 0.66), (0.162 * s, 0.098 * s, 0.24 * s)),      # chest, one long soft shape
+             ((0, 0.004, th * 0.30), (0.152 * s, 0.096 * s, 0.22 * s)),  # belly
+             ((0, 0, th * 0.06), (0.158 * s, 0.10 * s, 0.11 * s))]      # hips
     for side in (-1, 1):
-        pivot = bpy.data.objects.new(f"{name}_Shoulder{side}", None)
-        c.objects.link(pivot)
-        pivot.parent = spine
-        pivot.location = (side * 0.23 * s, 0, shoulder_z)
-        parts[f"shoulder{side}"] = pivot
-        add(cone(f"{name}_Arm{side}", 0.055 * s, 0.045 * s, arm_len, (0, 0, -arm_len / 2), top, c, seg=12), None, pivot)
-        add(sphere(f"{name}_Hand{side}", 0.05 * s, (0, 0, -arm_len - 0.02 * s), skin, c, seg=12, rings=8), f"hand{side}", pivot)
-        pivot.rotation_euler = (0, side * math.radians(6), 0)
-    neck = bpy.data.objects.new(f"{name}_Neck", None)
-    c.objects.link(neck)
-    neck.parent = spine
-    neck.location = (0, 0, torso_h)
+        torso.append(((side * 0.135 * s, 0, th * 0.84), (0.058 * s, 0.056 * s, 0.05 * s)))  # shoulders
+    if kurta:  # long kurta flaring to the knee
+        torso += [((0, 0, -0.14 * s), (0.20 * s, 0.13 * s, 0.17 * s)), ((0, 0, -0.32 * s), (0.215 * s, 0.135 * s, 0.10 * s))]
+    attach(soft_body(f"{name}_Torso", torso, top, c, vox), spine, "torso")
+    arm = 0.62 * s if not child else 0.50 * s
+    for side in (-1, 1):
+        sp = empty(f"{name}_Shoulder{side}", spine, (side * 0.18 * s, 0, th * 0.84))
+        parts[f"shoulder{side}"] = sp
+        up = [((0, 0, -arm * 0.24), (0.045 * s, 0.047 * s, arm * 0.28))]
+        fore = [((0, -0.03 * s, -arm * 0.70), (0.037 * s, 0.039 * s, arm * 0.27))]
+        if sleeves == "full":
+            attach(soft_body(f"{name}_Arm{side}", up + fore, top, c, vox), sp)
+        else:
+            attach(soft_body(f"{name}_Sleeve{side}", up, top, c, vox), sp)
+            attach(soft_body(f"{name}_Forearm{side}", fore, skin, c, vox), sp)
+        hand = sphere(f"{name}_Hand{side}", 0.048 * s, (0, -0.05 * s, -arm * 0.98), skin, c, scale=(0.75, 0.9, 1.25), seg=14, rings=8)
+        attach(hand, sp, f"hand{side}")
+        sp.rotation_euler = (0, side * math.radians(5), 0)
+    neck = empty(f"{name}_Neck", spine, (0, 0, th))
     parts["neck"] = neck
-    add(cone(f"{name}_NeckGeo", 0.05 * s, 0.05 * s, 0.1 * s, (0, 0, 0.04 * s), skin, c, seg=10), None, neck)
-    head_r = (0.115 if not child else 0.13) * s
-    head = add(sphere(f"{name}_Head", head_r, (0, 0, 0.09 * s + head_r), skin, c, scale=(0.9, 1.0, 1.12)), "head", neck)
-    add(hair_cap(f"{name}_Hair", head_r, (0, 0, 0.09 * s + head_r), hair, c), None, neck)
-    add(sphere(f"{name}_Nose", head_r * 0.16, (0, -head_r * 0.93, 0.09 * s + head_r * 0.95), skin, c, scale=(0.8, 1.0, 1.1), seg=10, rings=6), None, neck)
+    attach(cone(f"{name}_NeckGeo", 0.052 * s, 0.048 * s, 0.11 * s, (0, 0.005, 0.045 * s), skin, c, seg=14), neck)
+    hr = (0.112 if not child else 0.125) * s
+    hz = 0.10 * s + hr
+    attach(sphere(f"{name}_Head", hr, (0, 0, hz), skin, c, scale=(0.88, 0.98, 1.12), seg=28, rings=16), neck, "head")
+    attach(hair_cap(f"{name}_Hair", hr, (0, 0, hz), hair, c), neck)
+    attach(sphere(f"{name}_Nose", hr * 0.17, (0, -hr * 0.95, hz - hr * 0.05), skin, c, scale=(0.75, 1.0, 1.25), seg=12, rings=8), neck)
     for side in (-1, 1):
-        add(sphere(f"{name}_Eye{side}", head_r * 0.08, (side * head_r * 0.36, -head_r * 0.86, 0.09 * s + head_r * 1.18), M["eye"], c, seg=8, rings=6), None, neck)
+        ex = side * hr * 0.34
+        attach(sphere(f"{name}_Ear{side}", hr * 0.2, (side * hr * 0.86, hr * 0.05, hz), skin, c, scale=(0.45, 0.8, 1.1), seg=12, rings=8), neck)
+        attach(sphere(f"{name}_EyeW{side}", hr * 0.15, (ex, -hr * 0.80, hz + hr * 0.12), M["eye_white"], c, scale=(1.1, 0.6, 0.9), seg=12, rings=8), neck)
+        attach(sphere(f"{name}_Iris{side}", hr * 0.085, (ex, -hr * 0.885, hz + hr * 0.12), M["eye"], c, scale=(1, 0.5, 1), seg=10, rings=6), neck)
+        brow = sphere(f"{name}_Brow{side}", hr * 0.16, (ex, -hr * 0.84, hz + hr * 0.34), hair, c, scale=(1.3, 0.35, 0.28), seg=10, rings=6)
+        brow.rotation_euler = (0, side * math.radians(-8), 0)
+        attach(brow, neck)
+    attach(sphere(f"{name}_Mouth", hr * 0.2, (0, -hr * 0.87, hz - hr * 0.42), M["lips"], c, scale=(1.3, 0.35, 0.22), seg=12, rings=6), neck)
+    if moustache:
+        attach(sphere(f"{name}_Moustache", hr * 0.24, (0, -hr * 0.92, hz - hr * 0.27), M[moustache], c, scale=(1.35, 0.4, 0.3), seg=12, rings=6), neck)
+    if glasses:
+        for side in (-1, 1):
+            attach(torus(f"{name}_Lens{side}", hr * 0.19, hr * 0.018, (side * hr * 0.34, -hr * 0.95, hz + hr * 0.12),
+                         (math.radians(90), 0, 0), M["glasses"], c), neck)
+        attach(cone(f"{name}_Bridge", hr * 0.015, hr * 0.015, hr * 0.3, (0, -hr * 0.97, hz + hr * 0.16), M["glasses"], c,
+                    seg=6, rot=(0, math.radians(90), 0)), neck)
     return root, parts
+
+
+def scooter(name, loc, rot_z, c):
+    """A parked two-wheeler, the most Pune thing in any frame."""
+    root = bpy.data.objects.new(f"{name}_Root", None)
+    c.objects.link(root)
+    root.location = loc
+    root.rotation_euler = (0, 0, rot_z)
+    body = soft_body(f"{name}_Body", [((0, 0.25, 0.45), (0.22, 0.45, 0.22)), ((0, -0.45, 0.62), (0.16, 0.12, 0.38)),
+                                      ((0, 0.15, 0.72), (0.17, 0.38, 0.07))], M["scooter"], c, 0.02)
+    body.parent = root
+    seat = soft_body(f"{name}_Seat", [((0, 0.25, 0.80), (0.15, 0.36, 0.05))], M["seat"], c, 0.02)
+    seat.parent = root
+    for y in (-0.55, 0.62):
+        w = torus(f"{name}_Wheel{y}", 0.17, 0.06, (0, y, 0.22), (0, math.radians(90), 0), M["tyre"], c, seg=24, ring=10)
+        w.parent = root
+    bar = cone(f"{name}_Handle", 0.022, 0.022, 0.48, (0, -0.52, 1.02), M["steel"], c, seg=8, rot=(0, math.radians(90), 0))
+    bar.parent = root
+    lamp = sphere(f"{name}_Lamp", 0.07, (0, -0.6, 0.95), M["frame"], c, seg=12, rings=8)
+    lamp.parent = root
+    return root
+
+
+def plants(c):
+    """Potted plants on a few balconies."""
+    tex = bpy.data.textures.get("T_Leaves") or bpy.data.textures.new("T_Leaves", type="CLOUDS")
+    for f in (2, 3, 5, 6):
+        for xs in ((-6.0, -4.9) if f % 2 else (3.0, 6.1)):
+            if rnd.random() < 0.35:
+                continue
+            z = f * FLOOR_H + 0.14
+            pot = cone(f"Pot_{f}_{xs}", 0.16, 0.2, 0.3, (xs, -1.15, z + 0.15), M["brick"], c, seg=14)
+            bm = bmesh.new()
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.28)
+            g = mesh_obj(f"Plant_{f}_{xs}", bm, M["leaf"], c, smooth=True)
+            g.location = (xs, -1.15, z + 0.52)
+            d = g.modifiers.new("Displace", "DISPLACE")
+            d.texture = tex
+            d.strength = 0.18
 
 
 def key(ob, path, frame, value):
@@ -467,7 +592,7 @@ def key(ob, path, frame, value):
 def build_people(c):
     # old man and grandson in the compound, facing the steps (toward +Y)
     old, op = person("OldMan", c, 1.66, M["kurta"], M["pyjama"], M["skin_old"], M["hair_grey"], M["chappal"],
-                     kurta=True, stoop=math.radians(9))
+                     kurta=True, stoop=math.radians(9), sleeves="full", glasses=True, moustache="moustache_white")
     old.location = (0.55, -3.3, 0.0)
     old.rotation_euler = (0, 0, math.radians(185))
     kid, kp = person("Natu", c, 1.18, M["shirt_white"], M["shorts_navy"], M["skin"], M["hair_black"], M["shoe"], child=True)
@@ -491,7 +616,8 @@ def build_people(c):
     key(kp["neck"], "rotation_euler", 110, (math.radians(-30), 0, math.radians(0)))
     # Vinayak on the top-floor right balcony, hands on the railing, looking down
     z_top = (FLOORS - 1) * FLOOR_H + 0.14
-    vin, vp = person("Vinayak", c, 1.76, M["shirt_blue"], M["trouser"], M["skin"], M["hair_black"], M["shoe"])
+    vin, vp = person("Vinayak", c, 1.76, M["shirt_blue"], M["trouser"], M["skin"], M["hair_black"], M["shoe"],
+                     moustache="moustache_black")
     vin.location = (4.6, -0.95, z_top)
     vin.rotation_euler = (0, 0, math.radians(0))
     for side in (-1, 1):
@@ -558,6 +684,8 @@ def main(argv):
                                           (-18.0, -4.0, 9.0, "leaf")]):
         tree(f"Tree{i}", (x, y, 0), h, ce, leaf)
     build_people(cp)
+    scooter("Scooter", (-5.2, -6.2, 0.0), math.radians(25), ce)
+    plants(cb)
     build_camera(cc)
     os.makedirs(os.path.dirname(os.path.abspath(args.save)), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args.save))
