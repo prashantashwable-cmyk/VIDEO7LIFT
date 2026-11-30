@@ -13,7 +13,7 @@ Marathi UI textures, edge-tts (scratch voices) or AI4Bharat IndicF5 (local voice
 | **M1** | पटकथा + पात्र-बायबल + shot manifest | ✅ 24 प्रकरणे, 50 shots, 43,200 frames = 30:00 ([SCREENPLAY_MARATHI.md](production/generated/SCREENPLAY_MARATHI.md)) |
 | **M2** | 60-सेकंदांचा Proof of Quality (राजेश सर, रात्री 2:00) | 🟡 रेंडर पूर्ण, QC 12/12 PASS — **मंजुरीच्या प्रतीक्षेत** (खालील मर्यादा पाहा) |
 | **M2b** | पात्र-संच (12 rigged पात्रे) + चेहरा / मराठी lip-sync test | 🟡 तयार — **मंजुरीच्या प्रतीक्षेत** ([पाहा](#पात्र-संच-आणि-मराठी-lip-sync-m2b)) |
-| M3 | 3-मिनिटांचा pilot (एक संपूर्ण कथा) | ⏳ M2 + M2b मंजुरीनंतर |
+| **M3** | 3-मिनिटांचा pilot (एक संपूर्ण कथा) | 🟡 तयार — **मंजुरीच्या प्रतीक्षेत** ([पाहा](#3-मिनिटांचा-pilot-m3--एक-ब्रेकडाउन-सुरुवातीपासून-शेवटपर्यंत)) |
 | M4–M6 | सर्व shots, post, 30-min master | ⏳ GPU workstation वर |
 
 ### 60-second proof — काय सिद्ध होते, काय नाही
@@ -78,6 +78,41 @@ M2 च्या मंजुरी-निकषात "lip-sync" आहे, ज�
 - CC0 pack मध्ये मिशी/दाढी नाही आणि पुरुषांच्या केशरचना फक्त 4 — म्हणून पात्रे चेहऱ्याचा आकार, भुवया, बांधा,
   त्वचेचा रंग आणि केसांच्या रंगाने वेगळी केली. देशमुख काकांचा कुर्ता अजून prop आहे (आता क्रीम शर्ट-पँट).
 
+## 3-मिनिटांचा pilot (M3) — एक ब्रेकडाउन, सुरुवातीपासून शेवटपर्यंत
+
+![Pilot contact sheet](pilot/release/AIEC_PILOT_3MIN_contact_sheet.jpg)
+
+कथा: रात्री 2 वाजता सनराईज सोसायटीची लिफ्ट बंद पडते (proof मधील "Before" — गोंधळ, राजेश सरांना काहीच
+माहिती नसते). मग **तीच रात्र, AIEC Elevator OS सह**: देशमुख काका हेल्पडेस्कला फोन करतात → पूजा तक्रार नोंदवून
+जवळच्या प्रशिक्षित तंत्रज्ञाला अलर्ट पाठवते → विक्रम SLA डॅशबोर्डवर काम पाहतो → संतोष बेसमेंटमध्ये नेटवर्कशिवाय
+QR + फोटो पुरावा नोंदवतो, नेटवर्क आल्यावर सिंक → लिफ्टचे दरवाजे उघडतात, आत अडकलेले आई-मुलगा सुखरूप →
+देशमुख काका पोर्टलवर स्वतः स्टेटस पाहतात → सकाळी राजेश सर: "पूर्वी मी प्रत्येक फोनच्या घंटीला घाबरायचो…".
+
+- **प्रत्येक बोललेली ओळ blueprint मधील** (प्रकरण 00, 01, 02, 03, 08, 10, 11, 24). Pilot साठी लिहिलेले मजकूर
+  (rewind card "तीच रात्र. आता AIEC Elevator OS सह.", वेळेची cards) `src="pilot"` म्हणून चिन्हांकित — मंजुरी हवी.
+  Proof मधील पूजाचा फोन-संवाद (`src="proof"`) तसाच.
+- **Screens:** 20 मराठी app screens (हेल्पडेस्क, तंत्रज्ञ ॲप, SLA डॅशबोर्ड, ऑफलाइन फील्ड ॲप, ग्राहक पोर्टल,
+  AMC/इन्व्हेंटरी/सुरक्षा/HR). प्रत्येक screen वर "डेमो डेटा · उदाहरणार्थ" — कोणताही आकडा खरा दावा म्हणून नाही.
+- **पात्रे आणि props:** पूजाचा हेडसेट, देशमुख काकांचा चष्मा + फोन, संतोषचे हेल्मेट + फोन — `characters/props.py`,
+  master character files मध्येच (continuity). लॉबीसाठी 4 रहिवासी (`specs.py → SUPPORT`).
+- **लॉबी set:** `pilot/lobby.py` — एक लिफ्ट, granite surround, सरकणारे दरवाजे, आतला प्रकाश, floor indicator
+  ("--" → "G"), मराठी पाट्या; हात IK ने (फोन कानाला / छातीजवळ).
+- **आवाज/संगीत:** सर्व synthesized (license नाही); प्रत्येक ओळीचा आवाज समान पातळीवर (±1 dB).
+- **पुनर्वापर:** proof चे 5 shots + राजेश lip-sync shot पुन्हा वापरले; नवीन 3D render फक्त 7 shots (1,362 frames).
+
+**निकाल (30 Nov 2026):** QC **12/12 PASS** ([pilot/release/AIEC_PILOT_3MIN_QC.json](pilot/release/AIEC_PILOT_3MIN_QC.json)) —
+1080×1920 · 9:16 · 24.000 fps · H.264 · **180.000 s** · AAC 48 kHz, audio/video sync · −14.2 LUFS · काळे gap/dead air
+नाही · 20 मराठी subtitle cues ([SRT](pilot/release/AIEC_PILOT_3MIN_MARATHI.srt)). नवीन 3D shots चे सर्व 1,362 frames
+frame-QC PASS. MP4 (~250 MB) git मध्ये नाही — वरील commands ने `aiec/build/pilot/` मध्ये पुन्हा बनतो.
+CPU render (GPU नाही): close-ups 540×960 वर ~12 s/frame, लॉबी 486×864 वर ~14 s/frame; एकूण ~5 तास, लहान
+restartable batches मध्ये.
+
+मर्यादा (प्रामाणिकपणे):
+- चेहरे M2b प्रमाणेच "game-quality" (MakeHuman); लॉबी shots मध्ये हालचाल मर्यादित (डोके, श्वास, हात) — चालणे नाही.
+- Render 50 %/45 % resolution वर (CPU), मग 1080×1920 ला upscale. GPU workstation वर हेच `.blend` native रेंडर होतील.
+- आवाज edge-tts scratch track; संगीत synthesized placeholder.
+- Screens वरील सर्व आकडे/वेळा डेमो डेटा; लिफ्ट-तांत्रिक तपशील (`TECH_REVIEW`) पात्र लिफ्ट इंजिनियरकडून तपासायचे.
+
 ## महत्त्वाचा निष्कर्ष: पटकथेत संवाद कमी आहे
 
 Blueprint मधील सर्व संवाद/निवेदन ≈ **3.9 मिनिटे** आहे (30 पैकी, ~13%). प्रत्येक प्रकरणाची coverage
@@ -113,6 +148,16 @@ aiec/
     post_talk.py           frames → graded MP4 with voice, room tone, subtitles + QC
     cast_sheet.py          labelled review sheet → review/AIEC_CAST_v1.jpg
     LICENSES.md            license register for every character asset
+  pilot/                   3-minute pilot (Milestone M3)
+    pilot_script.py        shot list: blueprint lines, kinds (reuse / talk / scene / ui), UI states, SFX
+    timeline.py            voices + locked 180.0 s timeline
+    shots.py               close-up configs (light presets) + builds every 3D shot .blend
+    lobby.py               Sunrise Society lobby set + the two lobby shots + lobby plates
+    plates.py              painted plates for office close-ups
+    render_pilot.sh        restartable chunked render of the 3D shots
+    ui/pilot_ui.html       Marathi app screens; ui/capture.js -> PNG states + overlays
+    ui_clips.py            2D shots: crossfades/push-in, rewind transition, finale background
+    post.py                grade, overlays, loudness, soft SRT, QC  (--draft slates missing shots)
   blender/
     render_shot.py         render one shot from its .blend (resumable, logged)  — blueprint §8
     render_queue.py        batch queue over the manifest: render → frame QC → ProRes → status/approve
@@ -155,6 +200,17 @@ python aiec/blender/render_shot.py --blend aiec/build/lipsync/LIPSYNC_RAJESH.ble
        --out aiec/build/lipsync/frames --percent 67 --chunk 30     # repeat until all 341 frames exist
 python aiec/characters/post_talk.py LIPSYNC_RAJESH
 
+# 3-minute pilot (needs the proof frames, the lip-sync frames and the cast)
+python  aiec/pilot/timeline.py                  # voices + locked 180.0 s timeline
+node    aiec/pilot/ui/capture.js                # screens, signs, subtitles/cards/finale overlays
+python3 aiec/pilot/plates.py                    # office plates (Pillow)
+python  aiec/pilot/lobby.py --plates            # lobby plates
+python  aiec/pilot/shots.py                     # 7 shot .blend files
+PY=python bash aiec/pilot/render_pilot.sh       # close-ups 50 %, lobby 45 % (CPU); re-run to resume
+python3 aiec/pilot/ui_clips.py                  # 2D shots
+python  aiec/tools/mix_audio.py aiec/build/pilot/timeline.json aiec/build/pilot/mix.wav
+python3 aiec/pilot/post.py
+
 # Full film on the workstation (Windows)
 powershell -ExecutionPolicy Bypass -File aiec\tools\setup_project.ps1 -Root D:\AIEC_MOVIE
 python aiec\blender\render_queue.py --project D:\AIEC_MOVIE --chapter 01
@@ -171,3 +227,5 @@ Inside Blender instead of the wheel: `blender -b SHOT.blend --python aiec/blende
 3. **पात्रांचा मार्ग** — MakeHuman CC0 मार्ग चालतो (cast sheet पाहा). हा look मंजूर, की hero पात्रांचे चेहरे 3D artist कडून?
 4. **आवाजांचा मार्ग** — IndicF5 + licensed reference voices, की मराठी voice artists?
 5. **पटकथा विस्तार** — 42-page PDF देऊन प्रत्येक प्रकरणाचे अतिरिक्त निवेदन लिहायचे.
+6. **Pilot मंजुरी (M3)** — कथा, गती, screens, आणि pilot साठी लिहिलेले मजकूर (rewind card, वेळेची cards,
+   proof मधील पूजाचा फोन-संवाद) ठीक आहेत का? मंजुरीनंतर हीच पद्धत प्रत्येक प्रकरणासाठी (M4).
