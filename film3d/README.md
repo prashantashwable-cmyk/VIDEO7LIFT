@@ -11,21 +11,42 @@ Everything is procedural (no downloaded models), so any shot can be rebuilt from
 | `s02` विनायकचं कार्यालय | Vinayak's notebooks, his promise, the call: "talk to AIEC"; insert on the phone | 15 s | afternoon, back window |
 | `s03` सह्याद्री निवास, दुपार | Act 1 title; Nikhil photographs the site, the app logs it with GPS and the duplicate check | 10.5 s | afternoon |
 | `s04` AIEC कार्यालय | Swati opens Nikhil's record on her monitor and phones him; Vinayak's line about trust | 11 s | blue hour, office lights |
+| `s05` विनायकचं कार्यालय, पावसाळी संध्याकाळ | Realistic characters with lip-sync: Swati asks what worries him; his three fears; his building's status on her phone; what he has understood | 30.5 s | blue hour, overcast |
 
 Each scene is one JSON file (lines, timings, light, sound, cards) plus one Blender script. One command
 makes it end to end:
 
 ```bash
 sudo bash film3d/tools/install_blender.sh                     # once: Blender 5.3 + software GL
+bash film3d/tools/install_mpfb.sh                             # once: MPFB2 + MakeHuman CC0 assets (realistic characters)
 node film3d/assets/ui/make_ui.js                              # once: phone/monitor/notebook textures
 python3 film3d/tools/make_scene.py film3d/scenes/s02.json      # -> film3d/build/s02.mp4
 python3 film3d/tools/make_scene.py film3d/scenes/s02.json --steps build,light --preview 1,150,330   # quick stills
 ```
 
-Steps: build (scene script) → light (`blender-time-of-day` skill) → voice (`marathi-voice` skill) →
-audio (ambience + sfx + voice) → cards (Marathi subtitles, location/title cards) → render (Cycles, CPU)
-→ assemble (grade, grain, overlays, 1080x1920 H.264). `render_step: 2` renders every other frame and
-repeats it ("on twos", the clay-animation look) for slow shots; fast camera moves use 1.
+Steps: voice (`marathi-voice` skill) → lipsync (`tools/lipsync.py`) → build (scene script) → light
+(`blender-time-of-day` skill) → audio (ambience + sfx + voice) → cards (Marathi subtitles, location/title
+cards) → render (Cycles, CPU) → interpolate (`tools/flow_interp.py`) → assemble (grade, grain, overlays,
+1080x1920 H.264). The scene maker stops if voice lines overlap or run past the scene.
+
+`render_step: 2` renders every other frame; `"interpolate": "flow"` (default) fills the rest with optical
+flow for smooth 24 fps, `"dup"` repeats frames for an "on twos" look. Camera cuts are detected and never
+blended.
+
+## Realistic characters, lip-sync, frame filling
+
+- **Characters: MPFB2** (`A.real_person("Vinayak", ...)`): MakeHuman bodies with CC0 skins, clothes, hair,
+  eyes and a full rig; South Asian skin tones by tinting; presets in `A.CAST`. Pose with `A.pose()` (bone
+  rotations in degrees), seated pose `A.SEATED`.
+- **Lip-sync: `tools/lipsync.py`**: maps Marathi aksharas to the 22 Microsoft visemes of MPFB's visemes01
+  pack (प/ब/म closed lips, फ/व lip-teeth, आ open, ओ/उ round, इ/ए spread...) and times them to the voice
+  energy. Lines with `"speaker"` in the scene JSON are lip-synced automatically.
+- **Frame filling: `tools/flow_interp.py`** (OpenCV DIS optical flow): on scene 01's fastest crane move it
+  scored 30 dB PSNR against the real renders, against 17 dB for ffmpeg's motion interpolation.
+
+Rhubarb Lip Sync and RIFE (rife-ncnn-vulkan) were the first choices, but their prebuilt binaries can't be
+reviewed before running, so this environment blocks them; the two tools above do the same jobs from
+readable code.
 
 ## Files
 

@@ -109,6 +109,24 @@ const SCREENS = {
       <div style="font:400 30px Mukta">नोंद केली: <b style="font-weight:700">निखिल शिंदे</b> · फील्ड कर्मचारी</div>
       <div class="navy" style="color:#fff;border-radius:14px;padding:14px 30px;font:700 30px Mukta">📞 निखिलला फोन करा</div></div>
     </div></div>` },
+  // Vinayak's own building, as the customer sees it (scene 05)
+  app_status: PHONE(`
+   <div class="navy" style="padding:26px 34px;margin-top:16px;font:700 40px Mukta">AIEC · माझी लिफ्ट</div>
+   <div style="padding:24px 30px;background:#f4f6fa;color:#0e1726;height:1100px">
+    <div style="display:flex;gap:18px;align-items:center">
+     <div style="width:200px;height:150px;border-radius:16px;background:url(${IMG('photo_sahyadri.jpg')}) center/cover"></div>
+     <div style="font:400 30px/1.4 Mukta"><b style="font-weight:700;font-size:38px">सह्याद्री निवास</b><br>लिफ्ट · ८ थांबे</div></div>
+    ${[['✓', 'प्रस्ताव मंजूर', 'done'], ['✓', 'टोकन रक्कम — बँकेत जमा', 'done'], ['●', 'साइट तयारी: शाफ्ट, खड्डा, वीज', 'now'],
+       ['○', 'गुणवत्ता तपासणी', 'next'], ['○', 'माल पाठवणी', 'next'], ['○', 'बसवणी व सुपूर्दगी', 'next']].map(([i, t, st]) => `
+     <div style="display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:16px 22px;margin-top:16px;
+       ${st === 'now' ? 'border:3px solid #e9b949' : ''}">
+      <div style="width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 30px Mukta;
+        background:${st === 'done' ? '#2f7d4f' : st === 'now' ? '#e9b949' : '#cbd5e1'};color:#fff">${i}</div>
+      <div style="font:600 31px Mukta;color:${st === 'next' ? '#94a3b8' : '#0e1726'}">${t}</div></div>`).join('')}
+    <div style="background:#0b2d5b;color:#fff;border-radius:16px;padding:20px 24px;margin-top:22px;font:600 30px/1.45 Mukta">
+      पुढचं पाऊल: <span style="color:#e9b949">तुमच्याकडून</span> — शाफ्टचं माप तयार ठेवा<br>
+      <span style="font-weight:400;color:#cbd5e1">जबाबदार: स्वाती देशमुख · निलेश पाटील</span></div>
+   </div>`, '#0b2d5b'),
   aiec_logo: { w: 1600, h: 520, html: `<div style="width:1600px;height:520px;display:flex;align-items:center;justify-content:center;gap:50px;background:#0b2d5b;color:#fff">
     <div style="width:250px;height:330px;border:14px solid #e9b949;border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px">
      <div style="font:120px sans-serif;color:#e9b949;line-height:.8">▲</div><div style="font:120px sans-serif;color:#e9b949;line-height:.8">▼</div></div>

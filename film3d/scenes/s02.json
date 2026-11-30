@@ -4,14 +4,50 @@
   "seconds": 15.0,
   "render_step": 2,
   "samples": 8,
-  "mood": ["--time", "afternoon", "--heading", "15", "--fog-visibility", "4000"],
+  "mood": [
+    "--time",
+    "afternoon",
+    "--heading",
+    "15",
+    "--fog-visibility",
+    "4000"
+  ],
   "ambience": "office",
-  "sfx": [[12.8, "ding"]],
-  "location": {"text": "विनायकचं कार्यालय", "sub": "दुपार", "start": 0.3, "end": 2.9},
+  "sfx": [
+    [
+      12.8,
+      "ding"
+    ]
+  ],
+  "location": {
+    "text": "विनायकचं कार्यालय",
+    "sub": "दुपार",
+    "start": 0.3,
+    "end": 2.9
+  },
   "lines": [
-    {"id": "s02_a", "who": "VINAYAK", "text": "मला फक्त लिफ्ट नको आहे. मला माझ्या ग्राहकांना दिलेलं वचन पाळायचं आहे.", "at": 0.5},
-    {"id": "s02_b", "who": "VINAYAK", "text": "लिफ्टचं काम विश्वासाने कोण करेल?", "at": 5.9},
-    {"id": "s02_c", "who": "SUDHIR", "voice": "mr-IN-ManoharNeural", "rate": "+6%", "pitch": "-14Hz", "fx": "phone",
-     "text": "AIEC शी बोलून पाहा. तिथे कामाच्या प्रत्येक टप्प्याची नोंद ठेवता येते.", "at": 8.4}
+    {
+      "id": "s02_a",
+      "who": "VINAYAK",
+      "text": "मला फक्त लिफ्ट नको आहे. मला माझ्या ग्राहकांना दिलेलं वचन पाळायचं आहे.",
+      "at": 0.5,
+      "rate": "+4%"
+    },
+    {
+      "id": "s02_b",
+      "who": "VINAYAK",
+      "text": "लिफ्टचं काम विश्वासाने कोण करेल?",
+      "at": 6.2
+    },
+    {
+      "id": "s02_c",
+      "who": "SUDHIR",
+      "voice": "mr-IN-ManoharNeural",
+      "rate": "+6%",
+      "pitch": "-14Hz",
+      "fx": "phone",
+      "text": "AIEC शी बोलून पाहा. तिथे कामाच्या प्रत्येक टप्प्याची नोंद ठेवता येते.",
+      "at": 8.9
+    }
   ]
 }

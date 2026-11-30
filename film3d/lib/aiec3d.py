@@ -647,6 +647,7 @@ def scene_args(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--save", required=True)
     ap.add_argument("--frames", type=int, default=None)
+    ap.add_argument("--lipsync", default=None, help="viseme plan from make_scene (MPFB characters)")
     return ap.parse_args(argv)
 
 
@@ -1027,3 +1028,127 @@ def screen_camera(c, name, screen_ob, frame, backs, lens=40, fstop=2.8):
         cd.dof.focus_distance = dist
         cd.keyframe_insert("dof.focus_distance", frame=f)
     return cam
+
+
+# ----------------------------------------------------------------- realistic characters (MPFB2)
+# Needs the MPFB extension and the MakeHuman CC0 asset packs (film3d/tools/install_mpfb.sh).
+
+CAST = {
+    "Vinayak": dict(phenotype={"gender": 1.0, "age": 0.68, "muscle": 0.5, "weight": 0.62, "height": 0.56, "proportions": 0.55,
+                               "race": {"asian": 0.3, "caucasian": 0.5, "african": 0.2}},
+                    hair="short02.mhclo", eyebrows="eyebrow006.mhclo", clothes=["male_casualsuit01.mhclo", "shoes02.mhclo"],
+                    skin="middleage_asian_male.mhmat", tint=(0.42, 0.24, 0.13), tint_strength=0.5, brightness=-0.06),
+    "Nikhil": dict(phenotype={"gender": 1.0, "age": 0.55, "muscle": 0.55, "weight": 0.45, "height": 0.55, "proportions": 0.6,
+                              "race": {"asian": 0.3, "caucasian": 0.45, "african": 0.25}},
+                   hair="short01.mhclo", eyebrows="eyebrow002.mhclo", clothes=["male_casualsuit03.mhclo", "shoes01.mhclo"],
+                   skin="young_asian_male.mhmat", tint=(0.40, 0.22, 0.12), tint_strength=0.55, brightness=-0.08),
+    "Swati": dict(phenotype={"gender": 0.0, "age": 0.55, "muscle": 0.45, "weight": 0.48, "height": 0.45, "proportions": 0.6,
+                             "cupsize": 0.5, "race": {"asian": 0.3, "caucasian": 0.5, "african": 0.2}},
+                  hair="ponytail01.mhclo", eyebrows="eyebrow009.mhclo", clothes=["female_elegantsuit01.mhclo", "shoes04.mhclo"],
+                  skin="cutoff3d_indian_female_skin.mhmat", tint=(0.45, 0.27, 0.16), tint_strength=0.15, brightness=0.0),
+}
+
+
+def mpfb():
+    from bl_ext.user_default.mpfb.services import HumanService, FaceService, ObjectService
+    return HumanService, FaceService, ObjectService
+
+
+def _darken(ob, rgb=(0.02, 0.016, 0.012), fac=0.85):
+    """Pull a MakeHuman asset's texture toward a colour (black hair, etc.)."""
+    for slot in ob.material_slots:
+        m = slot.material
+        if not m or not m.node_tree:
+            continue
+        nt = m.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if not bsdf or not bsdf.inputs["Base Color"].is_linked:
+            continue
+        link = bsdf.inputs["Base Color"].links[0]
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = fac
+        nt.links.new(link.from_socket, mix.inputs["A"])
+        mix.inputs["B"].default_value = (*rgb, 1.0)
+        nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+
+
+def real_person(name, c, preset=None, loc=(0, 0, 0), rot_z=0.0, **override):
+    """A realistic MPFB human from CAST[preset or name] (+ overrides). Returns a dict:
+    root (empty to place/turn), rig (armature), body (basemesh, has viseme shape keys), name."""
+    HumanService, FaceService, ObjectService = mpfb()
+    spec = dict(CAST[preset or name])
+    spec.update(override)
+    info = HumanService._create_default_human_info_dict()
+    info["phenotype"].update(spec["phenotype"])
+    info.update({"rig": "default", "eyes": "low-poly.mhclo", "eyebrows": spec["eyebrows"], "eyelashes": "eyelashes01.mhclo",
+                 "teeth": "teeth_base.mhclo", "tongue": "tongue01.mhclo", "hair": spec["hair"], "clothes": spec["clothes"],
+                 "skin_mhmat": spec["skin"], "skin_material_type": "ENHANCED", "eyes_material_type": "MAKESKIN"})
+    before = set(bpy.data.objects)
+    body = HumanService.deserialize_from_dict(info, HumanService.get_default_deserialization_settings())
+    FaceService.load_targets(body, load_microsoft_visemes=True)
+    rig = ObjectService.find_object_of_type_amongst_nearest_relatives(body, "Skeleton")
+    new = [o for o in bpy.data.objects if o not in before]
+    for o in new:                                   # move everything into the scene collection we were given
+        for uc in list(o.users_collection):
+            uc.objects.unlink(o)
+        c.objects.link(o)
+        o.name = o.name.replace("Human", name, 1)
+    g = next((n for n in body.material_slots[0].material.node_tree.nodes if n.type == "GROUP"), None)
+    if g and "colorMixIn" in g.inputs:
+        g.inputs["colorMixIn"].default_value = (*spec["tint"], 1.0)
+        g.inputs["colorMixInStrength"].default_value = spec["tint_strength"]
+        g.inputs["Brightness"].default_value = spec["brightness"]
+    for o in new:
+        if o.type == "MESH" and any(k in o.name for k in (spec["hair"].split(".")[0], spec["eyebrows"].split(".")[0])):
+            _darken(o)
+    root = bpy.data.objects.new(f"{name}_Root", None)
+    c.objects.link(root)
+    rig.parent = root
+    root.location = loc
+    root.rotation_euler = (0, 0, rot_z)
+    for pb in rig.pose.bones:
+        pb.rotation_mode = "XYZ"
+    return {"root": root, "rig": rig, "body": body, "name": name}
+
+
+ARMS_DOWN = {"upperarm01.L": (0, 0, -38), "upperarm01.R": (0, 0, 38), "lowerarm01.L": (12, 0, 0), "lowerarm01.R": (12, 0, 0)}
+SEATED = {"upperleg01.L": (-88, 0, 0), "upperleg01.R": (-88, 0, 0), "lowerleg01.L": (95, 0, 0), "lowerleg01.R": (95, 0, 0)}
+
+
+def pose(person, frame, bones):
+    """Key bone rotations (degrees, XYZ, relative to MPFB's rest pose) at a frame."""
+    rig = person["rig"]
+    for bone, (x, y, z) in bones.items():
+        pb = rig.pose.bones[bone]
+        pb.rotation_euler = (math.radians(x), math.radians(y), math.radians(z))
+        pb.keyframe_insert("rotation_euler", frame=frame)
+
+
+def apply_visemes(person, cues, start_s, fps=FPS):
+    """Key the viseme shape keys from lipsync.py cues ([t, {viseme: weight}]) starting at start_s seconds."""
+    kb = person["body"].data.shape_keys.key_blocks
+    used = sorted({v for _, d in cues for v in d if v in kb and v != "sil_00"})
+    f0 = int(round(start_s * fps)) + 1
+    for name in used:
+        kb[name].value = 0.0
+        kb[name].keyframe_insert("value", frame=max(1, f0 - 2))
+    last = {}
+    for t, d in cues:
+        f = f0 + int(round(t * fps))
+        for name in used:
+            v = float(d.get(name, 0.0))
+            if abs(v - last.get(name, -1)) > 0.02:
+                kb[name].value = v
+                kb[name].keyframe_insert("value", frame=f)
+                last[name] = v
+    end = f0 + int(round(cues[-1][0] * fps)) + 2 if cues else f0
+    for name in used:
+        kb[name].value = 0.0
+        kb[name].keyframe_insert("value", frame=end)
+
+
+def load_lipsync(path):
+    import json
+    return json.loads(open(path, encoding="utf-8").read()) if path and os.path.exists(path) else []

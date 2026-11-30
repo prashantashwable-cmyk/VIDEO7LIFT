@@ -2,7 +2,7 @@
 """Make one 3D scene end to end from its JSON: build -> light -> voice -> sound -> cards -> render -> assemble.
 
 usage: python3 film3d/tools/make_scene.py film3d/scenes/s02.json [--steps build,light,...] [--preview 1,150,300]
-  --steps    any of build,light,voice,audio,cards,render,assemble (default: all)
+  --steps    any of voice,lipsync,build,light,audio,cards,render,interpolate,assemble (default: all)
   --preview  render these frames small (360x640) to film3d/build/<id>_preview/ and stop
 Scene JSON:
   {"id": "s02", "script": "film3d/scenes/s02_office.py", "seconds": 15.0, "render_step": 2, "samples": 8,
@@ -11,6 +11,8 @@ Scene JSON:
    "location": {"text": "...", "sub": "...", "start": 0.3, "end": 2.9},
    "lines": [{"id": "s02_a", "who": "VINAYAK", "text": "...", "at": 0.5}, ...]}
 Line fields other than id/who/text/at (fx, rate, pitch, voice, gap) go to marathi-voice as overrides.
+"speaker": the character object that lip-syncs the line (MPFB characters); "interpolate": "flow" (default
+with render_step 2: optical-flow in-betweens, smooth 24 fps) or "dup" (repeat frames, the "on twos" look).
 """
 import argparse
 import json
@@ -24,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ROOT / ".claude" / "skills"
 BUILD = ROOT / "film3d" / "build"
 FPS = 24
-ALL = ["build", "light", "voice", "audio", "cards", "render", "assemble"]
+ALL = ["voice", "lipsync", "build", "light", "audio", "cards", "render", "interpolate", "assemble"]
 
 
 def run(cmd, **kw):
@@ -62,8 +64,37 @@ def main():
     BUILD.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
+    lipsync_json = BUILD / f"{sid}_lipsync.json"
+    if "voice" in steps:
+        lines = [{k: v for k, v in ln.items() if k not in ("at", "speaker", "subtitle")} for ln in S["lines"]]
+        lines_json.write_text(json.dumps({"lines": lines}, ensure_ascii=False, indent=1), encoding="utf-8")
+        env = dict(os.environ)
+        if Path("/root/.ccr/ca-bundle.crt").exists():
+            env.setdefault("SSL_CERT_FILE", "/root/.ccr/ca-bundle.crt")
+        run([sys.executable, SKILLS / "marathi-voice" / "scripts" / "marathi_voice.py", "batch", lines_json,
+             "--cast", SKILLS / "marathi-voice" / "assets" / "cast-aiec.json", "-o", voice_dir, "--jobs", "2"], env=env)
+    if "voice" in steps or "audio" in steps:      # lines must not overlap or run past the scene
+        man = json.loads((voice_dir / "manifest.json").read_text(encoding="utf-8"))
+        dur = {ln["id"]: ln["duration"] for ln in man["lines"]}
+        end, problems = 0.0, []
+        for ln in S["lines"]:
+            if ln["at"] < end - 0.05:
+                problems.append(f"{ln['id']} starts at {ln['at']} s but the previous line ends at {end:.2f} s")
+            end = ln["at"] + dur[ln["id"]]
+        if end > S["seconds"]:
+            problems.append(f"the last line ends at {end:.2f} s, after the scene's {S['seconds']} s")
+        if problems:
+            raise SystemExit("timing: " + "; ".join(problems) + " (adjust 'at', 'rate' or 'seconds')")
+    if "lipsync" in steps and any(ln.get("speaker") for ln in S["lines"]):
+        cues = BUILD / f"{sid}_visemes.json"
+        run([sys.executable, ROOT / "film3d" / "tools" / "lipsync.py", voice_dir, cues])
+        visemes = json.loads(cues.read_text(encoding="utf-8"))
+        plan = [{"speaker": ln["speaker"], "start": ln["at"], "cues": visemes[ln["id"]]} for ln in S["lines"] if ln.get("speaker")]
+        lipsync_json.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
     if "build" in steps:
-        blender("--factory-startup", "--python-exit-code", "1", "-P", S["script"], "--", "--save", blend, "--frames", frames)
+        extra = ["--lipsync", lipsync_json] if lipsync_json.exists() and any(ln.get("speaker") for ln in S["lines"]) else []
+        # no --factory-startup: scenes with realistic characters need the MPFB extension loaded
+        blender("--python-exit-code", "1", "-P", S["script"], "--", "--save", blend, "--frames", frames, *extra)
     if "light" in steps:
         blender(blend, "--factory-startup", "--python-exit-code", "1", "-P",
                 SKILLS / "blender-time-of-day" / "scripts" / "scene_mood.py", "--", *S["mood"], "--save", lit)
@@ -77,14 +108,6 @@ def main():
                 "-o", pdir / "p_####", "-F", "JPEG", *fl, "--", "6", "360", "640")
         print(f"preview frames in {pdir}")
         return
-    if "voice" in steps:
-        lines = [{k: v for k, v in ln.items() if k != "at"} for ln in S["lines"]]
-        lines_json.write_text(json.dumps({"lines": lines}, ensure_ascii=False, indent=1), encoding="utf-8")
-        env = dict(os.environ)
-        if Path("/root/.ccr/ca-bundle.crt").exists():
-            env.setdefault("SSL_CERT_FILE", "/root/.ccr/ca-bundle.crt")
-        run([sys.executable, SKILLS / "marathi-voice" / "scripts" / "marathi_voice.py", "batch", lines_json,
-             "--cast", SKILLS / "marathi-voice" / "assets" / "cast-aiec.json", "-o", voice_dir, "--jobs", "2"], env=env)
     if "audio" in steps:
         timed = BUILD / f"{sid}_timed_lines.json"
         timed.write_text(json.dumps({"lines": S["lines"]}, ensure_ascii=False), encoding="utf-8")
@@ -109,7 +132,9 @@ def main():
                                  "end": round(ln["at"] + dur[ln["id"]] + 0.2, 2), "fade": 0.18})
         cards_json.write_text(json.dumps(cards, ensure_ascii=False, indent=1), encoding="utf-8")
         run(["node", ROOT / "film3d" / "tools" / "text_cards.js", cards_json, cards_dir])
-        shot = {"frames": str(frames_dir), "pattern": "f_*.png", "rendered_fps": FPS // step, "fps": FPS,
+        interp = S.get("interpolate", "flow")
+        shot = {"frames": str(frames_dir), "pattern": "f_*.png", "fps": FPS, "interpolate": interp,
+                "rendered_fps": FPS if (step == 1 or interp == "flow") else FPS // step,
                 "audio": str(audio), "out": str(out), "overlays": overlays}
         shot_json.write_text(json.dumps(shot, ensure_ascii=False, indent=1), encoding="utf-8")
     if "render" in steps:
@@ -125,6 +150,8 @@ def main():
                             "-a", "--", str(S.get("samples", 8)), "720", "1280"], cwd=ROOT, stdout=fh, stderr=fh, check=True)
         n = len(list(frames_dir.glob("f_*.png")))
         print(f"rendered {n} frames in {(time.time() - t1) / 60:.1f} min ({(time.time() - t1) / max(n, 1):.1f} s/frame)")
+    if "interpolate" in steps and step > 1 and S.get("interpolate", "flow") == "flow":
+        run([sys.executable, ROOT / "film3d" / "tools" / "flow_interp.py", frames_dir, "--step", step])
     if "assemble" in steps:
         run([sys.executable, ROOT / "film3d" / "tools" / "assemble_shot.py", shot_json])
     print(f"{sid} done in {(time.time() - t0) / 60:.1f} min -> {out}")
