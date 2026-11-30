@@ -6,7 +6,8 @@ SHOT.json:
   {"frames": "film3d/build/frames_s01", "pattern": "f_*.png", "rendered_fps": 12, "fps": 24,
    "audio": "film3d/build/s01_audio.wav", "out": "film3d/build/s01.mp4",
    "overlays": [{"png": "film3d/build/cards_s01/s01_location.png", "start": 0.3, "end": 2.8, "fade": 0.4}]}
-Frames rendered every Nth frame play at rendered_fps and are motion-interpolated up to fps.
+Frames rendered every Nth frame play at rendered_fps and are brought up to fps by repeating
+frames ("interpolate": "dup", default) or motion interpolation ("mci").
 Output: H.264 1080x1920, AAC 192k, a light filmic grade, grain and vignette.
 """
 import json
@@ -34,7 +35,12 @@ def main(spec_path):
     chain = []
     v = "[0:v]"
     if fps != rfps:
-        chain.append(f"{v}minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1[mi]")
+        # "mci" motion-interpolates (smooth, but tears on fast moves over railings/windows);
+        # "dup" repeats frames (clean, slightly steppy). Rendering every frame beats both.
+        if s.get("interpolate", "dup") == "mci":
+            chain.append(f"{v}minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1[mi]")
+        else:
+            chain.append(f"{v}fps={fps}[mi]")
         v = "[mi]"
     chain.append(f"{v}scale=1080:1920:flags=lanczos,unsharp=5:5:0.45:5:5:0.0,"
                  "eq=contrast=1.04:saturation=1.06:gamma=0.98,"

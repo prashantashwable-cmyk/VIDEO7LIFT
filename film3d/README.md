@@ -15,7 +15,7 @@ blender -b --factory-startup -P film3d/scenes/s01_building.py -- --save film3d/b
 blender -b film3d/build/s01.blend --factory-startup -P $S/blender-time-of-day/scripts/scene_mood.py -- \
     --time morning --heading 235 --fog-visibility 2500 --save film3d/build/s01_lit.blend
 blender -b film3d/build/s01_lit.blend --factory-startup -P film3d/tools/cpu_render_settings.py \
-    -o film3d/build/frames_s01/f_#### -F PNG -s 1 -e 192 -j 2 -a -- 16 720 1280
+    -o film3d/build/frames_s01/f_#### -F PNG -s 1 -e 192 -a -- 8 720 1280
 SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3 $S/marathi-voice/scripts/marathi_voice.py batch \
     film3d/scenes/s01_lines.json --cast $S/marathi-voice/assets/cast-aiec.json -o film3d/build/voice_s01
 python3 film3d/tools/shot_audio.py film3d/scenes/s01_lines.json film3d/build/voice_s01 8.0 film3d/build/s01_audio.wav
@@ -44,8 +44,11 @@ Lighting comes from the `blender-time-of-day` skill (measured sky + sun, haze); 
 `tools/cpu_render_settings.py` (Cycles, 8 samples, trimmed bounces with the fast-GI
 approximation, OpenImageDenoise) renders this set at 720x1280 in about 14-16 s per frame, down
 from 37 s at 16 samples with full bounces, with no visible difference after denoising.
-Rendering every second frame and interpolating to 24 fps, one second of film costs about
-3 minutes of rendering on 4 CPU cores. A mid-range GPU is roughly 10-20x faster again.
+One second of film (24 frames) costs about 5-6 minutes of rendering on 4 CPU cores; a
+mid-range GPU is roughly 10-20x faster. For quick drafts render every second frame (`-j 2`,
+`"rendered_fps": 12` in the shot spec): `assemble_shot.py` repeats frames to fill in. Motion
+interpolation (`"interpolate": "mci"`) was tried and tears on fast crane moves past railings
+and windows, so finals render every frame.
 
 The characters are stylised clay-animation figures (fused ellipsoids, modelled faces with eyes,
 brows, ears, moustache and spectacles). Detailed sculpted and rigged characters, interiors and
