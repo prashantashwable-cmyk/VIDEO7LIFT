@@ -61,6 +61,12 @@ M2 च्या मंजुरी-निकषात "lip-sync" आहे, ज�
 - **Test shot:** `characters/talk_shot.py` + `shots/LIPSYNC_RAJESH.json` — राजेश सरांचे proof मधील दोन
   संवाद, 85mm close-up, रात्रीच्या शहराचा defocused plate. Render 720×1280 (CPU, EEVEE 8 samples) →
   `post_talk.py` → 1080×1920 MP4 + QC.
+- **निकाल (30 Nov 2026):** QC **12/12 PASS** — 1080×1920, 9:16, 24 fps, 14.2 s, AAC 48 kHz, −15.2 LUFS,
+  2 मराठी subtitle cues. SRT + QC report: [`characters/review/`](characters/review/). MP4 (9.7 MB) build
+  folder मध्ये बनतो, वरील commands ने पुन्हा बनवता येतो. Render: 341 frames, ~15 s/frame, 4 CPU cores
+  (GPU नाही) ≈ 85 मिनिटे; workstation GPU वरचा वेळ hardware माहिती मिळाल्यावर मोजू.
+
+![Lip-sync contact sheet](characters/review/LIPSYNC_RAJESH_contact_sheet.jpg)
 
 मर्यादा (प्रामाणिकपणे):
 - MakeHuman चेहरे "game-quality" आहेत, photoreal नाहीत; त्वचेचे pores, wrinkles, केसांचे strands नाहीत.
@@ -69,6 +75,8 @@ M2 च्या मंजुरी-निकषात "lip-sync" आहे, ज�
   forced aligner लावता येईल.
 - CC0 system pack मध्ये साडी, कुर्ता, हेल्मेट, हेडसेट, hi-vis jacket नाहीत — जवळचे कपडे वापरले;
   उरलेले `specs.py → PROPS_TODO`. पुढे तपासायचे CC0 packs: `glasses01`, `hats01/02`, `equipment01`, `dress01`.
+- CC0 pack मध्ये मिशी/दाढी नाही आणि पुरुषांच्या केशरचना फक्त 4 — म्हणून पात्रे चेहऱ्याचा आकार, भुवया, बांधा,
+  त्वचेचा रंग आणि केसांच्या रंगाने वेगळी केली. देशमुख काकांचा कुर्ता अजून prop आहे (आता क्रीम शर्ट-पँट).
 
 ## महत्त्वाचा निष्कर्ष: पटकथेत संवाद कमी आहे
 

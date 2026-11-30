@@ -35,10 +35,11 @@ SPECS = {
         details={"head/head-oval.target.gz": 0.4, "nose/nose-scale-horiz-incr.target.gz": 0.25,
                  "chin/chin-width-incr.target.gz": 0.2, "head/head-fat-incr.target.gz": 0.2}),
     "CHAR_VIKRAM": _s(
-        id="CHAR_VIKRAM", gender=1.0, age_years=40, height_m=1.76, muscle=0.55, weight=0.55,
-        skin_tone=0.66, hair="short04", hair_color=BLACK_HAIR,
+        id="CHAR_VIKRAM", gender=1.0, age_years=40, height_m=1.76, muscle=0.55, weight=0.62,
+        skin_tone=0.66, hair="short04", hair_color=BLACK_HAIR, eyebrows="eyebrow010",
         clothes=[("clothes", "male_casualsuit01"), ("clothes", "shoes01")],
-        details={"head/head-rectangular.target.gz": 0.3, "nose/nose-scale-vert-incr.target.gz": 0.2}),
+        details={"head/head-rectangular.target.gz": 0.5, "head/head-scale-vert-incr.target.gz": 0.2,
+                 "nose/nose-scale-vert-incr.target.gz": 0.3, "eyebrows/eyebrows-angle-down.target.gz": 0.5}),
     "CHAR_SANTOSH": _s(
         id="CHAR_SANTOSH", gender=1.0, age_years=31, height_m=1.70, muscle=0.62, weight=0.45,
         skin_tone=0.82, hair="short01", hair_color=BLACK_HAIR,
@@ -47,13 +48,13 @@ SPECS = {
         details={"head/head-oval.target.gz": 0.2, "chin/chin-prominent-incr.target.gz": 0.2}),
     "CHAR_SNEHA": _s(
         id="CHAR_SNEHA", gender=0.0, age_years=33, height_m=1.60, muscle=0.45, weight=0.5,
-        skin_tone=0.7, hair="braid01", hair_color=BLACK_HAIR,
+        skin_tone=0.78, hair="braid01", hair_color=BLACK_HAIR,
         clothes=[("clothes", "female_elegantsuit01"), ("clothes", "shoes04")],
         tints={"female_elegantsuit01": (0.36, 0.08, 0.11), "shoes04": (0.03, 0.03, 0.035)},
         details={"head/head-oval.target.gz": 0.5, "mouth/mouth-lowerlip-volume-incr.target.gz": 0.3}),
     "CHAR_POOJA": _s(
         id="CHAR_POOJA", gender=0.0, age_years=27, height_m=1.58, muscle=0.45, weight=0.45,
-        skin_tone=0.68, hair="ponytail01", hair_color=BLACK_HAIR,
+        skin_tone=0.76, hair="ponytail01", hair_color=BLACK_HAIR,
         clothes=[("clothes", "female_elegantsuit01"), ("clothes", "shoes04")],
         tints={"female_elegantsuit01": (0.08, 0.22, 0.30), "shoes04": (0.03, 0.03, 0.035)},
         details={"head/head-round.target.gz": 0.3, "mouth/mouth-upperlip-volume-incr.target.gz": 0.2}),
@@ -64,10 +65,11 @@ SPECS = {
         tints={"male_elegantsuit01": (0.10, 0.10, 0.11)},
         details={"head/head-invertedtriangular.target.gz": 0.3, "chin/chin-width-decr.target.gz": 0.2}),
     "CHAR_AMIT": _s(
-        id="CHAR_AMIT", gender=1.0, age_years=34, height_m=1.73, muscle=0.6, weight=0.52,
-        skin_tone=0.74, hair="short04", hair_color=BLACK_HAIR,
+        id="CHAR_AMIT", gender=1.0, age_years=34, height_m=1.73, muscle=0.66, weight=0.42,
+        skin_tone=0.84, hair="short01", hair_color=BLACK_HAIR, eyebrows="eyebrow007",
         clothes=[("clothes", "male_casualsuit05"), ("clothes", "shoes03")],
-        details={"head/head-square.target.gz": 0.3}),
+        details={"head/head-triangular.target.gz": 0.45, "head/head-scale-horiz-decr.target.gz": 0.25,
+                 "mouth/mouth-scale-horiz-incr.target.gz": 0.3, "eyebrows/eyebrows-angle-up.target.gz": 0.3}),
     "CHAR_MAHESH": _s(
         id="CHAR_MAHESH", gender=1.0, age_years=42, height_m=1.71, muscle=0.5, weight=0.72,
         skin_tone=0.78, hair="short01", hair_color=BLACK_HAIR,
@@ -82,20 +84,22 @@ SPECS = {
     "CHAR_DESHMUKH": _s(
         id="CHAR_DESHMUKH", gender=1.0, age_years=65, height_m=1.66, muscle=0.35, weight=0.55,
         skin_tone=0.6, hair="short02", hair_color=(0.5, 0.5, 0.48), brow_color=(0.4, 0.38, 0.36),
-        clothes=[("clothes", "male_casualsuit06"), ("clothes", "shoes01")],
+        clothes=[("clothes", "male_casualsuit01"), ("clothes", "shoes01")],
+        tints={"male_casualsuit01": (0.62, 0.58, 0.50)},
         details={"head/head-oval.target.gz": 0.3, "head/head-age-incr.target.gz": 0.4}),
     "CHAR_KAVITA": _s(
         id="CHAR_KAVITA", gender=0.0, age_years=33, height_m=1.59, muscle=0.45, weight=0.52,
-        skin_tone=0.72, hair="long01", hair_color=BLACK_HAIR,
+        skin_tone=0.8, hair="long01", hair_color=BLACK_HAIR,
         clothes=[("clothes", "female_elegantsuit01"), ("clothes", "shoes04")],
         tints={"female_elegantsuit01": (0.22, 0.10, 0.25), "shoes04": (0.03, 0.03, 0.035)},
         details={"head/head-diamond.target.gz": 0.3}),
     "CHAR_SUNIL": _s(
-        id="CHAR_SUNIL", gender=1.0, age_years=41, height_m=1.75, muscle=0.55, weight=0.6,
-        skin_tone=0.7, hair="short04", hair_color=BLACK_HAIR,
+        id="CHAR_SUNIL", gender=1.0, age_years=43, height_m=1.75, muscle=0.5, weight=0.6,
+        skin_tone=0.62, hair="short02", hair_color=(0.17, 0.165, 0.16), eyebrows="eyebrow009",
         clothes=[("clothes", "male_casualsuit05"), ("clothes", "shoes03")],
         tints={"male_casualsuit05": (0.26, 0.18, 0.11)},
-        details={"head/head-square.target.gz": 0.2, "nose/nose-scale-horiz-incr.target.gz": 0.3}),
+        details={"head/head-invertedtriangular.target.gz": 0.45, "head/head-age-incr.target.gz": 0.2,
+                 "nose/nose-scale-horiz-incr.target.gz": 0.4}),
 }
 
 PROPS_TODO = {  # bible items the CC0 system pack has no garment for -> model as props
@@ -104,5 +108,5 @@ PROPS_TODO = {  # bible items the CC0 system pack has no garment for -> model as
     "CHAR_ASHOK": ["safety helmet"],
     "CHAR_SNEHA": ["saree (bible: saree or formal dress; formal dress used)"],
     "CHAR_POOJA": ["headset"],
-    "CHAR_DESHMUKH": ["white kurta (white shirt used)", "spectacles"],
+    "CHAR_DESHMUKH": ["white kurta (cream shirt + trousers used)", "spectacles"],
 }

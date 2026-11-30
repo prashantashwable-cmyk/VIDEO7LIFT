@@ -1,0 +1,62 @@
+[
+ {
+  "check": "resolution",
+  "result": "PASS",
+  "detail": "1080x1920"
+ },
+ {
+  "check": "aspect 9:16",
+  "result": "PASS",
+  "detail": "1080:1920"
+ },
+ {
+  "check": "frame rate",
+  "result": "PASS",
+  "detail": "24.000 fps"
+ },
+ {
+  "check": "codec",
+  "result": "PASS",
+  "detail": "h264 yuv420p"
+ },
+ {
+  "check": "duration",
+  "result": "PASS",
+  "detail": "14.208s (target 14.2s)"
+ },
+ {
+  "check": "audio present",
+  "result": "PASS",
+  "detail": "aac"
+ },
+ {
+  "check": "audio sync/length",
+  "result": "PASS",
+  "detail": "audio 14.200s vs video 14.208s"
+ },
+ {
+  "check": "audio 48 kHz",
+  "result": "PASS",
+  "detail": "48000"
+ },
+ {
+  "check": "loudness",
+  "result": "PASS",
+  "detail": "-15.2 LUFS integrated (target -14)"
+ },
+ {
+  "check": "no long black gaps (>1.5s)",
+  "result": "PASS",
+  "detail": "0 found"
+ },
+ {
+  "check": "no dead air (>3s)",
+  "result": "PASS",
+  "detail": "0 found"
+ },
+ {
+  "check": "subtitles",
+  "result": "PASS",
+  "detail": "2 cues, last ends 13.51s"
+ }
+]

@@ -15,5 +15,8 @@ CC0 means no fee, no attribution, no copyright notice required; credits are stil
 recommended ("Characters built with MakeHuman CC0 assets").
 
 Not used on purpose: asset packs marked CC-BY (`suits03/04`, `hair02/03`) — they would
-need on-screen attribution. Four system outfits (`male_casualsuit02/04`,
-`female_casualsuit01/02`) carry the MakeHuman logo on the shirt and are not cast.
+need on-screen attribution. Five system outfits (`male_casualsuit02/04/06`,
+`female_casualsuit01/02`) carry the MakeHuman logo on the shirt and are not cast
+(`male_casualsuit06` was caught on the cast sheet on 30 Nov 2026 and replaced for CHAR_DESHMUKH).
+The other textures have a small "© www.makehuman.org" mark only in unused UV corners, which does
+not land on any garment; re-check any new outfit on a lineup render before it is cast.
