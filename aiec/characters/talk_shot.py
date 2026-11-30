@@ -5,8 +5,10 @@
 
 Config keys: id, character, lines [{wav, text, start}], plate (background image),
 duration, camera {dist_start, dist_end, height, side, lens, fstop}, yaw (deg the
-character turns away from camera), exposure.  Writes aiec/build/lipsync/<id>.blend
-(render with aiec/blender/render_shot.py) and <id>_audio.json for the mix.
+character turns away from camera), exposure, lights {key, fill, rim, practical},
+light_colors {same keys: [r, g, b]}, world [r, g, b], out_dir.  Writes
+<out_dir or aiec/build/lipsync>/<id>.blend (render with aiec/blender/render_shot.py)
+and <id>_audio.json for the mix.
 """
 import argparse, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,7 +69,7 @@ def build(cfg):
     w = bpy.data.worlds.new("night")
     sc.world = w
     w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = (0.004, 0.005, 0.008, 1)
+    w.node_tree.nodes["Background"].inputs[0].default_value = (*cfg.get("world", (0.004, 0.005, 0.008)), 1)
 
     arm, meshes = append_character(cfg["character"])
     arm.rotation_euler.z = math.radians(cfg.get("yaw", -16))
@@ -125,11 +127,14 @@ def build(cfg):
     plate.visible_shadow = False
 
     # light: soft cool monitor key, warm practical, cool window rim from behind
-    L = cfg.get("lights", {})
-    area("key_monitor", eye + Vector((0.55, -0.75, -0.05)), eye, L.get("key", 9.0), (0.78, 0.86, 1.0), 0.45)
-    area("fill", eye + Vector((-0.9, -0.7, -0.3)), eye, L.get("fill", 1.6), (1.0, 0.85, 0.7), 1.2)
-    area("rim_window", eye + Vector((-0.55, 0.9, 0.35)), eye, L.get("rim", 22.0), (0.55, 0.7, 1.0), 0.8)
-    area("rim_practical", eye + Vector((0.7, 0.75, 0.05)), eye, L.get("practical", 8.0), (1.0, 0.68, 0.38), 0.3)
+    L, C = cfg.get("lights", {}), cfg.get("light_colors", {})
+    col = lambda k, d: tuple(C.get(k, d))
+    mx = -1.0 if cfg.get("mirror_lights") else 1.0  # key on the far side of the face for screen-right looks
+    area("key_monitor", eye + Vector((0.55 * mx, -0.75, -0.05)), eye, L.get("key", 9.0), col("key", (0.78, 0.86, 1.0)), 0.45)
+    area("fill", eye + Vector((-0.9 * mx, -0.7, -0.3)), eye, L.get("fill", 1.6), col("fill", (1.0, 0.85, 0.7)), 1.2)
+    area("rim_window", eye + Vector((-0.55 * mx, 0.9, 0.35)), eye, L.get("rim", 22.0), col("rim", (0.55, 0.7, 1.0)), 0.8)
+    area("rim_practical", eye + Vector((0.7 * mx, 0.75, 0.05)), eye, L.get("practical", 8.0),
+         col("practical", (1.0, 0.68, 0.38)), 0.3)
 
     # performance: lip-sync per line, then blinks / brows / nods over the whole shot
     env = np.zeros(n)
@@ -153,10 +158,11 @@ def build(cfg):
                 pb.rotation_euler.x = math.radians(amp * math.sin(2 * math.pi * 0.22 * f / fps))
                 pb.keyframe_insert("rotation_euler", index=0, frame=f)
 
-    os.makedirs(OUT, exist_ok=True)
-    blend = os.path.join(OUT, cfg["id"] + ".blend")
+    out = resolve(cfg["out_dir"]) if cfg.get("out_dir") else OUT
+    os.makedirs(out, exist_ok=True)
+    blend = os.path.join(out, cfg["id"] + ".blend")
     bpy.ops.wm.save_as_mainfile(filepath=blend)
-    with open(os.path.join(OUT, cfg["id"] + "_audio.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(out, cfg["id"] + "_audio.json"), "w", encoding="utf-8") as fh:
         json.dump({"duration": cfg["duration"], "fps": fps, "lines": audio,
                    "subs": cfg.get("subs", [])}, fh, ensure_ascii=False, indent=1)
     print("wrote", blend, n, "frames")

@@ -1,0 +1,52 @@
+{
+ "id": "A03_POOJA_CU",
+ "character": "CHAR_POOJA",
+ "duration": 5.583,
+ "yaw": 16,
+ "plate": "aiec/build/pilot/plates/helpdesk.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.22,
+  "dist_end": 1.04,
+  "side": -0.12,
+  "look_drop": -0.1
+ },
+ "samples": 8,
+ "seed": 12,
+ "out_dir": "aiec/build/pilot/blend",
+ "lines": [
+  {
+   "wav": "aiec/build/pilot/voice/POOJA_d21630e36957.wav",
+   "text": "कृपया शांत राहा. मी तुमची तक्रार नोंदवली आहे.",
+   "tts": "कृपया शांत राहा. मी तुमची तक्रार नोंदवली आहे.",
+   "start": 0.5
+  }
+ ],
+ "mirror_lights": true,
+ "lights": {
+  "key": 9.0,
+  "fill": 1.6,
+  "rim": 18.0,
+  "practical": 6.0
+ },
+ "light_colors": {
+  "key": [
+   0.74,
+   0.86,
+   1.0
+  ],
+  "rim": [
+   0.55,
+   0.7,
+   1.0
+  ],
+  "practical": [
+   1.0,
+   0.66,
+   0.36
+  ]
+ },
+ "plate_strength": 0.9
+}

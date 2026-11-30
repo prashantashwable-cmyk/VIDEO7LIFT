@@ -15,7 +15,8 @@ sys.path.insert(0, HERE)
 import bpy  # noqa: E402
 from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 import mh  # noqa: E402
-from specs import SPECS  # noqa: E402
+from specs import SPECS, ALL_SPECS  # noqa: E402
+import props  # noqa: E402
 
 OUT = os.path.join(mh.ROOT, "build", "characters")
 
@@ -45,8 +46,10 @@ def build_one(cid, save=True):
     sc = new_scene()
     coll = bpy.data.collections.new(cid)
     sc.collection.children.link(coll)
-    arm = mh.build_human(SPECS[cid], collection=coll)
+    arm = mh.build_human(ALL_SPECS[cid], collection=coll)
     relax_pose(arm)
+    bpy.context.view_layer.update()
+    props.add_props(arm, cid, ALL_SPECS[cid], coll)
     if save:
         os.makedirs(OUT, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, cid + ".blend"))
@@ -102,6 +105,8 @@ def lineup(ids):
         sc.collection.children.link(coll)
         arm = mh.build_human(SPECS[cid], collection=coll)
         relax_pose(arm)
+        bpy.context.view_layer.update()
+        props.add_props(arm, cid, SPECS[cid], coll)
         arm.location.x = (k - (len(ids) - 1) / 2) * gap
         arms.append(arm)
     width = gap * len(ids)

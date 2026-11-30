@@ -43,6 +43,7 @@ SPECS = {
     "CHAR_SANTOSH": _s(
         id="CHAR_SANTOSH", gender=1.0, age_years=31, height_m=1.70, muscle=0.62, weight=0.45,
         skin_tone=0.82, hair="short01", hair_color=BLACK_HAIR,
+        props=["helmet", "phone"],
         clothes=[("clothes", "male_worksuit01"), ("clothes", "shoes03")],
         tints={"male_worksuit01": (0.06, 0.09, 0.17)},
         details={"head/head-oval.target.gz": 0.2, "chin/chin-prominent-incr.target.gz": 0.2}),
@@ -55,6 +56,7 @@ SPECS = {
     "CHAR_POOJA": _s(
         id="CHAR_POOJA", gender=0.0, age_years=27, height_m=1.58, muscle=0.45, weight=0.45,
         skin_tone=0.76, hair="ponytail01", hair_color=BLACK_HAIR,
+        props=["headset"],
         clothes=[("clothes", "female_elegantsuit01"), ("clothes", "shoes04")],
         tints={"female_elegantsuit01": (0.08, 0.22, 0.30), "shoes04": (0.03, 0.03, 0.035)},
         details={"head/head-round.target.gz": 0.3, "mouth/mouth-upperlip-volume-incr.target.gz": 0.2}),
@@ -84,6 +86,7 @@ SPECS = {
     "CHAR_DESHMUKH": _s(
         id="CHAR_DESHMUKH", gender=1.0, age_years=65, height_m=1.66, muscle=0.35, weight=0.55,
         skin_tone=0.6, hair="short02", hair_color=(0.5, 0.5, 0.48), brow_color=(0.4, 0.38, 0.36),
+        props=["spectacles", "phone"],
         clothes=[("clothes", "male_casualsuit01"), ("clothes", "shoes01")],
         tints={"male_casualsuit01": (0.62, 0.58, 0.50)},
         details={"head/head-oval.target.gz": 0.3, "head/head-age-incr.target.gz": 0.4}),
@@ -102,11 +105,39 @@ SPECS = {
                  "nose/nose-scale-horiz-incr.target.gz": 0.4}),
 }
 
-PROPS_TODO = {  # bible items the CC0 system pack has no garment for -> model as props
-    "CHAR_SANTOSH": ["safety helmet", "tool bag"],
-    "CHAR_AMIT": ["safety helmet", "reflective vest"],
-    "CHAR_ASHOK": ["safety helmet"],
+# Supporting cast (not in the cast sheet): residents for the society lobby.
+SUPPORT = {
+    "SUP_RES_1": _s(  # senior resident
+        id="SUP_RES_1", gender=1.0, age_years=70, height_m=1.65, muscle=0.35, weight=0.72,
+        skin_tone=0.86, hair="short01", hair_color=(0.62, 0.62, 0.6), brow_color=(0.5, 0.48, 0.46),
+        clothes=[("clothes", "male_casualsuit03"), ("clothes", "shoes01")],
+        tints={"male_casualsuit03": (0.42, 0.40, 0.33)},
+        details={"head/head-age-incr.target.gz": 0.5, "head/head-round.target.gz": 0.3}),
+    "SUP_RES_2": _s(  # resident, trapped in the lift with her son
+        id="SUP_RES_2", gender=0.0, age_years=42, height_m=1.57, muscle=0.4, weight=0.6,
+        skin_tone=0.82, hair="bob01", hair_color=BLACK_HAIR,
+        clothes=[("clothes", "female_elegantsuit01"), ("clothes", "shoes04")],
+        tints={"female_elegantsuit01": (0.20, 0.23, 0.13), "shoes04": (0.03, 0.03, 0.035)},
+        details={"head/head-round.target.gz": 0.3}),
+    "SUP_RES_3": _s(  # young resident
+        id="SUP_RES_3", gender=1.0, age_years=22, height_m=1.72, muscle=0.55, weight=0.42,
+        skin_tone=0.76, hair="short03", hair_color=BLACK_HAIR,
+        clothes=[("clothes", "male_casualsuit05"), ("clothes", "shoes03")],
+        tints={"male_casualsuit05": (0.10, 0.12, 0.18)},
+        details={"head/head-oval.target.gz": 0.3}),
+    "SUP_RES_4": _s(  # child, trapped in the lift with SUP_RES_2
+        id="SUP_RES_4", gender=1.0, age_years=10, height_m=1.36, muscle=0.45, weight=0.45,
+        skin_tone=0.8, hair="short02", hair_color=BLACK_HAIR,
+        clothes=[("clothes", "male_casualsuit03"), ("clothes", "shoes03")],
+        tints={"male_casualsuit03": (0.14, 0.22, 0.32)}),
+}
+
+ALL_SPECS = {**SPECS, **SUPPORT}
+
+PROPS_TODO = {  # bible items the CC0 system pack has no garment for and props.py does not build yet
+    "CHAR_SANTOSH": ["tool bag"],
+    "CHAR_AMIT": ["safety helmet (props.helmet can be reused)", "reflective vest"],
+    "CHAR_ASHOK": ["safety helmet (props.helmet can be reused)"],
     "CHAR_SNEHA": ["saree (bible: saree or formal dress; formal dress used)"],
-    "CHAR_POOJA": ["headset"],
-    "CHAR_DESHMUKH": ["white kurta (cream shirt + trousers used)", "spectacles"],
+    "CHAR_DESHMUKH": ["white kurta (cream shirt + trousers used)"],
 }
