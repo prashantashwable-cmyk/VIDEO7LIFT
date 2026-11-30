@@ -30,12 +30,17 @@ def run(cmd):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frames", default=os.path.join(B, "frames"), help="folder with <SHOT>/f_####.jpg")
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args()
     tl = json.load(open(os.path.join(B, "timeline.json"), encoding="utf8"))
     fps = tl["fps"]
     clips = []
     os.makedirs(os.path.join(B, "clips"), exist_ok=True)
     for s in tl["shots"]:
-        fdir = os.path.join(B, "frames", s["id"])
+        fdir = os.path.join(a.frames, s["id"])
         have = len([f for f in os.listdir(fdir) if f.startswith("f_")]) if os.path.isdir(fdir) else 0
         if have != s["frames"]:
             raise SystemExit(f"{s['id']}: {have}/{s['frames']} frames rendered")
@@ -79,8 +84,8 @@ def main():
          "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text",
          "-metadata:s:s:0", "language=mar", "-metadata", "title=AIEC Elevator OS — 60s Proof (Marathi)",
-         "-movflags", "+faststart", "-t", f"{tl['total']:.3f}", OUT])
-    print("wrote", OUT)
+         "-movflags", "+faststart", "-t", f"{tl['total']:.3f}", a.out])
+    print("wrote", a.out)
 
 
 if __name__ == "__main__":
