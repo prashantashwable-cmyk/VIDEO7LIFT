@@ -1,3 +1,8 @@
 film/build/
 __pycache__/
 film3d/build/
+film_stick/*/voice/
+film_stick/*/project/output/
+film_stick/*/project/art/
+film_stick/*/project/fonts/
+film_stick/*/project/*.wav
