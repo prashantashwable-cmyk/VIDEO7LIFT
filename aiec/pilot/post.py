@@ -75,7 +75,11 @@ def main():
     os.makedirs(os.path.join(B, "clips"), exist_ok=True)
     clips = []
     for s in tl["shots"]:
-        clips.append(clip(s, fps, a.draft))
+        c = os.path.join(B, "clips", s["id"] + ".mp4")
+        fresh = os.path.exists(c) and os.path.getmtime(c) > max(
+            [os.path.getmtime(os.path.join(frames_dir(s), f)) for f in os.listdir(frames_dir(s))] or [0]) \
+            if os.path.isdir(frames_dir(s)) else False
+        clips.append(c if fresh and count(frames_dir(s)) >= s["frames"] else clip(s, fps, a.draft))
         print(f"  clip {s['id']:<20} {s['frames']}f")
     lst = os.path.join(B, "clips", "list.txt")
     with open(lst, "w") as f:
@@ -98,17 +102,19 @@ def main():
         fc.append(f"[eu{k}][dk{k}]overlay=enable='gte(t,{fi:.3f})'[ed{k}]")
         last = f"ed{k}"
     for k, o in enumerate(overlays):
-        inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{tl['total']:.3f}", "-i", os.path.join(B, "ov", o["file"])]
-        fi, fo = o["start"], max(o["start"] + o["fade"], o["end"] - o["fade"])
-        fc.append(f"[{idx}:v]format=rgba,fade=t=in:st={fi:.3f}:d={o['fade']}:alpha=1,"
-                  f"fade=t=out:st={fo:.3f}:d={o['fade']}:alpha=1[o{k}]")
-        fc.append(f"[{last}][o{k}]overlay=enable='between(t,{fi:.3f},{o['end']:.3f})'[w{k}]")
+        # each overlay only exists for its own span (shifted to its start) -> fast composite
+        span = max(0.1, o["end"] - o["start"])
+        inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{span:.3f}", "-i", os.path.join(B, "ov", o["file"])]
+        fo = max(o["fade"], span - o["fade"])
+        fc.append(f"[{idx}:v]format=rgba,fade=t=in:st=0:d={o['fade']}:alpha=1,"
+                  f"fade=t=out:st={fo:.3f}:d={o['fade']}:alpha=1,setpts=PTS-STARTPTS+{o['start']:.3f}/TB[o{k}]")
+        fc.append(f"[{last}][o{k}]overlay=eof_action=pass:enable='between(t,{o['start']:.3f},{o['end']:.3f})'[w{k}]")
         last, idx = f"w{k}", idx + 1
     fc.append("[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
     inputs += ["-i", srt]
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc),
          "-map", f"[{last}]", "-map", "[a]", "-map", f"{idx}:s",
-         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M",
+         "-c:v", "libx264", "-preset", "veryfast" if a.draft else "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M",
          "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k",
          "-c:s", "mov_text", "-metadata:s:s:0", "language=mar",
          "-metadata", "title=AIEC Elevator OS — 3-minute pilot (Marathi)" + (" [DRAFT]" if a.draft else ""),
