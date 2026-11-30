@@ -11,11 +11,18 @@ Marathi UI textures, edge-tts (scratch voices) or AI4Bharat IndicF5 (local voice
 | Milestone | काम | स्थिती |
 |---|---|---|
 | **M1** | पटकथा + पात्र-बायबल + shot manifest | ✅ 24 प्रकरणे, 50 shots, 43,200 frames = 30:00 ([SCREENPLAY_MARATHI.md](production/generated/SCREENPLAY_MARATHI.md)) |
-| **M2** | 60-सेकंदांचा Proof of Quality (राजेश सर, रात्री 2:00) | ⏳ रेंडरिंग सुरू (खालील मर्यादा पाहा) |
+| **M2** | 60-सेकंदांचा Proof of Quality (राजेश सर, रात्री 2:00) | 🟡 रेंडर पूर्ण, QC 12/12 PASS — **मंजुरीच्या प्रतीक्षेत** (खालील मर्यादा पाहा) |
 | M3 | 3-मिनिटांचा pilot | ⏳ M2 मंजुरीनंतर |
 | M4–M6 | सर्व shots, post, 30-min master | ⏳ GPU workstation वर |
 
 ### 60-second proof — काय सिद्ध होते, काय नाही
+
+![Proof contact sheet](proof/release/AIEC_PROOF_60S_contact_sheet.jpg)
+
+QC ([proof/release/AIEC_PROOF_60S_QC.json](proof/release/AIEC_PROOF_60S_QC.json)): 1080×1920 · 9:16 · 24.000 fps ·
+H.264 yuv420p · 60.000 s · AAC 48 kHz, audio/video sync · −14.6 LUFS · काळे gap/dead air नाही · 8 subtitle cues
+([SRT](proof/release/AIEC_PROOF_60S_MARATHI.srt)). 1,440 frames, सर्व frame-QC PASS. MP4 (~81 MB) git मध्ये नाही —
+`python aiec/proof/post.py` ने `aiec/build/proof/` मध्ये पुन्हा तयार होतो.
 
 सिद्ध होते (validated):
 - 9:16 framing, 24 fps, सहा shots ची सिनेमॅटिक भाषा: aerial city push-in, low-key bedroom, phone insert,
@@ -86,7 +93,9 @@ python aiec/proof/timeline.py                   # voices + locked 60.0 s timelin
 node   aiec/proof/ui/capture_ui.js              # Marathi screen textures + overlays (Playwright)
 python aiec/proof/scenes.py --all --save        # six .blend files in aiec/build/proof/blend/
 python aiec/blender/render_shot.py --blend aiec/build/proof/blend/P01_CITY_NIGHT.blend --shot P01_CITY_NIGHT
-#   (repeat per shot; add --percent 50 on CPU-only machines)
+#   (repeat per shot; add --percent 50 on CPU-only machines. Long runs: add --chunk 35 and re-run until
+#    `qc.py frames DIR --count N` passes — the bpy wheel segfaulted after ~50 frames per process here, and
+#    each run resumes from the last good frame)
 python aiec/tools/mix_audio.py aiec/build/proof/timeline.json aiec/build/proof/mix.wav
 python aiec/proof/post.py
 python aiec/tools/qc.py video aiec/build/proof/AIEC_PROOF_60S_MARATHI_1080x1920.mp4 --duration 60

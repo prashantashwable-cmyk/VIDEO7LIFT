@@ -65,14 +65,20 @@ def main():
           "eq=contrast=1.04:saturation=1.06,vignette=angle=PI/5,"
           "noise=c0s=7:c0f=t+u,format=yuv420p[v0]"]
     last, idx = "v0", 2
+    for k, o in enumerate(o for o in overlays if o.get("end_card")):
+        # blur + darken the picture under the end card, below every overlay so
+        # subtitles stay at full brightness
+        fi, d = o["start"], o["fade"]
+        fc.append(f"[{last}]split[ea{k}][eb{k}]")
+        fc.append(f"[eb{k}]gblur=sigma=16,format=rgba,fade=t=in:st={fi:.3f}:d={d}:alpha=1[ebl{k}]")
+        fc.append(f"[ea{k}][ebl{k}]overlay=enable='gte(t,{fi:.3f})'[eu{k}]")
+        fc.append(f"color=c=black:s={W}x{H}:r={fps}:d={tl['total']:.3f},format=rgba,colorchannelmixer=aa=0.55,"
+                  f"fade=t=in:st={fi:.3f}:d={d}:alpha=1[dk{k}]")
+        fc.append(f"[eu{k}][dk{k}]overlay=enable='gte(t,{fi:.3f})'[ed{k}]")
+        last = f"ed{k}"
     for k, o in enumerate(overlays):
         inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{tl['total']:.3f}", "-i", os.path.join(B, "ov", o["file"])]
         fi, fo = o["start"], max(o["start"] + o["fade"], o["end"] - o["fade"])
-        if o.get("end_card"):  # darken the picture under the end card
-            fc.append(f"color=c=black:s={W}x{H}:r={fps}:d={tl['total']:.3f},format=rgba,colorchannelmixer=aa=0.62,"
-                      f"fade=t=in:st={fi:.3f}:d={o['fade']}:alpha=1[dk{k}]")
-            fc.append(f"[{last}][dk{k}]overlay=enable='gte(t,{fi:.3f})'[d{k}]")
-            last = f"d{k}"
         fc.append(f"[{idx}:v]format=rgba,fade=t=in:st={fi:.3f}:d={o['fade']}:alpha=1,"
                   f"fade=t=out:st={fo:.3f}:d={o['fade']}:alpha=1[o{k}]")
         fc.append(f"[{last}][o{k}]overlay=enable='between(t,{fi:.3f},{o['end']:.3f})'[w{k}]")
@@ -81,7 +87,7 @@ def main():
     inputs += ["-i", srt]
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc),
          "-map", f"[{last}]", "-map", "[a]", "-map", f"{idx}:s",
-         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text",
          "-metadata:s:s:0", "language=mar", "-metadata", "title=AIEC Elevator OS — 60s Proof (Marathi)",
          "-movflags", "+faststart", "-t", f"{tl['total']:.3f}", a.out])
