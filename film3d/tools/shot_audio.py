@@ -2,6 +2,7 @@
 """Sound for a 3D shot: morning city ambience, a soft tanpura drone, and the voice lines placed in time.
 
 usage: python3 film3d/tools/shot_audio.py LINES.json VOICE_DIR SECONDS OUT.wav [--drone-db -30]
+         [--ambience exterior|office|dusk] [--sfx "2.4:shutter,3.0:ding"]
   LINES.json  lines with an "at" time in seconds (same ids as the marathi-voice batch)
   VOICE_DIR   output folder of `marathi_voice.py batch` (lines/<id>.wav)
 Writes a 48 kHz stereo WAV normalised to -16 LUFS. Needs numpy and ffmpeg.
@@ -86,6 +87,44 @@ def tanpura(n, sa=138.6):
     return out / (np.max(np.abs(out)) + 1e-9)
 
 
+def room_tone(n):
+    """Quiet indoor air: band-limited noise."""
+    x = rng.normal(0, 1, n).astype(np.float32)
+    spec = np.fft.rfft(x)
+    f = np.fft.rfftfreq(n, 1 / SR)
+    spec *= 1 / (1 + (f / 900.0) ** 2) * (f > 60)
+    y = np.fft.irfft(spec, n).astype(np.float32)
+    return y / (np.max(np.abs(y)) + 1e-9)
+
+
+def ceiling_fan(n, rate=4.6):
+    """The whoosh of a ceiling fan: noise swelling at the blade-pass rate."""
+    t = np.arange(n) / SR
+    whoosh = room_tone(n) * (0.55 + 0.45 * np.sin(2 * np.pi * rate * t) ** 2)
+    hum = 0.25 * np.sin(2 * np.pi * 50 * t) + 0.12 * np.sin(2 * np.pi * 100 * t)
+    return whoosh + hum * 0.4
+
+
+def sfx_sound(kind):
+    if kind == "shutter":
+        m = int(0.16 * SR)
+        t = np.arange(m) / SR
+        click = rng.normal(0, 1, m) * np.exp(-t * 90)
+        click[int(0.07 * SR):] += rng.normal(0, 1, m - int(0.07 * SR)) * np.exp(-(t[int(0.07 * SR):] - 0.07) * 120) * 0.8
+        return (click * 0.6).astype(np.float32)
+    if kind == "ding":
+        m = int(0.7 * SR)
+        t = np.arange(m) / SR
+        y = 0.5 * np.sin(2 * np.pi * 1318.5 * t) * np.exp(-t * 6)
+        y[int(0.12 * SR):] += 0.5 * np.sin(2 * np.pi * 1760 * t[:m - int(0.12 * SR)]) * np.exp(-t[:m - int(0.12 * SR)] * 6)
+        return y.astype(np.float32)
+    if kind == "tap":
+        m = int(0.05 * SR)
+        t = np.arange(m) / SR
+        return (np.sin(2 * np.pi * 900 * t) * np.exp(-t * 160) * 0.5).astype(np.float32)
+    raise SystemExit(f"unknown sfx {kind}")
+
+
 def db(x):
     return 10 ** (x / 20)
 
@@ -97,12 +136,30 @@ def main():
     ap.add_argument("seconds", type=float)
     ap.add_argument("out")
     ap.add_argument("--drone-db", type=float, default=-30)
+    ap.add_argument("--ambience", default="exterior", choices=["exterior", "office", "dusk"])
+    ap.add_argument("--sfx", default="")
     a = ap.parse_args()
     n = int(a.seconds * SR)
     mix = np.zeros((n, 2), np.float32)
-    tr = traffic(n) * db(-28)
+    amb = {"exterior": (-28, -30, None, None), "office": (-40, -44, -42, -36), "dusk": (-34, None, -40, None)}[a.ambience]
+    tr_db, bird_db, room_db, fan_db = amb
+    tr = traffic(n) * db(tr_db)
     mix += np.stack([tr, tr], axis=1)
-    mix += birds(n) * db(-30)
+    if bird_db is not None:
+        mix += birds(n) * db(bird_db)
+    if room_db is not None:
+        rt = room_tone(n) * db(room_db)
+        mix += np.stack([rt, rt], axis=1)
+    if fan_db is not None:
+        fn = ceiling_fan(n) * db(fan_db)
+        mix += np.stack([fn, fn * 0.9], axis=1)
+    for item in filter(None, a.sfx.split(",")):
+        t, kind = item.split(":")
+        snd = sfx_sound(kind) * db(-10)
+        i0 = int(float(t) * SR)
+        m = min(len(snd), n - i0)
+        if m > 0:
+            mix[i0:i0 + m] += np.stack([snd[:m], snd[:m]], axis=1)
     dr = tanpura(n) * db(a.drone_db)
     fade = np.minimum(1, np.arange(n) / (1.5 * SR))
     mix += np.stack([dr * fade, dr * fade], axis=1)

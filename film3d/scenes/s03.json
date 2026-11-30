@@ -1,0 +1,16 @@
+{
+  "id": "s03",
+  "script": "film3d/scenes/s03_site.py",
+  "seconds": 10.5,
+  "render_step": 2,
+  "samples": 8,
+  "mood": ["--time", "afternoon", "--heading", "205", "--fog-visibility", "2500"],
+  "ambience": "exterior",
+  "sfx": [[2.42, "shutter"], [2.9, "ding"]],
+  "title": {"text": "पहिला अंक", "sub": "एक संधी सापडते", "start": 0.2, "end": 2.4},
+  "location": {"text": "सह्याद्री निवास", "sub": "दुपार · निखिल शिंदे, फील्ड कर्मचारी", "start": 2.6, "end": 5.4},
+  "lines": [
+    {"id": "s03_a", "who": "NIKHIL", "text": "मी आज ही माहिती दिली म्हणजे उद्या ती हरवणार नाही.", "at": 0.6},
+    {"id": "s03_b", "who": "NIKHIL", "text": "कार्यालयाला जागा, फोटो आणि कोणाशी बोलायचं, हे सगळं एकत्र दिसेल.", "at": 4.8}
+  ]
+}

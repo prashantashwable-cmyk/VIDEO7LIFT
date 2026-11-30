@@ -3,41 +3,42 @@
 A 3D version of the AIEC story, built and rendered with Blender from Python, one shot at a time.
 Everything is procedural (no downloaded models), so any shot can be rebuilt from its script.
 
-## Shot 01 — सह्याद्री निवास, सकाळ
+## Scenes
 
-Old man and grandson at the entrance of the new building looking at the stairs; the camera cranes
-up the facade to Vinayak on the top-floor balcony. 8 s, 1080x1920.
+| Scene | What happens | Length | Light |
+|---|---|---|---|
+| `s01` सह्याद्री निवास, सकाळ | Old man and grandson at the stairs; crane up to Vinayak on the top balcony | 8 s | morning |
+| `s02` विनायकचं कार्यालय | Vinayak's notebooks, his promise, the call: "talk to AIEC"; insert on the phone | 15 s | afternoon, back window |
+| `s03` सह्याद्री निवास, दुपार | Act 1 title; Nikhil photographs the site, the app logs it with GPS and the duplicate check | 10.5 s | afternoon |
+| `s04` AIEC कार्यालय | Swati opens Nikhil's record on her monitor and phones him; Vinayak's line about trust | 11 s | blue hour, office lights |
+
+Each scene is one JSON file (lines, timings, light, sound, cards) plus one Blender script. One command
+makes it end to end:
 
 ```bash
-sudo bash film3d/tools/install_blender.sh                       # Blender 5.3 + software GL
-S=.claude/skills
-blender -b --factory-startup -P film3d/scenes/s01_building.py -- --save film3d/build/s01.blend
-blender -b film3d/build/s01.blend --factory-startup -P $S/blender-time-of-day/scripts/scene_mood.py -- \
-    --time morning --heading 235 --fog-visibility 2500 --save film3d/build/s01_lit.blend
-blender -b film3d/build/s01_lit.blend --factory-startup -P film3d/tools/cpu_render_settings.py \
-    -o film3d/build/frames_s01/f_#### -F PNG -s 1 -e 192 -a -- 8 720 1280
-SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3 $S/marathi-voice/scripts/marathi_voice.py batch \
-    film3d/scenes/s01_lines.json --cast $S/marathi-voice/assets/cast-aiec.json -o film3d/build/voice_s01
-python3 film3d/tools/shot_audio.py film3d/scenes/s01_lines.json film3d/build/voice_s01 8.0 film3d/build/s01_audio.wav
-node film3d/tools/text_cards.js film3d/scenes/s01_cards.json film3d/build/cards_s01
-python3 film3d/tools/assemble_shot.py film3d/scenes/s01_shot.json      # -> film3d/build/s01_building.mp4
+sudo bash film3d/tools/install_blender.sh                     # once: Blender 5.3 + software GL
+node film3d/assets/ui/make_ui.js                              # once: phone/monitor/notebook textures
+python3 film3d/tools/make_scene.py film3d/scenes/s02.json      # -> film3d/build/s02.mp4
+python3 film3d/tools/make_scene.py film3d/scenes/s02.json --steps build,light --preview 1,150,330   # quick stills
 ```
+
+Steps: build (scene script) → light (`blender-time-of-day` skill) → voice (`marathi-voice` skill) →
+audio (ambience + sfx + voice) → cards (Marathi subtitles, location/title cards) → render (Cycles, CPU)
+→ assemble (grade, grain, overlays, 1080x1920 H.264). `render_step: 2` renders every other frame and
+repeats it ("on twos", the clay-animation look) for slow shots; fast camera moves use 1.
 
 ## Files
 
 | Path | What |
 |---|---|
-| `scenes/s01_building.py` | Builds the set, the three characters, their animation and the crane camera |
-| `scenes/s01_lines.json` | The shot's Marathi line and when it starts |
-| `scenes/s01_cards.json`, `s01_shot.json` | Text overlays and the assembly spec |
-| `tools/cpu_render_settings.py` | Cycles settings for CPU-only renders (16 samples + OpenImageDenoise, persistent data) |
-| `tools/shot_audio.py` | Morning ambience (traffic, birds), a soft tanpura drone, voice placement, -16 LUFS |
-| `tools/text_cards.js` | Marathi subtitles and location cards as transparent PNGs (Blender and libass here can't shape Devanagari conjuncts) |
-| `tools/assemble_shot.py` | Frame interpolation (12 → 24 fps), upscale to 1080x1920, grade, grain, overlays, audio |
-| `assets/make_sign.js` | The "सह्याद्री निवास" name board texture |
-
-Lighting comes from the `blender-time-of-day` skill (measured sky + sun, haze); the other
-`blender-*` skills in `.claude/skills/` cover characters, rigging, faces, weather and rendering.
+| `lib/aiec3d.py` | Shared building blocks: materials, the building and street, characters (clay style, faces, elbows, seated pose, hair styles), phones and screens, rooms with grilled windows, office furniture, fan, lamps, cameras (keyed, over-the-shoulder, squared to a screen) |
+| `scenes/sNN.json`, `scenes/sNN_*.py` | Scene definitions and their Blender scripts |
+| `tools/make_scene.py` | Runs a scene end to end |
+| `tools/cpu_render_settings.py` | Cycles settings for CPU-only renders |
+| `tools/shot_audio.py` | Ambience (exterior, office with ceiling fan, dusk), tanpura drone, shutter/ding/tap sfx, voice placement, -16 LUFS |
+| `tools/text_cards.js` | Marathi subtitles, location and title cards as transparent PNGs |
+| `tools/assemble_shot.py` | Frames + audio + cards → final 9:16 MP4 |
+| `assets/make_sign.js`, `assets/ui/make_ui.js` | Name board, app screens, monitor dashboard, notebook pages, calendar, AIEC logo |
 
 ## Render cost on this cloud machine (4 CPU cores, no GPU)
 
