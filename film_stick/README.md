@@ -41,3 +41,17 @@ other scenes' size.
 - Captions are split into short phrases and snapped to the quietest moments in each voice line.
 - Music (tanpura + a slow Bhupali line) and street/home ambience are synthesised locally, so there's
   no licence question.
+
+## Scene 08 — Kavita, accounts (60 s)
+
+Same workflow as scene 06 (`film_stick/s08/`: `lines.json`, `make_art.py`, `build_project.py`; the builder
+reuses scene 06's caption, layer and region helpers). Seven shots: the three kinds of "I paid", the one
+question (did it land in the account?), matching the token message against the bank row, the
+confirmation stamp with recorder and approver kept apart, the locked next stage, the angry call and the
+money showing up, and Kavita's closing words.
+
+- `tools/b2ink.py` gained character extras so the cast is told apart at a glance: `braid`, `glasses`,
+  `kurta[_colour]`, `cap`, `moustache`, `tie`, and an `angry` mood. Note that a positive `torso`
+  angle leans toward −x.
+- `preview` renders at most 60 s, so the pauses between lines were tightened to keep the scene
+  (and Kavita's last line, ending at 59.4 s) inside one render.

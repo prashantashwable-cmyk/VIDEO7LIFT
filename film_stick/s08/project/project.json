@@ -1,0 +1,2949 @@
+{
+ "version": 1,
+ "style": "B2",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "font": "fonts/Kalam-Bold.ttf",
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0.3
+ },
+ "captions": [
+  {
+   "start": 0.15,
+   "end": 1.49,
+   "text": "कविताच्या टेबलावर"
+  },
+  {
+   "start": 1.49,
+   "end": 3.277,
+   "text": "पैशांची भाषा चालते."
+  },
+  {
+   "start": 3.577,
+   "end": 4.487,
+   "text": "कुणी म्हणतं,"
+  },
+  {
+   "start": 4.487,
+   "end": 5.707,
+   "text": "मी पाठवले."
+  },
+  {
+   "start": 5.707,
+   "end": 6.647,
+   "text": "कुणी स्क्रीनशॉट"
+  },
+  {
+   "start": 6.647,
+   "end": 7.717,
+   "text": "दाखवतं,"
+  },
+  {
+   "start": 7.717,
+   "end": 9.027,
+   "text": "कुणी व्यवहार"
+  },
+  {
+   "start": 9.027,
+   "end": 10.131,
+   "text": "क्रमांक सांगतं."
+  },
+  {
+   "start": 10.431,
+   "end": 12.181,
+   "text": "पण तिचा एकच प्रश्न."
+  },
+  {
+   "start": 12.181,
+   "end": 13.831,
+   "text": "रक्कम कंपनीच्या खात्यात"
+  },
+  {
+   "start": 13.831,
+   "end": 15.546,
+   "text": "प्रत्यक्ष जमा झाली का?"
+  },
+  {
+   "start": 15.996,
+   "end": 17.526,
+   "text": "विनायकचा टोकनचा"
+  },
+  {
+   "start": 17.526,
+   "end": 18.626,
+   "text": "संदेश येतो."
+  },
+  {
+   "start": 18.626,
+   "end": 19.866,
+   "text": "कविता बँकेची"
+  },
+  {
+   "start": 19.866,
+   "end": 21.496,
+   "text": "नोंद पाहते,"
+  },
+  {
+   "start": 21.496,
+   "end": 22.006,
+   "text": "रक्कम आणि"
+  },
+  {
+   "start": 22.006,
+   "end": 23.676,
+   "text": "संदर्भ जुळवते."
+  },
+  {
+   "start": 23.976,
+   "end": 24.756,
+   "text": "जुळलं,"
+  },
+  {
+   "start": 24.756,
+   "end": 26.636,
+   "text": "की ती खात्री नोंदवते."
+  },
+  {
+   "start": 26.636,
+   "end": 28.636,
+   "text": "पण स्वतःची नोंद,"
+  },
+  {
+   "start": 28.636,
+   "end": 30.642,
+   "text": "स्वतः मंजूर करत नाही."
+  },
+  {
+   "start": 31.092,
+   "end": 32.952,
+   "text": "पैसा पडताळला नाही,"
+  },
+  {
+   "start": 32.952,
+   "end": 34.042,
+   "text": "तर पुढचं पाऊल"
+  },
+  {
+   "start": 34.042,
+   "end": 35.05,
+   "text": "उघडत नाही."
+  },
+  {
+   "start": 35.55,
+   "end": 36.83,
+   "text": "मी पैसे पाठवलेत!"
+  },
+  {
+   "start": 36.83,
+   "end": 38.723,
+   "text": "मग काम का थांबलं?"
+  },
+  {
+   "start": 39.023,
+   "end": 40.133,
+   "text": "स्क्रीनशॉट हा"
+  },
+  {
+   "start": 40.133,
+   "end": 41.793,
+   "text": "अंतिम पुरावा नाही."
+  },
+  {
+   "start": 41.793,
+   "end": 43.413,
+   "text": "एकदा व्यवहाराचा"
+  },
+  {
+   "start": 43.413,
+   "end": 45.512,
+   "text": "संदर्भ तपासून पाहा."
+  },
+  {
+   "start": 45.962,
+   "end": 47.212,
+   "text": "थोड्या वेळाने,"
+  },
+  {
+   "start": 47.212,
+   "end": 49.082,
+   "text": "पैसे खात्यात दिसतात."
+  },
+  {
+   "start": 49.082,
+   "end": 51.491,
+   "text": "कविता नोंद पूर्ण करते."
+  },
+  {
+   "start": 51.991,
+   "end": 53.911,
+   "text": "पैसे आले असं ऐकणं,"
+  },
+  {
+   "start": 53.911,
+   "end": 54.941,
+   "text": "आणि खात्यात आलेत"
+  },
+  {
+   "start": 54.941,
+   "end": 57.141,
+   "text": "याची खात्री करणं,"
+  },
+  {
+   "start": 57.141,
+   "end": 58.271,
+   "text": "या दोन वेगळ्या"
+  },
+  {
+   "start": 58.271,
+   "end": 59.43,
+   "text": "गोष्टी आहेत."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 10.181,
+   "layers": [
+    {
+     "type": "image",
+     "id": "office",
+     "path": "art/office_room.png",
+     "x": 0,
+     "y": 420,
+     "w": 1280
+    },
+    {
+     "type": "text",
+     "id": "h-acc",
+     "text": "हिशेब विभाग",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "text",
+     "id": "h-acc-sub",
+     "text": "दुपार",
+     "x": 115,
+     "y": 380,
+     "size": 60,
+     "bold": false,
+     "color": "#7a4b2a",
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 115,
+       "y": 380,
+       "alpha": 1
+      }
+     ],
+     "from": 1.0
+    },
+    {
+     "type": "image",
+     "id": "kavita-desk",
+     "path": "art/kavita_desk.png",
+     "x": 150,
+     "y": 880,
+     "w": 900,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 0.45,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 0.9,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 1.35,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 1.8,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 2.25,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 2.7,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 3.15,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 3.6,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 4.05,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 4.5,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 4.95,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 5.4,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 5.85,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 6.3,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 6.75,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 7.2,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 7.65,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 8.1,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 8.55,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 9.0,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 9.45,
+       "x": 150,
+       "y": 876
+      },
+      {
+       "t": 9.9,
+       "x": 150,
+       "y": 884
+      },
+      {
+       "t": 10.181,
+       "x": 150,
+       "y": 880
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Kavita types, reading the bank statement on her screen"
+     }
+    },
+    {
+     "type": "image",
+     "id": "bubble",
+     "path": "art/bubble.png",
+     "x": 80,
+     "y": 520,
+     "w": 420,
+     "keys": [
+      {
+       "t": 4.887,
+       "x": 80,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 10.181,
+       "x": 80,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Someone says 'I sent it'"
+     },
+     "from": 4.887
+    },
+    {
+     "type": "text",
+     "id": "bubble-t",
+     "text": "मी पाठवले!",
+     "x": 130,
+     "y": 560,
+     "size": 60,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 4.887,
+       "x": 130,
+       "y": 560,
+       "alpha": 1
+      },
+      {
+       "t": 10.181,
+       "x": 130,
+       "y": 554,
+       "alpha": 1
+      }
+     ],
+     "from": 4.887
+    },
+    {
+     "type": "image",
+     "id": "shot",
+     "path": "art/phone_screenshot.png",
+     "x": 560,
+     "y": 470,
+     "w": 190,
+     "keys": [
+      {
+       "t": 6.107,
+       "x": 560,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 10.181,
+       "x": 560,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Someone shows a payment screenshot"
+     },
+     "from": 6.107
+    },
+    {
+     "type": "image",
+     "id": "slip",
+     "path": "art/slip.png",
+     "x": 770,
+     "y": 650,
+     "w": 340,
+     "keys": [
+      {
+       "t": 8.117,
+       "x": 770,
+       "y": 650,
+       "alpha": 1
+      },
+      {
+       "t": 10.181,
+       "x": 770,
+       "y": 644,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Someone reads out a transaction number"
+     },
+     "from": 8.117
+    },
+    {
+     "type": "text",
+     "id": "slip-t",
+     "text": "व्यवहार क्र.",
+     "x": 810,
+     "y": 700,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 8.117,
+       "x": 810,
+       "y": 700,
+       "alpha": 1
+      },
+      {
+       "t": 10.181,
+       "x": 810,
+       "y": 694,
+       "alpha": 1
+      }
+     ],
+     "from": 8.117
+    }
+   ],
+   "portrait": {
+    "intent": "Heading on top; the three kinds of 'I paid' pop up above Kavita at her desk.",
+    "background_ids": [
+     "office"
+    ],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-acc",
+       "h-acc-sub"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "claims",
+      "role": "information",
+      "layer_ids": [
+       "bubble",
+       "bubble-t",
+       "shot",
+       "slip",
+       "slip-t"
+      ],
+      "region": {
+       "x": 80,
+       "y": 460,
+       "w": 1040,
+       "h": 420
+      },
+      "intent": "Bubble, screenshot and slip, left to right, as each is named"
+     },
+     {
+      "id": "desk",
+      "role": "actor",
+      "layer_ids": [
+       "kavita-desk"
+      ],
+      "region": {
+       "x": 150,
+       "y": 880,
+       "w": 900,
+       "h": 785
+      },
+      "intent": "Kavita at her desk with the statement on screen"
+     }
+    ]
+   }
+  },
+  {
+   "start": 10.181,
+   "end": 15.746,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-q",
+     "text": "एकच प्रश्न",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "bank",
+     "path": "art/bank.png",
+     "x": 120,
+     "y": 560,
+     "w": 440,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 120,
+       "y": 564
+      },
+      {
+       "t": 1.3,
+       "x": 120,
+       "y": 556
+      },
+      {
+       "t": 2.6,
+       "x": 120,
+       "y": 564
+      },
+      {
+       "t": 3.9,
+       "x": 120,
+       "y": 556
+      },
+      {
+       "t": 5.2,
+       "x": 120,
+       "y": 564
+      },
+      {
+       "t": 5.565,
+       "x": 120,
+       "y": 560
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The company's bank account"
+     }
+    },
+    {
+     "type": "image",
+     "id": "coin0",
+     "path": "art/coin.png",
+     "x": 200,
+     "y": 300,
+     "w": 90,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 200,
+       "y": 420,
+       "alpha": 1
+      },
+      {
+       "t": 1.4,
+       "x": 330,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 1.7,
+       "x": 330,
+       "y": 660,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "Money heads for the bank"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "image",
+     "id": "coin1",
+     "path": "art/coin.png",
+     "x": 330,
+     "y": 300,
+     "w": 90,
+     "keys": [
+      {
+       "t": 0.9,
+       "x": 330,
+       "y": 420,
+       "alpha": 1
+      },
+      {
+       "t": 1.7,
+       "x": 330,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 2.0,
+       "x": 330,
+       "y": 660,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "Money heads for the bank"
+     },
+     "from": 0.9
+    },
+    {
+     "type": "image",
+     "id": "coin2",
+     "path": "art/coin.png",
+     "x": 460,
+     "y": 300,
+     "w": 90,
+     "keys": [
+      {
+       "t": 1.2,
+       "x": 460,
+       "y": 420,
+       "alpha": 1
+      },
+      {
+       "t": 2.0,
+       "x": 330,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 2.3,
+       "x": 330,
+       "y": 660,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "Money heads for the bank"
+     },
+     "from": 1.2
+    },
+    {
+     "type": "image",
+     "id": "q-card",
+     "path": "art/card_wide.png",
+     "x": 110,
+     "y": 1080,
+     "w": 620,
+     "keys": [
+      {
+       "t": 2.2,
+       "x": 110,
+       "y": 1080,
+       "alpha": 1
+      },
+      {
+       "t": 5.565,
+       "x": 110,
+       "y": 1074,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Kavita's only question"
+     },
+     "from": 2.2
+    },
+    {
+     "type": "text",
+     "id": "q-t",
+     "text": "खात्यात प्रत्यक्ष जमा?",
+     "x": 160,
+     "y": 1150,
+     "size": 62,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 540,
+     "keys": [
+      {
+       "t": 2.2,
+       "x": 160,
+       "y": 1150,
+       "alpha": 1
+      },
+      {
+       "t": 5.565,
+       "x": 160,
+       "y": 1144,
+       "alpha": 1
+      }
+     ],
+     "from": 2.2
+    },
+    {
+     "type": "image",
+     "id": "kavita-ask",
+     "path": "art/kavita_point_left.png",
+     "x": 720,
+     "y": 760,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 726,
+       "y": 760
+      },
+      {
+       "t": 1.1,
+       "x": 714,
+       "y": 760
+      },
+      {
+       "t": 2.2,
+       "x": 726,
+       "y": 760
+      },
+      {
+       "t": 3.3,
+       "x": 714,
+       "y": 760
+      },
+      {
+       "t": 4.4,
+       "x": 726,
+       "y": 760
+      },
+      {
+       "t": 5.5,
+       "x": 714,
+       "y": 760
+      },
+      {
+       "t": 5.565,
+       "x": 720,
+       "y": 760
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Kavita points at the bank: has it really arrived?"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The bank on the left with coins going in; Kavita on the right pointing at it; her question below the bank.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-q"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "bank-q",
+      "role": "information",
+      "layer_ids": [
+       "bank",
+       "coin0",
+       "coin1",
+       "coin2",
+       "q-card",
+       "q-t"
+      ],
+      "region": {
+       "x": 100,
+       "y": 290,
+       "w": 660,
+       "h": 1080
+      },
+      "intent": "Money going into the bank and the question under it"
+     },
+     {
+      "id": "ask",
+      "role": "actor",
+      "layer_ids": [
+       "kavita-ask"
+      ],
+      "region": {
+       "x": 720,
+       "y": 760,
+       "w": 400,
+       "h": 660
+      },
+      "intent": "Kavita points across at the bank, asking whether the money has really arrived"
+     }
+    ]
+   }
+  },
+  {
+   "start": 15.746,
+   "end": 23.726,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-match",
+     "text": "जुळवणी",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "msg",
+     "path": "art/msg_card.png",
+     "x": 80,
+     "y": 470,
+     "w": 520,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 80,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 80,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Vinayak's 'token paid' message arrives"
+     },
+     "from": 0.7
+    },
+    {
+     "type": "text",
+     "id": "msg-t",
+     "text": "टोकन भरलं",
+     "x": 230,
+     "y": 520,
+     "size": 54,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 230,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 230,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "from": 0.7
+    },
+    {
+     "type": "text",
+     "id": "msg-from",
+     "text": "— विनायक",
+     "x": 250,
+     "y": 600,
+     "size": 44,
+     "bold": false,
+     "color": "#4f6d8a",
+     "keys": [
+      {
+       "t": 0.9,
+       "x": 250,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 250,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "from": 0.9
+    },
+    {
+     "type": "image",
+     "id": "statement",
+     "path": "art/statement.png",
+     "x": 640,
+     "y": 460,
+     "w": 470,
+     "keys": [
+      {
+       "t": 3.28,
+       "x": 640,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 640,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The bank statement, with the matching row"
+     },
+     "from": 3.28
+    },
+    {
+     "type": "text",
+     "id": "st-t",
+     "text": "बँकेची नोंद",
+     "x": 700,
+     "y": 512,
+     "size": 40,
+     "bold": true,
+     "color": "#ffffff",
+     "keys": [
+      {
+       "t": 3.28,
+       "x": 700,
+       "y": 512,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 700,
+       "y": 506,
+       "alpha": 1
+      }
+     ],
+     "from": 3.28
+    },
+    {
+     "type": "image",
+     "id": "arrow",
+     "path": "art/arrow.png",
+     "x": 520,
+     "y": 700,
+     "w": 120,
+     "keys": [
+      {
+       "t": 6.45,
+       "x": 520,
+       "y": 700,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 520,
+       "y": 694,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Message and bank row are compared"
+     },
+     "from": 6.45
+    },
+    {
+     "type": "text",
+     "id": "m-amt",
+     "text": "रक्कम",
+     "x": 130,
+     "y": 820,
+     "size": 64,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 6.15,
+       "x": 130,
+       "y": 820,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 130,
+       "y": 814,
+       "alpha": 1
+      }
+     ],
+     "from": 6.15
+    },
+    {
+     "type": "image",
+     "id": "tick-amt",
+     "path": "art/tick.png",
+     "x": 340,
+     "y": 800,
+     "w": 90,
+     "keys": [
+      {
+       "t": 6.75,
+       "x": 340,
+       "y": 800,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 340,
+       "y": 794,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The amount matches"
+     },
+     "from": 6.75
+    },
+    {
+     "type": "text",
+     "id": "m-ref",
+     "text": "संदर्भ",
+     "x": 130,
+     "y": 940,
+     "size": 64,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 6.66,
+       "x": 130,
+       "y": 940,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 130,
+       "y": 934,
+       "alpha": 1
+      }
+     ],
+     "from": 6.66
+    },
+    {
+     "type": "image",
+     "id": "tick-ref",
+     "path": "art/tick.png",
+     "x": 340,
+     "y": 920,
+     "w": 90,
+     "keys": [
+      {
+       "t": 7.26,
+       "x": 340,
+       "y": 920,
+       "alpha": 1
+      },
+      {
+       "t": 7.979,
+       "x": 340,
+       "y": 914,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The reference matches"
+     },
+     "from": 7.26
+    },
+    {
+     "type": "image",
+     "id": "kavita-desk2",
+     "path": "art/kavita_desk.png",
+     "x": 160,
+     "y": 1130,
+     "w": 620,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 0.45,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 0.9,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 1.35,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 1.8,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 2.25,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 2.7,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 3.15,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 3.6,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 4.05,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 4.5,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 4.95,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 5.4,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 5.85,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 6.3,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 6.75,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 7.2,
+       "x": 160,
+       "y": 1134
+      },
+      {
+       "t": 7.65,
+       "x": 160,
+       "y": 1126
+      },
+      {
+       "t": 7.979,
+       "x": 160,
+       "y": 1130
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Kavita checks the statement line by line"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Message top left, bank statement top right, the two ticks between; Kavita at her desk below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-match"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "match",
+      "role": "information",
+      "layer_ids": [
+       "msg",
+       "msg-t",
+       "msg-from",
+       "statement",
+       "st-t",
+       "arrow",
+       "m-amt",
+       "tick-amt",
+       "m-ref",
+       "tick-ref"
+      ],
+      "region": {
+       "x": 80,
+       "y": 460,
+       "w": 1040,
+       "h": 620
+      },
+      "intent": "What is compared, and both ticks"
+     },
+     {
+      "id": "desk2",
+      "role": "actor",
+      "layer_ids": [
+       "kavita-desk2"
+      ],
+      "region": {
+       "x": 160,
+       "y": 1080,
+       "w": 640,
+       "h": 585
+      },
+      "intent": "Kavita at her desk typing while she compares the message with the statement"
+     }
+    ]
+   }
+  },
+  {
+   "start": 23.726,
+   "end": 30.842,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-ok",
+     "text": "खात्री",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "statement2",
+     "path": "art/statement.png",
+     "x": 330,
+     "y": 400,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 330,
+       "y": 403
+      },
+      {
+       "t": 1.4,
+       "x": 330,
+       "y": 397
+      },
+      {
+       "t": 2.8,
+       "x": 330,
+       "y": 403
+      },
+      {
+       "t": 4.2,
+       "x": 330,
+       "y": 397
+      },
+      {
+       "t": 5.6,
+       "x": 330,
+       "y": 403
+      },
+      {
+       "t": 7.0,
+       "x": 330,
+       "y": 397
+      },
+      {
+       "t": 7.116,
+       "x": 330,
+       "y": 400
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The matched bank row"
+     }
+    },
+    {
+     "type": "image",
+     "id": "stamp",
+     "path": "art/stamp_ring.png",
+     "x": 470,
+     "y": 520,
+     "w": 260,
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 470,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 7.116,
+       "x": 470,
+       "y": 520,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Kavita stamps the payment as confirmed"
+     },
+     "from": 0.8
+    },
+    {
+     "type": "text",
+     "id": "stamp-t",
+     "text": "खात्री",
+     "x": 530,
+     "y": 610,
+     "size": 64,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 530,
+       "y": 610,
+       "alpha": 1
+      },
+      {
+       "t": 7.116,
+       "x": 530,
+       "y": 610,
+       "alpha": 1
+      }
+     ],
+     "from": 0.8
+    },
+    {
+     "type": "image",
+     "id": "divider",
+     "path": "art/divider.png",
+     "x": 620,
+     "y": 960,
+     "w": 30,
+     "keys": [
+      {
+       "t": 3.31,
+       "x": 620,
+       "y": 960,
+       "alpha": 1
+      },
+      {
+       "t": 7.116,
+       "x": 620,
+       "y": 954,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Recording and approving are kept apart"
+     },
+     "from": 3.31
+    },
+    {
+     "type": "text",
+     "id": "lab-rec",
+     "text": "नोंद : कविता",
+     "x": 120,
+     "y": 960,
+     "size": 54,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 3.31,
+       "x": 120,
+       "y": 960,
+       "alpha": 1
+      },
+      {
+       "t": 7.116,
+       "x": 120,
+       "y": 954,
+       "alpha": 1
+      }
+     ],
+     "from": 3.31
+    },
+    {
+     "type": "image",
+     "id": "kavita-rec",
+     "path": "art/kavita_point.png",
+     "x": 150,
+     "y": 1040,
+     "w": 360,
+     "keys": [
+      {
+       "t": 3.31,
+       "x": 150,
+       "y": 1040,
+       "alpha": 1
+      },
+      {
+       "t": 7.116,
+       "x": 150,
+       "y": 1034,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Kavita records the payment"
+     },
+     "from": 3.31
+    },
+    {
+     "type": "text",
+     "id": "lab-app",
+     "text": "मंजुरी : दुसरी व्यक्ती",
+     "x": 680,
+     "y": 960,
+     "size": 50,
+     "bold": true,
+     "color": "#4f6d8a",
+     "w": 440,
+     "keys": [
+      {
+       "t": 3.91,
+       "x": 680,
+       "y": 960,
+       "alpha": 1
+      },
+      {
+       "t": 7.116,
+       "x": 680,
+       "y": 954,
+       "alpha": 1
+      }
+     ],
+     "from": 3.91
+    },
+    {
+     "type": "image",
+     "id": "approver",
+     "path": "art/approver.png",
+     "x": 720,
+     "y": 1040,
+     "w": 360,
+     "keys": [
+      {
+       "t": 3.91,
+       "x": 720,
+       "y": 1040,
+       "alpha": 1
+      },
+      {
+       "t": 7.116,
+       "x": 720,
+       "y": 1034,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "A different person approves it"
+     },
+     "from": 3.91
+    }
+   ],
+   "portrait": {
+    "intent": "The stamped statement on top; below it, Kavita (records) and a colleague (approves), split by a dashed line.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-ok"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "stamp",
+      "role": "information",
+      "layer_ids": [
+       "statement2",
+       "stamp",
+       "stamp-t"
+      ],
+      "region": {
+       "x": 320,
+       "y": 390,
+       "w": 480,
+       "h": 520
+      },
+      "intent": "The matched bank row gets Kavita's confirmation stamp"
+     },
+     {
+      "id": "split",
+      "role": "actor",
+      "layer_ids": [
+       "divider",
+       "lab-rec",
+       "kavita-rec",
+       "lab-app",
+       "approver"
+      ],
+      "region": {
+       "x": 100,
+       "y": 890,
+       "w": 1020,
+       "h": 775
+      },
+      "intent": "Kavita records the payment on one side of the line; a different colleague approves it on the other"
+     }
+    ]
+   }
+  },
+  {
+   "start": 30.842,
+   "end": 35.25,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-next",
+     "text": "पुढचं पाऊल",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "step0",
+     "path": "art/step_card.png",
+     "x": 80,
+     "y": 760,
+     "w": 280,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 80,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 80,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Stage: टोकन"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "step0-t",
+     "text": "टोकन",
+     "x": 110,
+     "y": 810,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 230,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 110,
+       "y": 810,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 110,
+       "y": 804,
+       "alpha": 1
+      }
+     ],
+     "from": 0.6
+    },
+    {
+     "type": "image",
+     "id": "step1",
+     "path": "art/step_card.png",
+     "x": 440,
+     "y": 760,
+     "w": 280,
+     "keys": [
+      {
+       "t": 0.95,
+       "x": 440,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 440,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Stage: माल"
+     },
+     "from": 0.95
+    },
+    {
+     "type": "text",
+     "id": "step1-t",
+     "text": "माल",
+     "x": 470,
+     "y": 810,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 230,
+     "keys": [
+      {
+       "t": 0.95,
+       "x": 470,
+       "y": 810,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 470,
+       "y": 804,
+       "alpha": 1
+      }
+     ],
+     "from": 0.95
+    },
+    {
+     "type": "image",
+     "id": "step2",
+     "path": "art/step_card.png",
+     "x": 800,
+     "y": 760,
+     "w": 280,
+     "keys": [
+      {
+       "t": 1.3,
+       "x": 800,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 800,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Stage: अंतिम हप्ता"
+     },
+     "from": 1.3
+    },
+    {
+     "type": "text",
+     "id": "step2-t",
+     "text": "अंतिम हप्ता",
+     "x": 830,
+     "y": 810,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 230,
+     "keys": [
+      {
+       "t": 1.3,
+       "x": 830,
+       "y": 810,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 830,
+       "y": 804,
+       "alpha": 1
+      }
+     ],
+     "from": 1.3
+    },
+    {
+     "type": "image",
+     "id": "ar1",
+     "path": "art/arrow.png",
+     "x": 360,
+     "y": 820,
+     "w": 80,
+     "keys": [
+      {
+       "t": 0.9,
+       "x": 360,
+       "y": 820,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 360,
+       "y": 814,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The stages follow one another"
+     },
+     "from": 0.9
+    },
+    {
+     "type": "image",
+     "id": "ar2",
+     "path": "art/arrow.png",
+     "x": 720,
+     "y": 820,
+     "w": 80,
+     "keys": [
+      {
+       "t": 1.25,
+       "x": 720,
+       "y": 820,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 720,
+       "y": 814,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The stages follow one another"
+     },
+     "from": 1.25
+    },
+    {
+     "type": "text",
+     "id": "pending",
+     "text": "पडताळणी बाकी",
+     "x": 110,
+     "y": 960,
+     "size": 52,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 0.65,
+       "x": 110,
+       "y": 960,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 110,
+       "y": 954,
+       "alpha": 1
+      }
+     ],
+     "from": 0.65
+    },
+    {
+     "type": "image",
+     "id": "lock",
+     "path": "art/lock_closed.png",
+     "x": 500,
+     "y": 520,
+     "w": 160,
+     "keys": [
+      {
+       "t": 2.46,
+       "x": 500,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 2.61,
+       "x": 500,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 4.408,
+       "x": 500,
+       "y": 520,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The next stage stays locked until the money is verified"
+     },
+     "from": 2.46
+    },
+    {
+     "type": "image",
+     "id": "kavita-think",
+     "path": "art/kavita_desk_puzzled.png",
+     "x": 250,
+     "y": 1080,
+     "w": 700,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 250,
+       "y": 1084
+      },
+      {
+       "t": 0.45,
+       "x": 250,
+       "y": 1076
+      },
+      {
+       "t": 0.9,
+       "x": 250,
+       "y": 1084
+      },
+      {
+       "t": 1.35,
+       "x": 250,
+       "y": 1076
+      },
+      {
+       "t": 1.8,
+       "x": 250,
+       "y": 1084
+      },
+      {
+       "t": 2.25,
+       "x": 250,
+       "y": 1076
+      },
+      {
+       "t": 2.7,
+       "x": 250,
+       "y": 1084
+      },
+      {
+       "t": 3.15,
+       "x": 250,
+       "y": 1076
+      },
+      {
+       "t": 3.6,
+       "x": 250,
+       "y": 1084
+      },
+      {
+       "t": 4.05,
+       "x": 250,
+       "y": 1076
+      },
+      {
+       "t": 4.408,
+       "x": 250,
+       "y": 1080
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Kavita waits for the money to show in the bank"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Three stage cards in a row; a lock drops on the next one; Kavita at her desk below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-next"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "steps",
+      "role": "information",
+      "layer_ids": [
+       "step0",
+       "step0-t",
+       "step1",
+       "step1-t",
+       "step2",
+       "step2-t",
+       "ar1",
+       "ar2",
+       "pending",
+       "lock"
+      ],
+      "region": {
+       "x": 80,
+       "y": 390,
+       "w": 1040,
+       "h": 710
+      },
+      "intent": "Stages, the lock and the pending note"
+     },
+     {
+      "id": "think",
+      "role": "actor",
+      "layer_ids": [
+       "kavita-think"
+      ],
+      "region": {
+       "x": 250,
+       "y": 1100,
+       "w": 700,
+       "h": 565
+      },
+      "intent": "Kavita at her desk, waiting until the payment shows in the bank"
+     }
+    ]
+   }
+  },
+  {
+   "start": 35.25,
+   "end": 51.641,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-call",
+     "text": "फोनवर",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "divider2",
+     "path": "art/divider.png",
+     "x": 620,
+     "y": 760,
+     "w": 30
+    },
+    {
+     "type": "image",
+     "id": "cust-angry",
+     "path": "art/customer_angry.png",
+     "x": 120,
+     "y": 860,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 120,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 0.5,
+       "x": 132,
+       "y": 856
+      },
+      {
+       "t": 1.0,
+       "x": 118,
+       "y": 862
+      },
+      {
+       "t": 1.5,
+       "x": 130,
+       "y": 856
+      },
+      {
+       "t": 10.662,
+       "x": 124,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 11.012,
+       "x": 124,
+       "y": 860,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The customer, angry, on the phone"
+     }
+    },
+    {
+     "type": "image",
+     "id": "cust-calm",
+     "path": "art/customer_calm.png",
+     "x": 124,
+     "y": 860,
+     "w": 400,
+     "keys": [
+      {
+       "t": 11.012,
+       "x": 124,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 16.391,
+       "x": 124,
+       "y": 856,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The money shows up; he calms down"
+     },
+     "from": 11.012
+    },
+    {
+     "type": "image",
+     "id": "kav-phone",
+     "path": "art/kavita_phone.png",
+     "x": 720,
+     "y": 860,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 720,
+       "y": 863
+      },
+      {
+       "t": 1.2,
+       "x": 720,
+       "y": 857
+      },
+      {
+       "t": 2.4,
+       "x": 720,
+       "y": 863
+      },
+      {
+       "t": 3.6,
+       "x": 720,
+       "y": 857
+      },
+      {
+       "t": 4.8,
+       "x": 720,
+       "y": 863
+      },
+      {
+       "t": 6.0,
+       "x": 720,
+       "y": 857
+      },
+      {
+       "t": 7.2,
+       "x": 720,
+       "y": 863
+      },
+      {
+       "t": 8.4,
+       "x": 720,
+       "y": 857
+      },
+      {
+       "t": 9.6,
+       "x": 720,
+       "y": 863
+      },
+      {
+       "t": 10.8,
+       "x": 720,
+       "y": 857
+      },
+      {
+       "t": 12.0,
+       "x": 720,
+       "y": 863
+      },
+      {
+       "t": 13.2,
+       "x": 720,
+       "y": 857
+      },
+      {
+       "t": 14.4,
+       "x": 720,
+       "y": 863
+      },
+      {
+       "t": 15.6,
+       "x": 720,
+       "y": 857
+      },
+      {
+       "t": 16.391,
+       "x": 720,
+       "y": 860
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Kavita answers calmly"
+     }
+    },
+    {
+     "type": "image",
+     "id": "bubble2",
+     "path": "art/bubble.png",
+     "x": 60,
+     "y": 470,
+     "w": 520,
+     "keys": [
+      {
+       "t": 0.5,
+       "x": 60,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 3.773,
+       "x": 60,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 4.173,
+       "x": 60,
+       "y": 470,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "'I sent the money! Why has work stopped?'"
+     },
+     "from": 0.5
+    },
+    {
+     "type": "text",
+     "id": "bubble2-t",
+     "text": "मी पैसे पाठवलेत!",
+     "x": 100,
+     "y": 515,
+     "size": 54,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.5,
+       "x": 100,
+       "y": 515,
+       "alpha": 1
+      },
+      {
+       "t": 3.773,
+       "x": 100,
+       "y": 515,
+       "alpha": 1
+      },
+      {
+       "t": 4.173,
+       "x": 100,
+       "y": 515,
+       "alpha": 0
+      }
+     ],
+     "from": 0.5
+    },
+    {
+     "type": "image",
+     "id": "shot2",
+     "path": "art/phone_screenshot.png",
+     "x": 200,
+     "y": 440,
+     "w": 170,
+     "keys": [
+      {
+       "t": 4.373,
+       "x": 200,
+       "y": 440,
+       "alpha": 1
+      },
+      {
+       "t": 10.712,
+       "x": 200,
+       "y": 440,
+       "alpha": 1
+      },
+      {
+       "t": 11.112,
+       "x": 200,
+       "y": 440,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "His screenshot"
+     },
+     "from": 4.373
+    },
+    {
+     "type": "image",
+     "id": "cross",
+     "path": "art/cross.png",
+     "x": 250,
+     "y": 540,
+     "w": 100,
+     "keys": [
+      {
+       "t": 5.373,
+       "x": 250,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 10.712,
+       "x": 250,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 11.112,
+       "x": 250,
+       "y": 540,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A screenshot is not the final proof"
+     },
+     "from": 5.373
+    },
+    {
+     "type": "image",
+     "id": "card6",
+     "path": "art/card_wide.png",
+     "x": 580,
+     "y": 470,
+     "w": 520,
+     "keys": [
+      {
+       "t": 4.373,
+       "x": 580,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 16.391,
+       "x": 580,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Kavita's answer, then the result"
+     },
+     "from": 4.373
+    },
+    {
+     "type": "text",
+     "id": "card6-a",
+     "text": "स्क्रीनशॉट अंतिम पुरावा नाही",
+     "x": 620,
+     "y": 520,
+     "size": 46,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 440,
+     "keys": [
+      {
+       "t": 4.373,
+       "x": 620,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 10.712,
+       "x": 620,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 11.112,
+       "x": 620,
+       "y": 520,
+       "alpha": 0
+      }
+     ],
+     "from": 4.373
+    },
+    {
+     "type": "text",
+     "id": "card6-b",
+     "text": "पैसे खात्यात जमा",
+     "x": 620,
+     "y": 520,
+     "size": 52,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 440,
+     "keys": [
+      {
+       "t": 11.412,
+       "x": 620,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 16.391,
+       "x": 620,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "from": 11.412
+    },
+    {
+     "type": "image",
+     "id": "tick6",
+     "path": "art/tick.png",
+     "x": 960,
+     "y": 600,
+     "w": 100,
+     "keys": [
+      {
+       "t": 11.712,
+       "x": 960,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 16.391,
+       "x": 960,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Received and recorded"
+     },
+     "from": 11.712
+    },
+    {
+     "type": "text",
+     "id": "done",
+     "text": "नोंद पूर्ण",
+     "x": 760,
+     "y": 1580,
+     "size": 54,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 13.712,
+       "x": 760,
+       "y": 1580,
+       "alpha": 1
+      },
+      {
+       "t": 16.391,
+       "x": 760,
+       "y": 1574,
+       "alpha": 1
+      }
+     ],
+     "from": 13.712
+    }
+   ],
+   "portrait": {
+    "intent": "Customer left, Kavita right, a dashed line between; his bubble, then her answer card, then the money shows up.",
+    "background_ids": [
+     "divider2"
+    ],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-call"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "talk",
+      "role": "information",
+      "layer_ids": [
+       "bubble2",
+       "bubble2-t",
+       "shot2",
+       "cross",
+       "card6",
+       "card6-a",
+       "card6-b",
+       "tick6"
+      ],
+      "region": {
+       "x": 80,
+       "y": 430,
+       "w": 1040,
+       "h": 420
+      },
+      "intent": "What each side says, then the result"
+     },
+     {
+      "id": "callers",
+      "role": "actor",
+      "layer_ids": [
+       "cust-angry",
+       "cust-calm",
+       "kav-phone",
+       "done"
+      ],
+      "region": {
+       "x": 100,
+       "y": 860,
+       "w": 1020,
+       "h": 805
+      },
+      "intent": "The angry customer on the left and calm Kavita on the right, each on the phone; he calms once the money shows"
+     }
+    ]
+   }
+  },
+  {
+   "start": 51.641,
+   "end": 60.329,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-truth",
+     "text": "कविताला उमगलेलं",
+     "x": 110,
+     "y": 230,
+     "size": 96,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "summary",
+     "path": "art/card_summary.png",
+     "x": 90,
+     "y": 470,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 90,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 8.688,
+       "x": 90,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The two different things, side by side"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "tr-1",
+     "text": "पैसे आले — ऐकलं",
+     "x": 140,
+     "y": 600,
+     "size": 56,
+     "bold": true,
+     "color": "#8c8273",
+     "w": 560,
+     "keys": [
+      {
+       "t": 0.75,
+       "x": 140,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 8.688,
+       "x": 140,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "from": 0.75
+    },
+    {
+     "type": "text",
+     "id": "tr-2",
+     "text": "पैसे खात्यात — खात्री",
+     "x": 140,
+     "y": 760,
+     "size": 56,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 560,
+     "keys": [
+      {
+       "t": 3.7,
+       "x": 140,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 8.688,
+       "x": 140,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "from": 3.7
+    },
+    {
+     "type": "image",
+     "id": "tick7",
+     "path": "art/tick.png",
+     "x": 600,
+     "y": 860,
+     "w": 100,
+     "keys": [
+      {
+       "t": 4.2,
+       "x": 600,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 8.688,
+       "x": 600,
+       "y": 854,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Only the second one counts"
+     },
+     "from": 4.2
+    },
+    {
+     "type": "text",
+     "id": "tr-3",
+     "text": "दोन वेगळ्या गोष्टी",
+     "x": 140,
+     "y": 1010,
+     "size": 62,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 560,
+     "keys": [
+      {
+       "t": 5.9,
+       "x": 140,
+       "y": 1010,
+       "alpha": 1
+      },
+      {
+       "t": 8.688,
+       "x": 140,
+       "y": 1004,
+       "alpha": 1
+      }
+     ],
+     "from": 5.9
+    },
+    {
+     "type": "image",
+     "id": "kavita-smile",
+     "path": "art/kavita_smile.png",
+     "x": 740,
+     "y": 920,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 740,
+       "y": 924
+      },
+      {
+       "t": 1.2,
+       "x": 740,
+       "y": 916
+      },
+      {
+       "t": 2.4,
+       "x": 740,
+       "y": 924
+      },
+      {
+       "t": 3.6,
+       "x": 740,
+       "y": 916
+      },
+      {
+       "t": 4.8,
+       "x": 740,
+       "y": 924
+      },
+      {
+       "t": 6.0,
+       "x": 740,
+       "y": 916
+      },
+      {
+       "t": 7.2,
+       "x": 740,
+       "y": 924
+      },
+      {
+       "t": 8.4,
+       "x": 740,
+       "y": 916
+      },
+      {
+       "t": 8.688,
+       "x": 740,
+       "y": 920
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Kavita, sure of her numbers"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The summary card on the left, written line by line; Kavita smiling on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-truth"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "truth",
+      "role": "information",
+      "layer_ids": [
+       "summary",
+       "tr-1",
+       "tr-2",
+       "tick7",
+       "tr-3"
+      ],
+      "region": {
+       "x": 90,
+       "y": 460,
+       "w": 660,
+       "h": 790
+      },
+      "intent": "The two lines and the conclusion"
+     },
+     {
+      "id": "smile",
+      "role": "actor",
+      "layer_ids": [
+       "kavita-smile"
+      ],
+      "region": {
+       "x": 740,
+       "y": 920,
+       "w": 380,
+       "h": 745
+      },
+      "intent": "Kavita stands smiling beside her summary, sure of what she has checked"
+     }
+    ]
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "time": 4.49,
+   "kind": "paper",
+   "gain": 0.05
+  },
+  {
+   "time": 5.71,
+   "kind": "tap",
+   "gain": 0.05
+  },
+  {
+   "time": 7.72,
+   "kind": "paper",
+   "gain": 0.05
+  },
+  {
+   "time": 16.15,
+   "kind": "chime",
+   "gain": 0.04
+  },
+  {
+   "time": 24.53,
+   "kind": "tap",
+   "gain": 0.07
+  },
+  {
+   "time": 33.3,
+   "kind": "tap",
+   "gain": 0.06
+  },
+  {
+   "time": 46.56,
+   "kind": "chime",
+   "gain": 0.045
+  }
+ ],
+ "ambience": [
+  {
+   "path": "amb_office.wav",
+   "start": 0,
+   "end": 60.329,
+   "gain": 0.045,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music.wav",
+  "gain": 0.08
+ },
+ "portrait": {
+  "safe_area": {
+   "left": 0.06,
+   "right": 0.12,
+   "top": 0.08,
+   "bottom": 0.18
+  }
+ },
+ "reference_review": {
+  "author_id": "claude-code",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "Claude Code cloud container, CPU only, no image-generation tool",
+   "limitations": [
+    "Artwork drawn with a Python ink kit (b2ink.py), not an image model",
+    "Marathi narration from free edge-tts voices (marathi-voice skill); captions aligned per line, split at measured pauses",
+    "Music and ambience synthesised locally (original, no licence needed)"
+   ]
+  }
+ }
+}

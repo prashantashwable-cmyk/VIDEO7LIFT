@@ -112,6 +112,19 @@ def stickman(d, hip, pose=None, scale=1.0, mood="calm", extras=()):
     pts = {"hip": hip, "neck": neck, "head": head_c}
     lw = 4.6 * k
     line(d, [hip, neck], lw)
+    kurta = next((e for e in extras if e.startswith("kurta")), None)
+    if kurta:                               # a tunic over the torso, drawn under the limbs
+        col = PAL.get(kurta[6:], PAL["mustard"]) if "_" in kurta else PAL["mustard"]
+        sh = _pt(neck, 180 + p["torso"], -10 * k)
+        a, b_ = math.radians(p["torso"]), 1
+        ux, uy = math.cos(a), -math.sin(a)          # across the body
+        dn = _pt(hip, p["torso"], 70 * k)           # hem below the hip
+        poly(d, [(sh[0] - 24 * k * ux, sh[1] - 24 * k * uy), (sh[0] + 24 * k * ux, sh[1] + 24 * k * uy),
+                 (dn[0] + 44 * k * ux, dn[1] + 44 * k * uy), (dn[0] - 44 * k * ux, dn[1] - 44 * k * uy)], col, 3.2 * k)
+    if "tie" in extras:
+        t0 = _pt(neck, 180 + p["torso"], -14 * k)
+        poly(d, [(t0[0] - 7 * k, t0[1]), (t0[0] + 7 * k, t0[1]), (t0[0] + 10 * k, t0[1] + 70 * k),
+                 (t0[0], t0[1] + 86 * k), (t0[0] - 10 * k, t0[1] + 70 * k)], PAL["maroon"], 2.6 * k)
     for side in ("l", "r"):
         sh = _pt(neck, 180 + p["torso"], -18 * k)
         if p.get(f"reach_{side}"):            # hand goes to a target: solve the elbow
@@ -140,6 +153,25 @@ def stickman(d, hip, pose=None, scale=1.0, mood="calm", extras=()):
              (110, 100, 90, 255))
     face = 1 if p["head"] >= 0 else -1
     ex = head_c[0] + 6 * k * face
+    if "braid" in extras:                   # dark hair cap and a braid hanging behind
+        cx, cy = head_c
+        cap = [(cx + 44 * k * math.cos(math.radians(a)), cy - 44 * k * math.sin(math.radians(a))) for a in range(-10, 191, 15)]
+        cap += [(cx - 30 * k, cy - 22 * k), (cx, cy - 30 * k), (cx + 30 * k, cy - 22 * k)]
+        poly(d, cap, (52, 44, 40), 3 * k)
+        bx = cx - face * 40 * k
+        for i in range(5):
+            circle(d, (bx - face * 4 * k * i, cy + 8 * k + i * 22 * k), 11 * k, (52, 44, 40), 2.4 * k, segs=16)
+    if "cap" in extras:
+        cx, cy = head_c
+        poly(d, [(cx - 44 * k, cy - 14 * k), (cx - 38 * k, cy - 36 * k), (cx, cy - 48 * k), (cx + 38 * k, cy - 36 * k),
+                 (cx + 44 * k, cy - 14 * k)], PAL["slate"], 3 * k)
+        line(d, [(cx + face * 20 * k, cy - 16 * k), (cx + face * 74 * k, cy - 10 * k)], 6 * k, (60, 70, 90, 255))
+    if "glasses" in extras:
+        for dx in (-13, 13):
+            circle(d, (ex + dx * k, head_c[1] - 6 * k), 10 * k, None, 2.4 * k, segs=18)
+        line(d, [(ex - 3 * k, head_c[1] - 7 * k), (ex + 3 * k, head_c[1] - 7 * k)], 2.2 * k)
+    if "moustache" in extras:
+        line(d, [(ex - 13 * k, head_c[1] + 10 * k), (ex, head_c[1] + 6 * k), (ex + 13 * k, head_c[1] + 10 * k)], 4.4 * k)
     dot(d, (ex - 13 * k, head_c[1] - 6 * k), 3.6 * k)
     dot(d, (ex + 13 * k, head_c[1] - 6 * k), 3.6 * k)
     my = head_c[1] + 16 * k
@@ -147,6 +179,10 @@ def stickman(d, hip, pose=None, scale=1.0, mood="calm", extras=()):
         line(d, [(ex - 14 * k, my - 3 * k), (ex - 5 * k, my + 4 * k), (ex + 5 * k, my + 4 * k), (ex + 14 * k, my - 3 * k)], 3 * k)
     elif mood == "tired":
         line(d, [(ex - 12 * k, my + 3 * k), (ex, my), (ex + 12 * k, my + 3 * k)], 3 * k)
+    elif mood == "angry":
+        line(d, [(ex - 12 * k, my + 4 * k), (ex, my - 1 * k), (ex + 12 * k, my + 4 * k)], 3 * k)
+        line(d, [(ex - 22 * k, head_c[1] - 24 * k), (ex - 6 * k, head_c[1] - 16 * k)], 3 * k)
+        line(d, [(ex + 22 * k, head_c[1] - 24 * k), (ex + 6 * k, head_c[1] - 16 * k)], 3 * k)
     elif mood == "puzzled":
         line(d, [(ex - 12 * k, my + 2 * k), (ex + 12 * k, my - 3 * k)], 3 * k)
         line(d, [(ex - 20 * k, head_c[1] - 24 * k), (ex - 6 * k, head_c[1] - 21 * k)], 2.6 * k)
