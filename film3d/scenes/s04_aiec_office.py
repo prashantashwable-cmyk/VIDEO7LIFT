@@ -16,7 +16,7 @@ import aiec3d as A  # noqa: E402
 from aiec3d import M, key  # noqa: E402
 
 UI = os.path.join(A.ASSETS, "ui")
-FRAMES = 264
+FRAMES = 312
 
 
 def build_room(c):
