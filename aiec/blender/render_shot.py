@@ -12,12 +12,25 @@ Options
   --percent 50     resolution % for quick previews
   --samples N      override EEVEE/Cycles samples
   --force          re-render frames that already exist
+  --chunk N        render at most N new frames, then exit (restart-per-chunk keeps
+                   long renders safe from memory growth / crashes in one process)
 
 Frames are written one by one as JPEG/PNG so a crash or power cut resumes where
 it stopped. A JSON log (per-frame seconds, failures) lands next to the frames.
 """
 import argparse, json, os, sys, time
 import bpy
+
+
+def frame_ok(path):
+    """Exists, non-empty and (for JPEG) not truncated."""
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        return False
+    if path.endswith(".jpg"):
+        with open(path, "rb") as fh:
+            fh.seek(-2, 2)
+            return fh.read() == b"\xff\xd9"
+    return True
 
 
 def parse(argv):
@@ -29,6 +42,7 @@ def parse(argv):
     ap.add_argument("--percent", type=int, default=100)
     ap.add_argument("--samples", type=int)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--chunk", type=int, default=0)
     return ap.parse_args(argv)
 
 
@@ -57,8 +71,11 @@ def main(argv):
     t_all = time.time()
     for f in frames:
         path = os.path.join(out, f"f_{f:04d}.{ext}")
-        if os.path.exists(path) and not a.force:
+        if frame_ok(path) and not a.force:
             continue
+        if a.chunk and len(log["frames"]) >= a.chunk:
+            log["more"] = True
+            break
         sc.frame_set(f)
         sc.render.filepath = path
         t = time.time()
@@ -70,7 +87,7 @@ def main(argv):
         if len(log["frames"]) % 24 == 1:
             print(f"[{a.shot}] frame {f}/{frames[-1]}  {log['frames'].get(f, '-')}s", flush=True)
     log["seconds"] = round(time.time() - t_all, 1)
-    with open(os.path.join(out, "render_log.json"), "w") as fh:
+    with open(os.path.join(out, f"render_log_{int(t_all)}.json"), "w") as fh:
         json.dump(log, fh, indent=1)
     print(f"[{a.shot}] done {len(log['frames'])} frames in {log['seconds']}s, failed {len(log['failed'])}")
     return 1 if log["failed"] else 0

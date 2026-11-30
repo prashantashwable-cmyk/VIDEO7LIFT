@@ -72,10 +72,19 @@ def check_frames(d, count, ext=None):
     files = sorted(f for f in os.listdir(d) if f.startswith("f_"))
     ext = ext or (files[0].rsplit(".", 1)[1] if files else "jpg")
     missing = [i for i in range(1, count + 1) if not os.path.exists(os.path.join(d, f"f_{i:04d}.{ext}"))]
-    empty = [f for f in files if os.path.getsize(os.path.join(d, f)) == 0]
+    def bad(f):
+        p = os.path.join(d, f)
+        if os.path.getsize(p) == 0:
+            return True
+        if f.endswith(".jpg"):
+            with open(p, "rb") as fh:
+                fh.seek(-2, 2)
+                return fh.read() != b"\xff\xd9"
+        return False
+    empty = [f for f in files if bad(f)]
     return [{"check": "frames complete", "result": "PASS" if not missing else "FAIL",
              "detail": f"{count - len(missing)}/{count}" + (f", first missing {missing[0]}" if missing else "")},
-            {"check": "no corrupt frames", "result": "PASS" if not empty else "FAIL", "detail": f"{len(empty)} empty"}]
+            {"check": "no corrupt frames", "result": "PASS" if not empty else "FAIL", "detail": f"{len(empty)} empty/truncated"}]
 
 
 def main():

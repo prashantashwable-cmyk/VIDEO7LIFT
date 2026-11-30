@@ -32,7 +32,8 @@ def main():
     ap.add_argument("--blender", default=shutil.which("blender"), help="blender executable (else uses bpy)")
     ap.add_argument("--chapter")
     ap.add_argument("--percent", type=int, default=100)
-    ap.add_argument("--retries", type=int, default=2)
+    ap.add_argument("--retries", type=int, default=2, help="chunks in a row without progress before giving up")
+    ap.add_argument("--chunk", type=int, default=40, help="frames per Blender process")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--approve", nargs="*")
     a = ap.parse_args()
@@ -66,12 +67,18 @@ def main():
         script = os.path.join(HERE, "render_shot.py")
         cmd = ([a.blender, "-b", blend, "--python", script, "--", "--shot", sid] if a.blender
                else [sys.executable, script, "--blend", blend, "--shot", sid])
-        cmd += ["--out", out, "--percent", str(a.percent)]
-        for attempt in range(a.retries + 1):
-            print(f"[queue] {sid} attempt {attempt + 1}")
+        cmd += ["--out", out, "--percent", str(a.percent), "--chunk", str(a.chunk)]
+        stalls, done_before = 0, -1
+        while True:  # one process per chunk; stop when complete or no progress `retries` times
             subprocess.run(cmd)
-            qc = check_frames(out, s["frames"]) if os.path.isdir(out) else [{"result": "FAIL"}]
+            qc = check_frames(out, s["frames"]) if os.path.isdir(out) else [{"result": "FAIL", "detail": "0/"}]
             if all(r["result"] == "PASS" for r in qc):
+                break
+            done = len([f for f in os.listdir(out) if f.startswith("f_")]) if os.path.isdir(out) else 0
+            stalls = stalls + 1 if done <= done_before else 0
+            done_before = done
+            print(f"[queue] {sid} {done}/{s['frames']} frames")
+            if stalls > a.retries:
                 break
         if not all(r["result"] == "PASS" for r in qc):
             status[sid] = {"status": "QC-Fail", "qc": qc}
