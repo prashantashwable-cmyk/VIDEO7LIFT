@@ -25,12 +25,13 @@ def load(path):
     return im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS)
 
 
-def push(im, z):
-    """Centre zoom by factor z >= 1."""
+def push(im, z, ay=0.5):
+    """Zoom by factor z >= 1 anchored at height fraction ay (0.5 = centre, small = keep the top)."""
     if z <= 1.0001:
         return im
     w, h = W / z, H / z
-    return im.resize((W, H), Image.BICUBIC, box=((W - w) / 2, (H - h) / 2, (W + w) / 2, (H + h) / 2))
+    y0 = (H - h) * ay
+    return im.resize((W, H), Image.BICUBIC, box=((W - w) / 2, y0, (W + w) / 2, y0 + h))
 
 
 def write(out, k, im):
@@ -50,8 +51,8 @@ def ui_shot(s, out):
             f = f * f * (3 - 2 * f)
             a = imgs[states[cur - 1][0]] * (1 - f) + a * f
         u = k / max(1, n - 1)
-        z = 1.0 + 0.05 * (u * u * (3 - 2 * u))
-        write(out, k, push(Image.fromarray(a.clip(0, 255).astype(np.uint8)), z))
+        z = 1.0 + 0.04 * (u * u * (3 - 2 * u))
+        write(out, k, push(Image.fromarray(a.clip(0, 255).astype(np.uint8)), z, ay=0.1))  # keep the app header
 
 
 def frames_of(d):
@@ -79,9 +80,11 @@ def rewind(s, tl, out):
             band = int((k * 97) % H)
             im[band:band + 40] = im[band:band + 40] * 0.6 + 90  # tracking band
             im *= 0.85
-        else:
+        else:  # card dissolves in from the last rewind frame (never a black gap)
             f = min(1.0, (t - card_t + 0.1) / 0.5)
-            im = card * f
+            im = last * (1 - f) + card * f
+        if k == n_rew - 1:
+            last = im.copy()
         write(out, k, Image.fromarray(im.clip(0, 255).astype(np.uint8)))
 
 
