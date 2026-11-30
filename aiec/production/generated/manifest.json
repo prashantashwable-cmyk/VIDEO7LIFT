@@ -1,0 +1,2082 @@
+{
+ "film": {
+  "title": "AIEC Elevator OS — The Digital Transformation of the Indian Elevator Industry",
+  "language": "mr",
+  "runtime_s": 1800,
+  "fps": 24,
+  "resolution": [
+   1080,
+   1920
+  ],
+  "aspect": "9:16",
+  "timing": "tts"
+ },
+ "chapters": [
+  {
+   "chapter": "00",
+   "title": "प्रस्तावना",
+   "event": "भारतातील लिफ्ट उद्योग: Before vs After",
+   "tc": [
+    "00:00",
+    "01:00"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 13.8,
+   "dialogue_coverage": 0.23
+  },
+  {
+   "chapter": "01",
+   "title": "Super Admin / MD",
+   "event": "राजेश सरांची 300 लिफ्ट्सची जबाबदारी आणि रात्रीचे फोन",
+   "tc": [
+    "01:00",
+    "02:15"
+   ],
+   "seconds": 75,
+   "dialogue_seconds": 18.2,
+   "dialogue_coverage": 0.242
+  },
+  {
+   "chapter": "02",
+   "title": "Service Manager",
+   "event": "विक्रमचा कॉल्स, कर्मचारी आणि ब्रेकडाउनमधील गोंधळ",
+   "tc": [
+    "02:15",
+    "03:30"
+   ],
+   "seconds": 75,
+   "dialogue_seconds": 7.1,
+   "dialogue_coverage": 0.095
+  },
+  {
+   "chapter": "03",
+   "title": "Field Technician",
+   "event": "संतोषची साइटवरील कामे, QR, GPS आणि फोटो पुरावा",
+   "tc": [
+    "03:30",
+    "04:45"
+   ],
+   "seconds": 75,
+   "dialogue_seconds": 7.5,
+   "dialogue_coverage": 0.1
+  },
+  {
+   "chapter": "04",
+   "title": "Installation / Project Engineer",
+   "event": "प्रकल्प नियोजन, साइट सर्व्हे आणि इन्स्टॉलेशन ट्रॅकिंग",
+   "tc": [
+    "04:45",
+    "05:45"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 8.1,
+   "dialogue_coverage": 0.136
+  },
+  {
+   "chapter": "05",
+   "title": "Sales / Quotation",
+   "event": "रोहनचे लीड, सर्व्हे, कोटेशन आणि फॉलोअप",
+   "tc": [
+    "05:45",
+    "06:45"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 6.4,
+   "dialogue_coverage": 0.106
+  },
+  {
+   "chapter": "06",
+   "title": "Inventory Manager",
+   "event": "महेशचे स्पेअर पार्ट्स, QR आणि स्टॉक नियंत्रण",
+   "tc": [
+    "06:45",
+    "07:45"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 7.4,
+   "dialogue_coverage": 0.123
+  },
+  {
+   "chapter": "07",
+   "title": "Accounts / AMC Billing",
+   "event": "स्नेहाचे AMC, इनव्हॉइस आणि पेमेंट फॉलोअप",
+   "tc": [
+    "07:45",
+    "08:45"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 8.0,
+   "dialogue_coverage": 0.133
+  },
+  {
+   "chapter": "08",
+   "title": "Helpdesk / Dispatch",
+   "event": "पूजाचा इमर्जन्सी कॉल आणि ऑटो-डिस्पॅच",
+   "tc": [
+    "08:45",
+    "10:00"
+   ],
+   "seconds": 75,
+   "dialogue_seconds": 7.7,
+   "dialogue_coverage": 0.103
+  },
+  {
+   "chapter": "09",
+   "title": "Safety Auditor",
+   "event": "अशोकची अनिवार्य सुरक्षा तपासणी",
+   "tc": [
+    "10:00",
+    "11:00"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 8.3,
+   "dialogue_coverage": 0.138
+  },
+  {
+   "chapter": "10",
+   "title": "Customer / Society / Builder",
+   "event": "देशमुख काकांचा ग्राहक अनुभव",
+   "tc": [
+    "11:00",
+    "12:00"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 7.0,
+   "dialogue_coverage": 0.117
+  },
+  {
+   "chapter": "11",
+   "title": "Whole Company Day-in-Life",
+   "event": "एका दिवसात संपूर्ण कंपनीचे डिजिटल ऑपरेशन",
+   "tc": [
+    "12:00",
+    "13:00"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 7.2,
+   "dialogue_coverage": 0.119
+  },
+  {
+   "chapter": "12",
+   "title": "Closing / Implementation / ROI",
+   "event": "7-दिवसांचा ऑनबोर्डिंग रोडमॅप आणि ROI",
+   "tc": [
+    "13:00",
+    "14:00"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 10.7,
+   "dialogue_coverage": 0.179
+  },
+  {
+   "chapter": "13",
+   "title": "Modernization / Retrofit",
+   "event": "सुनीलचा जुन्या लिफ्टचा डेटा-आधारित अपग्रेड प्रस्ताव",
+   "tc": [
+    "14:00",
+    "15:15"
+   ],
+   "seconds": 75,
+   "dialogue_seconds": 9.3,
+   "dialogue_coverage": 0.125
+  },
+  {
+   "chapter": "14",
+   "title": "HR / Payroll / Attendance",
+   "event": "कविताचे हजेरी, ओव्हरटाईम आणि वेतन व्यवस्थापन",
+   "tc": [
+    "15:15",
+    "16:15"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 7.0,
+   "dialogue_coverage": 0.117
+  },
+  {
+   "chapter": "15",
+   "title": "Vendor / Purchase",
+   "event": "पुरवठादार, खरेदी आणि ऑर्डर ट्रॅकिंग",
+   "tc": [
+    "16:15",
+    "17:00"
+   ],
+   "seconds": 45,
+   "dialogue_seconds": 6.3,
+   "dialogue_coverage": 0.139
+  },
+  {
+   "chapter": "16",
+   "title": "Builder / Architect / Consultant",
+   "event": "नवीन बांधकामातील लिफ्ट समन्वय",
+   "tc": [
+    "17:00",
+    "17:45"
+   ],
+   "seconds": 45,
+   "dialogue_seconds": 7.9,
+   "dialogue_coverage": 0.175
+  },
+  {
+   "chapter": "17",
+   "title": "Commercial / Hospital / IT Park",
+   "event": "मोठ्या इमारतींचे ऑपरेशनल नियंत्रण",
+   "tc": [
+    "17:45",
+    "18:30"
+   ],
+   "seconds": 45,
+   "dialogue_seconds": 6.3,
+   "dialogue_coverage": 0.141
+  },
+  {
+   "chapter": "18",
+   "title": "Passenger / Resident / Security",
+   "event": "प्रवासी, रहिवासी आणि सुरक्षा कर्मचाऱ्यांचा अनुभव",
+   "tc": [
+    "18:30",
+    "19:15"
+   ],
+   "seconds": 45,
+   "dialogue_seconds": 6.9,
+   "dialogue_coverage": 0.154
+  },
+  {
+   "chapter": "19",
+   "title": "Screen-by-Screen Live Demo",
+   "event": "AIEC OS च्या मुख्य स्क्रीनचा प्रत्यक्ष प्रवास",
+   "tc": [
+    "19:15",
+    "21:00"
+   ],
+   "seconds": 105,
+   "dialogue_seconds": 7.4,
+   "dialogue_coverage": 0.071
+  },
+  {
+   "chapter": "20",
+   "title": "Sales Calling / WhatsApp",
+   "event": "कोल्ड कॉल, WhatsApp आणि सेल्स संवाद",
+   "tc": [
+    "21:00",
+    "22:00"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 8.1,
+   "dialogue_coverage": 0.135
+  },
+  {
+   "chapter": "21",
+   "title": "25 Objections",
+   "event": "ग्राहकांच्या कठीण प्रश्नांना उत्तरे",
+   "tc": [
+    "22:00",
+    "23:00"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 12.7,
+   "dialogue_coverage": 0.212
+  },
+  {
+   "chapter": "22",
+   "title": "Three Case Studies",
+   "event": "पुणे, मुंबई-ठाणे आणि पाच शहरांचे उदाहरण",
+   "tc": [
+    "23:00",
+    "24:00"
+   ],
+   "seconds": 60,
+   "dialogue_seconds": 7.3,
+   "dialogue_coverage": 0.122
+  },
+  {
+   "chapter": "23",
+   "title": "Technical Architecture / Security",
+   "event": "Offline mode, data flow आणि security",
+   "tc": [
+    "24:00",
+    "26:00"
+   ],
+   "seconds": 120,
+   "dialogue_seconds": 7.5,
+   "dialogue_coverage": 0.062
+  },
+  {
+   "chapter": "24",
+   "title": "Grand Finale",
+   "event": "उद्योग परिषद, अनुभव, स्वाक्षरी आणि AIEC ची घोषणा",
+   "tc": [
+    "26:00",
+    "30:00"
+   ],
+   "seconds": 240,
+   "dialogue_seconds": 27.8,
+   "dialogue_coverage": 0.116
+  }
+ ],
+ "shots": [
+  {
+   "shot_id": "CH00_SH001",
+   "chapter": "00",
+   "chapter_title": "प्रस्तावना",
+   "start_tc": "00:00.00",
+   "end_tc": "00:33.79",
+   "start_frame": 0,
+   "end_frame": 810,
+   "frames": 811,
+   "duration": 33.792,
+   "characters": [],
+   "location": "CITY_NIGHT",
+   "camera": "Aerial push-in, 32mm",
+   "lighting": "Night, window glow",
+   "description": "रात्रीचे पुणे शहर. उंच इमारती, लिफ्टच्या केबिनमधील प्रकाश, शहरातील वाहतूक. हळू aerial push-in.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "भारत उंच होत आहे. इमारती उंच होत आहेत.",
+     "tts_text": "भारत उंच होत आहे. इमारती उंच होत आहेत.",
+     "start": 1.5,
+     "end": 5.74,
+     "wav": "aiec/build/film/voice/NARRATOR_M_05917dcab174.wav"
+    },
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "पण या इमारतींचा कणा असलेला लिफ्ट उद्योग, अजूनही जुन्या पद्धतींमध्ये अडकला आहे.",
+     "tts_text": "पण या इमारतींचा कणा असलेला लिफ्ट उद्योग, अजूनही जुन्या पद्धतींमध्ये अडकला आहे.",
+     "start": 6.24,
+     "end": 12.431,
+     "wav": "aiec/build/film/voice/NARRATOR_M_072c85fc3deb.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH00_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH00_SH002",
+   "chapter": "00",
+   "chapter_title": "प्रस्तावना",
+   "start_tc": "00:33.79",
+   "end_tc": "01:00.00",
+   "start_frame": 811,
+   "end_frame": 1439,
+   "frames": 629,
+   "duration": 26.208,
+   "characters": [],
+   "location": "MONTAGE_CHAOS",
+   "camera": "Fast cut inserts, 50–85mm",
+   "lighting": "Mixed practicals",
+   "description": "जलद कट्स — वहीतील नोंदी, वाजणारा फोन, WhatsApp मेसेजेस, बंद लिफ्ट, त्रस्त सोसायटी. शेवटी काळ्या पडद्यावर AIEC Elevator OS.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "या गोंधळाला आता एक डिजिटल दिशा मिळणार आहे.",
+     "tts_text": "या गोंधळाला आता एक डिजिटल दिशा मिळणार आहे.",
+     "start": 42.965,
+     "end": 46.354,
+     "wav": "aiec/build/film/voice/NARRATOR_M_a0ee99838e5d.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH00_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH01_SH001",
+   "chapter": "01",
+   "chapter_title": "Super Admin / MD",
+   "start_tc": "01:00.00",
+   "end_tc": "01:41.00",
+   "start_frame": 1440,
+   "end_frame": 2423,
+   "frames": 984,
+   "duration": 41.0,
+   "characters": [
+    "CHAR_RAJESH"
+   ],
+   "location": "BEDROOM_NIGHT",
+   "camera": "Close-up, 50mm",
+   "lighting": "Low-key, phone glow",
+   "description": "राजेश सर रात्री 2 वाजता फोन उचलतात. स्क्रीनवर emergency breakdown. Close-up, low-key lighting.",
+   "audio": [
+    "RAJESH"
+   ],
+   "lines": [
+    {
+     "who": "RAJESH",
+     "speaker": "राजेश सर",
+     "text": "माझ्या कंपनीत किती लिफ्ट्स आहेत, हे मला माहिती आहे.",
+     "tts_text": "माझ्या कंपनीत किती लिफ्ट्स आहेत, हे मला माहिती आहे.",
+     "start": 61.5,
+     "end": 65.598,
+     "wav": "aiec/build/film/voice/RAJESH_97b3e2c2ef68.wav"
+    },
+    {
+     "who": "RAJESH",
+     "speaker": "राजेश सर",
+     "text": "पण या क्षणी कोणती बंद आहे, कोणता टेक्निशियन कुठे आहे, आणि पैसे कुठे अडकलेत — हे मला माहिती नसतं.",
+     "tts_text": "पण या क्षणी कोणती बंद आहे, कोणता टेक्निशियन कुठे आहे, आणि पैसे कुठे अडकलेत — हे मला माहिती नसतं.",
+     "start": 66.098,
+     "end": 74.357,
+     "wav": "aiec/build/film/voice/RAJESH_ffa8d072d64b.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH01_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH01_SH002",
+   "chapter": "01",
+   "chapter_title": "Super Admin / MD",
+   "start_tc": "01:41.00",
+   "end_tc": "02:15.00",
+   "start_frame": 2424,
+   "end_frame": 3239,
+   "frames": 816,
+   "duration": 34.0,
+   "characters": [
+    "CHAR_RAJESH"
+   ],
+   "location": "MD_OFFICE_DAY",
+   "camera": "Dolly-in to MCU, 35mm",
+   "lighting": "Morning sun + monitor",
+   "description": "दिवसाचे दृश्य: डॅशबोर्डवर fleet status, pending calls, AMC renewals, payments. Camera त्यांच्या चेहऱ्यावर स्थिर होतो.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "AIEC Elevator OS मालकाला संपूर्ण व्यवसायाचा कमांड सेंटर देते.",
+     "tts_text": "ए आय ई सी एलिव्हेटर ओ एस, मालकाला संपूर्ण व्यवसायाचा कमांड सेंटर देते.",
+     "start": 112.9,
+     "end": 118.722,
+     "wav": "aiec/build/film/voice/NARRATOR_M_f1b7c3d02c41.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH01_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH02_SH001",
+   "chapter": "02",
+   "chapter_title": "Service Manager",
+   "start_tc": "02:15.00",
+   "end_tc": "02:49.21",
+   "start_frame": 3240,
+   "end_frame": 4060,
+   "frames": 821,
+   "duration": 34.208,
+   "characters": [
+    "CHAR_VIKRAM"
+   ],
+   "location": "SERVICE_OFFICE",
+   "camera": "Split-screen, handheld",
+   "lighting": "Fluorescent, harsh",
+   "description": "विक्रम अनेक फोन कॉल्स घेतो; एका हातात वही, दुसऱ्या हातात मोबाईल. Split-screen chaos.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH02_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH02_SH002",
+   "chapter": "02",
+   "chapter_title": "Service Manager",
+   "start_tc": "02:49.21",
+   "end_tc": "03:30.00",
+   "start_frame": 4061,
+   "end_frame": 5039,
+   "frames": 979,
+   "duration": 40.792,
+   "characters": [
+    "CHAR_VIKRAM"
+   ],
+   "location": "SERVICE_OFFICE",
+   "camera": "Over-shoulder to screen",
+   "lighting": "Calm, monitor glow",
+   "description": "Service dashboard वर breakdown tickets, SLA timer आणि technician assignment. विक्रम एका स्क्रीनवर सर्व पाहतो.",
+   "audio": [
+    "VIKRAM"
+   ],
+   "lines": [
+    {
+     "who": "VIKRAM",
+     "speaker": "विक्रम",
+     "text": "आता प्रत्येक कॉलचा नंबर आहे, प्रत्येक कामाची जबाबदारी आहे, आणि प्रत्येक विलंबाचा रेकॉर्ड आहे.",
+     "tts_text": "आता प्रत्येक कॉलचा नंबर आहे, प्रत्येक कामाची जबाबदारी आहे, आणि प्रत्येक विलंबाचा रेकॉर्ड आहे.",
+     "start": 183.485,
+     "end": 190.589,
+     "wav": "aiec/build/film/voice/VIKRAM_ef3d2ac98a8e.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH02_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH03_SH001",
+   "chapter": "03",
+   "chapter_title": "Field Technician",
+   "start_tc": "03:30.00",
+   "end_tc": "04:04.00",
+   "start_frame": 5040,
+   "end_frame": 5855,
+   "frames": 816,
+   "duration": 34.0,
+   "characters": [
+    "CHAR_SANTOSH"
+   ],
+   "location": "BASEMENT_PIT",
+   "camera": "Low angle, 24mm",
+   "lighting": "Headlamp + work lamp",
+   "description": "संतोष बेसमेंटमध्ये लिफ्ट तपासत आहे. नेटवर्क नाही. तो साइट QR स्कॅन करतो, फोटो पुरावा घेतो.",
+   "audio": [],
+   "lines": [],
+   "flags": [
+    "TECH_REVIEW"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH03_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH03_SH002",
+   "chapter": "03",
+   "chapter_title": "Field Technician",
+   "start_tc": "04:04.00",
+   "end_tc": "04:45.00",
+   "start_frame": 5856,
+   "end_frame": 6839,
+   "frames": 984,
+   "duration": 41.0,
+   "characters": [
+    "CHAR_SANTOSH"
+   ],
+   "location": "SOCIETY_LOBBY",
+   "camera": "Insert phone, then MCU",
+   "lighting": "Daylight",
+   "description": "नेटवर्क परत आल्यावर offline queue sync होते. मोबाईल स्क्रीनवर task completed.",
+   "audio": [
+    "SANTOSH"
+   ],
+   "lines": [
+    {
+     "who": "SANTOSH",
+     "speaker": "संतोष",
+     "text": "आता मी केलेलं काम फक्त तोंडी सांगावं लागत नाही. फोटो, वेळ आणि साइटची नोंद माझ्याकडे आहे.",
+     "tts_text": "आता मी केलेलं काम फक्त तोंडी सांगावं लागत नाही. फोटो, वेळ आणि साइटची नोंद माझ्याकडे आहे.",
+     "start": 258.35,
+     "end": 265.887,
+     "wav": "aiec/build/film/voice/SANTOSH_6dde1d921ef4.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH03_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH04_SH001",
+   "chapter": "04",
+   "chapter_title": "Installation / Project Engineer",
+   "start_tc": "04:45.00",
+   "end_tc": "05:11.17",
+   "start_frame": 6840,
+   "end_frame": 7467,
+   "frames": 628,
+   "duration": 26.167,
+   "characters": [
+    "CHAR_AMIT"
+   ],
+   "location": "CONSTRUCTION_SHAFT",
+   "camera": "Crane down the shaft",
+   "lighting": "Construction work lights",
+   "description": "अमित शाफ्ट, पिट, मशीन रूम आणि साइट मोजमाप तपासतो.",
+   "audio": [],
+   "lines": [],
+   "flags": [
+    "TECH_REVIEW"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH04_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH04_SH002",
+   "chapter": "04",
+   "chapter_title": "Installation / Project Engineer",
+   "start_tc": "05:11.17",
+   "end_tc": "05:45.00",
+   "start_frame": 7468,
+   "end_frame": 8279,
+   "frames": 812,
+   "duration": 33.833,
+   "characters": [
+    "CHAR_AMIT"
+   ],
+   "location": "SITE_OFFICE",
+   "camera": "Tablet insert",
+   "lighting": "Daylight",
+   "description": "प्रकल्प डॅशबोर्डवर milestones, material readiness, QC आणि pending approvals.",
+   "audio": [
+    "AMIT"
+   ],
+   "lines": [
+    {
+     "who": "AMIT",
+     "speaker": "अमित",
+     "text": "साइट तयार आहे का, मटेरियल आलंय का, मंजुरी झाली आहे का — हे स्पष्ट झाल्याशिवाय पुढचा टप्पा सुरू होत नाही.",
+     "tts_text": "साइट तयार आहे का, मटेरियल आलंय का, मंजुरी झाली आहे का — हे स्पष्ट झाल्याशिवाय पुढचा टप्पा सुरू होत नाही.",
+     "start": 323.008,
+     "end": 331.147,
+     "wav": "aiec/build/film/voice/AMIT_23e0bdf84d36.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH04_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH05_SH001",
+   "chapter": "05",
+   "chapter_title": "Sales / Quotation",
+   "start_tc": "05:45.00",
+   "end_tc": "06:12.08",
+   "start_frame": 8280,
+   "end_frame": 8929,
+   "frames": 650,
+   "duration": 27.083,
+   "characters": [
+    "CHAR_ROHAN",
+    "SUP_BUILDER"
+   ],
+   "location": "BUILDER_OFFICE",
+   "camera": "Two-shot, 35mm",
+   "lighting": "Office day",
+   "description": "रोहन बिल्डरला भेटतो; नोटबुकमध्ये लीड लिहितो. जुनी पद्धत.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH05_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH05_SH002",
+   "chapter": "05",
+   "chapter_title": "Sales / Quotation",
+   "start_tc": "06:12.08",
+   "end_tc": "06:45.00",
+   "start_frame": 8930,
+   "end_frame": 9719,
+   "frames": 790,
+   "duration": 32.917,
+   "characters": [
+    "CHAR_ROHAN"
+   ],
+   "location": "UI_SCREEN",
+   "camera": "Screen push",
+   "lighting": "UI",
+   "description": "CRM मध्ये lead capture, survey visit, lift configuration आणि quotation तयार होते.",
+   "audio": [
+    "ROHAN"
+   ],
+   "lines": [
+    {
+     "who": "ROHAN",
+     "speaker": "रोहन",
+     "text": "आता लीड हरवत नाही. प्रत्येक ग्राहकाला पुढची कृती आणि फॉलोअप वेळ ठरलेली आहे.",
+     "tts_text": "आता लीड हरवत नाही. प्रत्येक ग्राहकाला पुढची कृती आणि फॉलोअप वेळ ठरलेली आहे.",
+     "start": 383.604,
+     "end": 389.971,
+     "wav": "aiec/build/film/voice/ROHAN_70d628a5746c.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH05_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH06_SH001",
+   "chapter": "06",
+   "chapter_title": "Inventory Manager",
+   "start_tc": "06:45.00",
+   "end_tc": "07:11.54",
+   "start_frame": 9720,
+   "end_frame": 10356,
+   "frames": 637,
+   "duration": 26.542,
+   "characters": [
+    "CHAR_MAHESH"
+   ],
+   "location": "WAREHOUSE",
+   "camera": "Dolly along racks",
+   "lighting": "Warehouse sodium",
+   "description": "महेश स्टोअरमध्ये VVVF drive आणि door sensors मोजतो; वहीत फरक दिसतो.",
+   "audio": [],
+   "lines": [],
+   "flags": [
+    "TECH_REVIEW"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH06_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH06_SH002",
+   "chapter": "06",
+   "chapter_title": "Inventory Manager",
+   "start_tc": "07:11.54",
+   "end_tc": "07:45.00",
+   "start_frame": 10357,
+   "end_frame": 11159,
+   "frames": 803,
+   "duration": 33.458,
+   "characters": [
+    "CHAR_MAHESH"
+   ],
+   "location": "WAREHOUSE",
+   "camera": "Scanner insert",
+   "lighting": "Warehouse",
+   "description": "QR scanning, part issue, project mapping आणि low-stock alert.",
+   "audio": [
+    "MAHESH"
+   ],
+   "lines": [
+    {
+     "who": "MAHESH",
+     "speaker": "महेश",
+     "text": "प्रत्येक पार्ट कुठून आला, कुठे गेला आणि कोणत्या लिफ्टमध्ये वापरला — याचा हिशोब आता डिजिटल आहे.",
+     "tts_text": "प्रत्येक पार्ट कुठून आला, कुठे गेला आणि कोणत्या लिफ्टमध्ये वापरला — याचा हिशोब आता डिजिटल आहे.",
+     "start": 443.252,
+     "end": 450.651,
+     "wav": "aiec/build/film/voice/MAHESH_6ef571ee099a.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH06_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH07_SH001",
+   "chapter": "07",
+   "chapter_title": "Accounts / AMC Billing",
+   "start_tc": "07:45.00",
+   "end_tc": "08:11.25",
+   "start_frame": 11160,
+   "end_frame": 11789,
+   "frames": 630,
+   "duration": 26.25,
+   "characters": [
+    "CHAR_SNEHA"
+   ],
+   "location": "ACCOUNTS_OFFICE",
+   "camera": "Top-down on files",
+   "lighting": "Desk lamp",
+   "description": "स्नेहा जुन्या फाईल्स आणि थकबाकीच्या बिलांमध्ये अडकलेली.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH07_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH07_SH002",
+   "chapter": "07",
+   "chapter_title": "Accounts / AMC Billing",
+   "start_tc": "08:11.25",
+   "end_tc": "08:45.00",
+   "start_frame": 11790,
+   "end_frame": 12599,
+   "frames": 810,
+   "duration": 33.75,
+   "characters": [
+    "CHAR_SNEHA"
+   ],
+   "location": "ACCOUNTS_OFFICE",
+   "camera": "Laptop screen push",
+   "lighting": "Clean day",
+   "description": "AMC expiry alerts, invoice generation, payment status आणि collection dashboard.",
+   "audio": [
+    "SNEHA"
+   ],
+   "lines": [
+    {
+     "who": "SNEHA",
+     "speaker": "स्नेहा",
+     "text": "बिलिंगची तारीख चुकणार नाही. ग्राहकाला रिमाइंडर मिळेल, आणि पेमेंटचा स्टेटस स्पष्ट दिसेल.",
+     "tts_text": "बिलिंगची तारीख चुकणार नाही. ग्राहकाला रिमाइंडर मिळेल, आणि पेमेंटचा स्टेटस स्पष्ट दिसेल.",
+     "start": 503.062,
+     "end": 511.027,
+     "wav": "aiec/build/film/voice/SNEHA_53bbb00db76f.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH07_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH08_SH001",
+   "chapter": "08",
+   "chapter_title": "Helpdesk / Dispatch",
+   "start_tc": "08:45.00",
+   "end_tc": "09:22.88",
+   "start_frame": 12600,
+   "end_frame": 13508,
+   "frames": 909,
+   "duration": 37.875,
+   "characters": [
+    "CHAR_POOJA",
+    "SUP_CUSTOMER"
+   ],
+   "location": "HELPDESK",
+   "camera": "MCU, 50mm",
+   "lighting": "Night, monitor glow",
+   "description": "पूजाला घाबरलेल्या ग्राहकाचा कॉल. बंद लिफ्ट, आत प्रवासी अडकल्याची तक्रार.",
+   "audio": [
+    "POOJA"
+   ],
+   "lines": [
+    {
+     "who": "POOJA",
+     "speaker": "पूजा",
+     "text": "कृपया शांत राहा. मी तुमची तक्रार नोंदवली आहे.",
+     "tts_text": "कृपया शांत राहा. मी तुमची तक्रार नोंदवली आहे.",
+     "start": 526.5,
+     "end": 530.736,
+     "wav": "aiec/build/film/voice/POOJA_d21630e36957.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH08_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH08_SH002",
+   "chapter": "08",
+   "chapter_title": "Helpdesk / Dispatch",
+   "start_tc": "09:22.88",
+   "end_tc": "10:00.00",
+   "start_frame": 13509,
+   "end_frame": 14399,
+   "frames": 891,
+   "duration": 37.125,
+   "characters": [
+    "CHAR_POOJA"
+   ],
+   "location": "HELPDESK",
+   "camera": "Dual-monitor push",
+   "lighting": "Monitor glow",
+   "description": "Emergency ticket, nearest eligible technician, dispatch alert आणि customer update.",
+   "audio": [
+    "POOJA"
+   ],
+   "lines": [
+    {
+     "who": "POOJA",
+     "speaker": "पूजा",
+     "text": "योग्य प्रशिक्षित टीमला त्वरित अलर्ट पाठवला जात आहे.",
+     "tts_text": "योग्य प्रशिक्षित टीमला त्वरित अलर्ट पाठवला जात आहे.",
+     "start": 575.869,
+     "end": 579.375,
+     "wav": "aiec/build/film/voice/POOJA_84e0ea60a952.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH08_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH09_SH001",
+   "chapter": "09",
+   "chapter_title": "Safety Auditor",
+   "start_tc": "10:00.00",
+   "end_tc": "10:26.08",
+   "start_frame": 14400,
+   "end_frame": 15025,
+   "frames": 626,
+   "duration": 26.083,
+   "characters": [
+    "CHAR_ASHOK"
+   ],
+   "location": "MACHINE_ROOM",
+   "camera": "Detail inserts, macro",
+   "lighting": "Machine-room cold",
+   "description": "अशोक सेफ्टी चेकलिस्टवर ARD, governor, safety gear आणि rope inspection तपासतो.",
+   "audio": [],
+   "lines": [],
+   "flags": [
+    "TECH_REVIEW"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH09_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH09_SH002",
+   "chapter": "09",
+   "chapter_title": "Safety Auditor",
+   "start_tc": "10:26.08",
+   "end_tc": "11:00.00",
+   "start_frame": 15026,
+   "end_frame": 15839,
+   "frames": 814,
+   "duration": 33.917,
+   "characters": [
+    "CHAR_ASHOK"
+   ],
+   "location": "MACHINE_ROOM",
+   "camera": "Tablet + face",
+   "lighting": "Cold",
+   "description": "Mandatory evidence, audit status, corrective action आणि compliance reminders.",
+   "audio": [
+    "ASHOK"
+   ],
+   "lines": [
+    {
+     "who": "ASHOK",
+     "speaker": "अशोक",
+     "text": "सुरक्षा तपासणी ही फक्त सही नाही. ती प्रत्यक्ष पडताळणी, योग्य पुरावा आणि जबाबदारी आहे.",
+     "tts_text": "सुरक्षा तपासणी ही फक्त सही नाही. ती प्रत्यक्ष पडताळणी, योग्य पुरावा आणि जबाबदारी आहे.",
+     "start": 637.954,
+     "end": 646.253,
+     "wav": "aiec/build/film/voice/ASHOK_bcd39665eda2.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH09_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH10_SH001",
+   "chapter": "10",
+   "chapter_title": "Customer / Society / Builder",
+   "start_tc": "11:00.00",
+   "end_tc": "11:26.75",
+   "start_frame": 15840,
+   "end_frame": 16481,
+   "frames": 642,
+   "duration": 26.75,
+   "characters": [
+    "CHAR_DESHMUKH",
+    "SUP_RESIDENTS"
+   ],
+   "location": "SOCIETY_LOBBY",
+   "camera": "Wide, handheld",
+   "lighting": "Evening",
+   "description": "देशमुख काकांभोवती रहिवाशांची गर्दी. लिफ्ट बंद असल्याने तक्रारी.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH10_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH10_SH002",
+   "chapter": "10",
+   "chapter_title": "Customer / Society / Builder",
+   "start_tc": "11:26.75",
+   "end_tc": "12:00.00",
+   "start_frame": 16482,
+   "end_frame": 17279,
+   "frames": 798,
+   "duration": 33.25,
+   "characters": [
+    "CHAR_DESHMUKH"
+   ],
+   "location": "SOCIETY_LOBBY",
+   "camera": "Phone insert + CU",
+   "lighting": "Warm",
+   "description": "ग्राहक पोर्टलवर service history, QR support, complaint status आणि digital report.",
+   "audio": [
+    "DESHMUKH"
+   ],
+   "lines": [
+    {
+     "who": "DESHMUKH",
+     "speaker": "देशमुख काका",
+     "text": "आता तक्रार कुठे गेली, कोण येणार आणि काय काम झालं — हे आम्हाला स्वतः पाहता येतं.",
+     "tts_text": "आता तक्रार कुठे गेली, कोण येणार आणि काय काम झालं — हे आम्हाला स्वतः पाहता येतं.",
+     "start": 698.388,
+     "end": 705.425,
+     "wav": "aiec/build/film/voice/DESHMUKH_529a5e0489ba.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH10_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH11_SH001",
+   "chapter": "11",
+   "chapter_title": "Whole Company Day-in-Life",
+   "start_tc": "12:00.00",
+   "end_tc": "12:26.67",
+   "start_frame": 17280,
+   "end_frame": 17919,
+   "frames": 640,
+   "duration": 26.667,
+   "characters": [
+    "CHAR_POOJA",
+    "CHAR_SANTOSH",
+    "CHAR_MAHESH",
+    "CHAR_ROHAN"
+   ],
+   "location": "MONTAGE_COMPANY",
+   "camera": "Parallel cuts",
+   "lighting": "Morning",
+   "description": "सकाळी 8 ते 10 — helpdesk, dispatch, survey, store, field team अशा विभागांचे parallel cuts.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH11_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH11_SH002",
+   "chapter": "11",
+   "chapter_title": "Whole Company Day-in-Life",
+   "start_tc": "12:26.67",
+   "end_tc": "13:00.00",
+   "start_frame": 17920,
+   "end_frame": 18719,
+   "frames": 800,
+   "duration": 33.333,
+   "characters": [
+    "CHAR_RAJESH"
+   ],
+   "location": "MD_OFFICE_NIGHT",
+   "camera": "Slow push",
+   "lighting": "Night, monitor",
+   "description": "रात्रीचा dashboard — completed tasks, pending approvals, collections, open exceptions.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "एकाच प्रणालीत प्रत्येक विभाग जोडला, की कंपनी फक्त काम करत नाही — ती समन्वयाने काम करते.",
+     "tts_text": "एकाच प्रणालीत प्रत्येक विभाग जोडला, की कंपनी फक्त काम करत नाही — ती समन्वयाने काम करते.",
+     "start": 758.333,
+     "end": 765.493,
+     "wav": "aiec/build/film/voice/NARRATOR_M_3c00230df773.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH11_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH12_SH001",
+   "chapter": "12",
+   "chapter_title": "Closing / Implementation / ROI",
+   "start_tc": "13:00.00",
+   "end_tc": "13:24.88",
+   "start_frame": 18720,
+   "end_frame": 19316,
+   "frames": 597,
+   "duration": 24.875,
+   "characters": [],
+   "location": "MOTION_GRAPHICS",
+   "camera": "Motion graphics",
+   "lighting": "Brand",
+   "description": "7 दिवसांचा onboarding roadmap animated timeline स्वरूपात.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH12_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH12_SH002",
+   "chapter": "12",
+   "chapter_title": "Closing / Implementation / ROI",
+   "start_tc": "13:24.88",
+   "end_tc": "14:00.00",
+   "start_frame": 19317,
+   "end_frame": 20159,
+   "frames": 843,
+   "duration": 35.125,
+   "characters": [
+    "CHAR_RAJESH"
+   ],
+   "location": "MD_OFFICE_DAY",
+   "camera": "MCU",
+   "lighting": "Day",
+   "description": "ROI dashboard; AMC leakage, inventory loss आणि manpower efficiency यांचे illustrative calculation.",
+   "audio": [
+    "RAJESH"
+   ],
+   "lines": [
+    {
+     "who": "RAJESH",
+     "speaker": "राजेश सर",
+     "text": "सॉफ्टवेअर घेणं हा खर्च नाही. योग्य अंमलबजावणी झाली, तर व्यवसायातील नियंत्रण आणि कार्यक्षमता वाढवण्याची ती गुंतवणूक आहे.",
+     "tts_text": "सॉफ्टवेअर घेणं हा खर्च नाही. योग्य अंमलबजावणी झाली, तर व्यवसायातील नियंत्रण आणि कार्यक्षमता वाढवण्याची ती गुंतवणूक आहे.",
+     "start": 817.169,
+     "end": 827.894,
+     "wav": "aiec/build/film/voice/RAJESH_f1ddd277ea21.wav"
+    }
+   ],
+   "flags": [
+    "ILLUSTRATIVE"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH12_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH13_SH001",
+   "chapter": "13",
+   "chapter_title": "Modernization / Retrofit",
+   "start_tc": "14:00.00",
+   "end_tc": "14:33.08",
+   "start_frame": 20160,
+   "end_frame": 20953,
+   "frames": 794,
+   "duration": 33.083,
+   "characters": [
+    "CHAR_SUNIL"
+   ],
+   "location": "MACHINE_ROOM_OLD",
+   "camera": "Detail + MCU",
+   "lighting": "Dusty tungsten",
+   "description": "सुनील जुन्या relay-based लिफ्टचे आवाज, वारंवार breakdown आणि जुने control panel दाखवतो.",
+   "audio": [],
+   "lines": [],
+   "flags": [
+    "TECH_REVIEW"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH13_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH13_SH002",
+   "chapter": "13",
+   "chapter_title": "Modernization / Retrofit",
+   "start_tc": "14:33.08",
+   "end_tc": "15:15.00",
+   "start_frame": 20954,
+   "end_frame": 21959,
+   "frames": 1006,
+   "duration": 41.917,
+   "characters": [
+    "CHAR_SUNIL"
+   ],
+   "location": "LIFT_CABIN_NEW",
+   "camera": "Before/after wipe",
+   "lighting": "Clean LED",
+   "description": "AIEC analytics report, modernization proposal, VVVF upgrade आणि नवीन cabin visualization.",
+   "audio": [
+    "SUNIL"
+   ],
+   "lines": [
+    {
+     "who": "SUNIL",
+     "speaker": "सुनील",
+     "text": "फक्त लिफ्ट चालतेय का, हे पाहायचं नाही. ती किती विश्वासार्ह, सुरक्षित आणि किफायतशीर चालतेय, हे पाहायचं आहे.",
+     "tts_text": "फक्त लिफ्ट चालतेय का, हे पाहायचं नाही. ती किती विश्वासार्ह, सुरक्षित आणि किफायतशीर चालतेय, हे पाहायचं आहे.",
+     "start": 887.754,
+     "end": 897.098,
+     "wav": "aiec/build/film/voice/SUNIL_7fc35086318e.wav"
+    }
+   ],
+   "flags": [
+    "TECH_REVIEW",
+    "ILLUSTRATIVE"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH13_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH14_SH001",
+   "chapter": "14",
+   "chapter_title": "HR / Payroll / Attendance",
+   "start_tc": "15:15.00",
+   "end_tc": "15:41.71",
+   "start_frame": 21960,
+   "end_frame": 22600,
+   "frames": 641,
+   "duration": 26.708,
+   "characters": [
+    "CHAR_KAVITA"
+   ],
+   "location": "HR_OFFICE",
+   "camera": "Top-down",
+   "lighting": "Office",
+   "description": "कविता attendance register, overtime slips आणि travel claims तपासत आहे.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH14_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH14_SH002",
+   "chapter": "14",
+   "chapter_title": "HR / Payroll / Attendance",
+   "start_tc": "15:41.71",
+   "end_tc": "16:15.00",
+   "start_frame": 22601,
+   "end_frame": 23399,
+   "frames": 799,
+   "duration": 33.292,
+   "characters": [
+    "CHAR_KAVITA"
+   ],
+   "location": "HR_OFFICE",
+   "camera": "Screen + MCU",
+   "lighting": "Office",
+   "description": "Geo-attendance, verified task records, payroll summary आणि incentive ledger.",
+   "audio": [
+    "KAVITA"
+   ],
+   "lines": [
+    {
+     "who": "KAVITA",
+     "speaker": "कविता",
+     "text": "हजेरी, कामाचे पुरावे आणि वेतन यांचा संबंध स्पष्ट झाला, की गैरसमज कमी होतात.",
+     "tts_text": "हजेरी, कामाचे पुरावे आणि वेतन यांचा संबंध स्पष्ट झाला, की गैरसमज कमी होतात.",
+     "start": 953.36,
+     "end": 960.407,
+     "wav": "aiec/build/film/voice/KAVITA_e951708002bf.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH14_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH15_SH001",
+   "chapter": "15",
+   "chapter_title": "Vendor / Purchase",
+   "start_tc": "16:15.00",
+   "end_tc": "16:34.62",
+   "start_frame": 23400,
+   "end_frame": 23870,
+   "frames": 471,
+   "duration": 19.625,
+   "characters": [
+    "SUP_VENDOR",
+    "CHAR_MAHESH"
+   ],
+   "location": "PURCHASE_DESK",
+   "camera": "Split-screen call",
+   "lighting": "Office",
+   "description": "Vendor फोनवर delivery date बदलतो; purchase register मध्ये गोंधळ.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH15_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH15_SH002",
+   "chapter": "15",
+   "chapter_title": "Vendor / Purchase",
+   "start_tc": "16:34.62",
+   "end_tc": "17:00.00",
+   "start_frame": 23871,
+   "end_frame": 24479,
+   "frames": 609,
+   "duration": 25.375,
+   "characters": [],
+   "location": "UI_SCREEN",
+   "camera": "Screen push",
+   "lighting": "UI",
+   "description": "Vendor directory, purchase order, goods receipt आणि supplier performance dashboard.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "पुरवठा साखळीतील प्रत्येक ऑर्डर, डिलिव्हरी आणि तफावत, एका ठिकाणी नोंदवली जाते.",
+     "tts_text": "पुरवठा साखळीतील प्रत्येक ऑर्डर, डिलिव्हरी आणि तफावत, एका ठिकाणी नोंदवली जाते.",
+     "start": 1003.506,
+     "end": 1009.775,
+     "wav": "aiec/build/film/voice/NARRATOR_M_e33e187b11e6.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH15_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH16_SH001",
+   "chapter": "16",
+   "chapter_title": "Builder / Architect / Consultant",
+   "start_tc": "17:00.00",
+   "end_tc": "17:18.83",
+   "start_frame": 24480,
+   "end_frame": 24931,
+   "frames": 452,
+   "duration": 18.833,
+   "characters": [
+    "CHAR_AMIT",
+    "SUP_ARCHITECT",
+    "SUP_BUILDER"
+   ],
+   "location": "BUILDER_OFFICE",
+   "camera": "Over-table",
+   "lighting": "Day",
+   "description": "आर्किटेक्ट, बिल्डर आणि AIEC engineer इमारतीच्या lift core drawing वर चर्चा करतात.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH16_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH16_SH002",
+   "chapter": "16",
+   "chapter_title": "Builder / Architect / Consultant",
+   "start_tc": "17:18.83",
+   "end_tc": "17:45.00",
+   "start_frame": 24932,
+   "end_frame": 25559,
+   "frames": 628,
+   "duration": 26.167,
+   "characters": [
+    "CHAR_AMIT"
+   ],
+   "location": "UI_SCREEN",
+   "camera": "Drawing to 3D",
+   "lighting": "UI",
+   "description": "Shaft dimensions, lift specifications, site readiness आणि quotation comparison.",
+   "audio": [
+    "AMIT"
+   ],
+   "lines": [
+    {
+     "who": "AMIT",
+     "speaker": "अमित",
+     "text": "लिफ्टचा निर्णय शेवटच्या टप्प्यावर नाही. तो बांधकामाच्या सुरुवातीलाच, योग्य माहितीवर आधारित हवा.",
+     "tts_text": "लिफ्टचा निर्णय शेवटच्या टप्प्यावर नाही. तो बांधकामाच्या सुरुवातीलाच, योग्य माहितीवर आधारित हवा.",
+     "start": 1047.992,
+     "end": 1055.867,
+     "wav": "aiec/build/film/voice/AMIT_155b9a87a2d4.wav"
+    }
+   ],
+   "flags": [
+    "TECH_REVIEW"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH16_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH17_SH001",
+   "chapter": "17",
+   "chapter_title": "Commercial / Hospital / IT Park",
+   "start_tc": "17:45.00",
+   "end_tc": "18:04.58",
+   "start_frame": 25560,
+   "end_frame": 26029,
+   "frames": 470,
+   "duration": 19.583,
+   "characters": [],
+   "location": "MONTAGE_COMMERCIAL",
+   "camera": "Montage",
+   "lighting": "Day",
+   "description": "हॉस्पिटल, IT पार्क आणि व्यावसायिक इमारतीतील लिफ्ट वापराचे cinematic montage.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH17_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH17_SH002",
+   "chapter": "17",
+   "chapter_title": "Commercial / Hospital / IT Park",
+   "start_tc": "18:04.58",
+   "end_tc": "18:30.00",
+   "start_frame": 26030,
+   "end_frame": 26639,
+   "frames": 610,
+   "duration": 25.417,
+   "characters": [],
+   "location": "UI_SCREEN",
+   "camera": "Screen",
+   "lighting": "UI",
+   "description": "अनेक इमारतींचे dashboard, service status आणि maintenance planning.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "जिथे लिफ्ट थांबली तर कामकाज थांबतं, तिथे वेळेवर सेवा आणि नियोजन महत्त्वाचं असतं.",
+     "tts_text": "जिथे लिफ्ट थांबली तर कामकाज थांबतं, तिथे वेळेवर सेवा आणि नियोजन महत्त्वाचं असतं.",
+     "start": 1093.479,
+     "end": 1099.814,
+     "wav": "aiec/build/film/voice/NARRATOR_M_19b79223f463.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH17_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH18_SH001",
+   "chapter": "18",
+   "chapter_title": "Passenger / Resident / Security",
+   "start_tc": "18:30.00",
+   "end_tc": "18:49.29",
+   "start_frame": 26640,
+   "end_frame": 27102,
+   "frames": 463,
+   "duration": 19.292,
+   "characters": [
+    "SUP_SENIOR",
+    "SUP_SECURITY",
+    "SUP_RESIDENTS"
+   ],
+   "location": "LIFT_CABIN_NEW",
+   "camera": "Cabin wide",
+   "lighting": "Warm cabin",
+   "description": "ज्येष्ठ नागरिक, कुटुंब, सुरक्षा रक्षक आणि प्रवासी लिफ्ट वापरताना.",
+   "audio": [],
+   "lines": [],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH18_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH18_SH002",
+   "chapter": "18",
+   "chapter_title": "Passenger / Resident / Security",
+   "start_tc": "18:49.29",
+   "end_tc": "19:15.00",
+   "start_frame": 27103,
+   "end_frame": 27719,
+   "frames": 617,
+   "duration": 25.708,
+   "characters": [
+    "SUP_SECURITY"
+   ],
+   "location": "SOCIETY_LOBBY",
+   "camera": "Phone insert",
+   "lighting": "Lobby",
+   "description": "QR complaint scan, status update आणि helpdesk response.",
+   "audio": [
+    "NARRATOR_F"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_F",
+     "speaker": "निवेदिका",
+     "text": "तंत्रज्ञानाचा खरा फायदा तेव्हा होतो, जेव्हा सामान्य माणसाला त्याचा उपयोग सहज समजतो.",
+     "tts_text": "तंत्रज्ञानाचा खरा फायदा तेव्हा होतो, जेव्हा सामान्य माणसाला त्याचा उपयोग सहज समजतो.",
+     "start": 1138.29,
+     "end": 1145.236,
+     "wav": "aiec/build/film/voice/NARRATOR_F_23dbaacade95.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH18_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH19_SH001",
+   "chapter": "19",
+   "chapter_title": "Screen-by-Screen Live Demo",
+   "start_tc": "19:15.00",
+   "end_tc": "20:06.00",
+   "start_frame": 27720,
+   "end_frame": 28943,
+   "frames": 1224,
+   "duration": 51.0,
+   "characters": [],
+   "location": "UI_SCREEN",
+   "camera": "Screen flythrough",
+   "lighting": "UI",
+   "description": "AIEC login, role selection, dashboard, lead pipeline, project screen, service tickets, inventory.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "ही केवळ स्क्रीनची मालिका नाही.",
+     "tts_text": "ही केवळ स्क्रीनची मालिका नाही.",
+     "start": 1156.5,
+     "end": 1158.689,
+     "wav": "aiec/build/film/voice/NARRATOR_M_62e7e8f39ea8.wav"
+    }
+   ],
+   "flags": [
+    "PROPOSED"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH19_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH19_SH002",
+   "chapter": "19",
+   "chapter_title": "Screen-by-Screen Live Demo",
+   "start_tc": "20:06.00",
+   "end_tc": "21:00.00",
+   "start_frame": 28944,
+   "end_frame": 30239,
+   "frames": 1296,
+   "duration": 54.0,
+   "characters": [],
+   "location": "UI_SCREEN",
+   "camera": "Screen flythrough",
+   "lighting": "UI",
+   "description": "Customer portal, safety checklist, AMC billing, reports आणि admin exception queue.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "प्रत्येक स्क्रीन, प्रत्यक्ष व्यवसायातील एका कामाची जबाबदारी स्वीकारते.",
+     "tts_text": "प्रत्येक स्क्रीन, प्रत्यक्ष व्यवसायातील एका कामाची जबाबदारी स्वीकारते.",
+     "start": 1224.9,
+     "end": 1230.124,
+     "wav": "aiec/build/film/voice/NARRATOR_M_99d5ed124da6.wav"
+    }
+   ],
+   "flags": [
+    "PROPOSED"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH19_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH20_SH001",
+   "chapter": "20",
+   "chapter_title": "Sales Calling / WhatsApp",
+   "start_tc": "21:00.00",
+   "end_tc": "21:28.46",
+   "start_frame": 30240,
+   "end_frame": 30922,
+   "frames": 683,
+   "duration": 28.458,
+   "characters": [
+    "CHAR_ROHAN"
+   ],
+   "location": "SALES_DESK",
+   "camera": "MCU + screen",
+   "lighting": "Office",
+   "description": "रोहन बिल्डरला कॉल करतो; स्क्रीनवर lead profile आणि call notes.",
+   "audio": [
+    "ROHAN"
+   ],
+   "lines": [
+    {
+     "who": "ROHAN",
+     "speaker": "रोहन",
+     "text": "सर, आम्ही फक्त लिफ्ट विकत नाही.",
+     "tts_text": "सर, आम्ही फक्त लिफ्ट विकत नाही.",
+     "start": 1261.5,
+     "end": 1263.989,
+     "wav": "aiec/build/film/voice/ROHAN_17a902eb11ea.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH20_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH20_SH002",
+   "chapter": "20",
+   "chapter_title": "Sales Calling / WhatsApp",
+   "start_tc": "21:28.46",
+   "end_tc": "22:00.00",
+   "start_frame": 30923,
+   "end_frame": 31679,
+   "frames": 757,
+   "duration": 31.542,
+   "characters": [
+    "CHAR_ROHAN"
+   ],
+   "location": "UI_SCREEN",
+   "camera": "Phone insert",
+   "lighting": "UI",
+   "description": "WhatsApp follow-up, meeting schedule, quotation share आणि reminder.",
+   "audio": [
+    "ROHAN"
+   ],
+   "lines": [
+    {
+     "who": "ROHAN",
+     "speaker": "रोहन",
+     "text": "आम्ही तुमच्या लिफ्ट प्रकल्पासाठी, नियोजनापासून सेवेपर्यंत डिजिटल समन्वय देतो.",
+     "tts_text": "आम्ही तुमच्या लिफ्ट प्रकल्पासाठी, नियोजनापासून सेवेपर्यंत डिजिटल समन्वय देतो.",
+     "start": 1299.498,
+     "end": 1305.1,
+     "wav": "aiec/build/film/voice/ROHAN_ee9c8599584a.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH20_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH21_SH001",
+   "chapter": "21",
+   "chapter_title": "25 Objections",
+   "start_tc": "22:00.00",
+   "end_tc": "22:28.79",
+   "start_frame": 31680,
+   "end_frame": 32370,
+   "frames": 691,
+   "duration": 28.792,
+   "characters": [
+    "SUP_CUSTOMER",
+    "CHAR_ROHAN"
+   ],
+   "location": "CONFERENCE_ROOM",
+   "camera": "Two-shot",
+   "lighting": "Day",
+   "description": "ग्राहक विचारतो: माझी टीम हे वापरू शकेल का? इंटरनेट नसेल तर काय?",
+   "audio": [
+    "CUSTOMER"
+   ],
+   "lines": [
+    {
+     "who": "CUSTOMER",
+     "speaker": "ग्राहक",
+     "text": "माझी टीम हे वापरू शकेल का? आणि इंटरनेट नसेल तर काय?",
+     "tts_text": "माझी टीम हे वापरू शकेल का? आणि इंटरनेट नसेल तर काय?",
+     "start": 1321.5,
+     "end": 1326.656,
+     "wav": "aiec/build/film/voice/CUSTOMER_2e8bacb109f4.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH21_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH21_SH002",
+   "chapter": "21",
+   "chapter_title": "25 Objections",
+   "start_tc": "22:28.79",
+   "end_tc": "23:00.00",
+   "start_frame": 32371,
+   "end_frame": 33119,
+   "frames": 749,
+   "duration": 31.208,
+   "characters": [],
+   "location": "UI_SCREEN",
+   "camera": "Screen",
+   "lighting": "UI",
+   "description": "स्क्रीनवर offline-first flow, role-specific interface, data access controls आणि support workflow.",
+   "audio": [
+    "NARRATOR_F"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_F",
+     "speaker": "निवेदिका",
+     "text": "प्रत्येक प्रश्नाला स्पष्ट उत्तर, प्रत्येक प्रक्रियेला नोंद, आणि प्रत्येक वापरकर्त्यासाठी योग्य स्क्रीन.",
+     "tts_text": "प्रत्येक प्रश्नाला स्पष्ट उत्तर, प्रत्येक प्रक्रियेला नोंद, आणि प्रत्येक वापरकर्त्यासाठी योग्य स्क्रीन.",
+     "start": 1359.715,
+     "end": 1367.293,
+     "wav": "aiec/build/film/voice/NARRATOR_F_0577e503694b.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH21_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH22_SH001",
+   "chapter": "22",
+   "chapter_title": "Three Case Studies",
+   "start_tc": "23:00.00",
+   "end_tc": "23:26.58",
+   "start_frame": 33120,
+   "end_frame": 33757,
+   "frames": 638,
+   "duration": 26.583,
+   "characters": [],
+   "location": "MAP_3D",
+   "camera": "Map flyover",
+   "lighting": "Night map",
+   "description": "पुण्यातील 50 ते 150 lifts, मुंबई-ठाण्यातील AMC आणि inventory control.",
+   "audio": [],
+   "lines": [],
+   "flags": [
+    "ILLUSTRATIVE"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH22_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH22_SH002",
+   "chapter": "22",
+   "chapter_title": "Three Case Studies",
+   "start_tc": "23:26.58",
+   "end_tc": "24:00.00",
+   "start_frame": 33758,
+   "end_frame": 34559,
+   "frames": 802,
+   "duration": 33.417,
+   "characters": [],
+   "location": "CONTROL_ROOM",
+   "camera": "Wall display push",
+   "lighting": "Control room",
+   "description": "पाच शहरांतील 1200+ lifts चा central command dashboard.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "लहान टीमपासून अनेक शाखांच्या नेटवर्कपर्यंत — डिजिटल नियंत्रणाचा उपयोग प्रत्येक स्तरावर होऊ शकतो.",
+     "tts_text": "लहान टीमपासून अनेक शाखांच्या नेटवर्कपर्यंत — डिजिटल नियंत्रणाचा उपयोग प्रत्येक स्तरावर होऊ शकतो.",
+     "start": 1418.279,
+     "end": 1425.578,
+     "wav": "aiec/build/film/voice/NARRATOR_M_728514f07f56.wav"
+    }
+   ],
+   "flags": [
+    "ILLUSTRATIVE"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH22_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH23_SH001",
+   "chapter": "23",
+   "chapter_title": "Technical Architecture / Security",
+   "start_tc": "24:00.00",
+   "end_tc": "24:56.50",
+   "start_frame": 34560,
+   "end_frame": 35915,
+   "frames": 1356,
+   "duration": 56.5,
+   "characters": [],
+   "location": "DATA_FLOW_3D",
+   "camera": "Abstract flythrough",
+   "lighting": "Brand",
+   "description": "3D data flow: Mobile app → sync queue → backend → database → admin dashboard.",
+   "audio": [],
+   "lines": [],
+   "flags": [
+    "PROPOSED"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH23_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH23_SH002",
+   "chapter": "23",
+   "chapter_title": "Technical Architecture / Security",
+   "start_tc": "24:56.50",
+   "end_tc": "26:00.00",
+   "start_frame": 35916,
+   "end_frame": 37439,
+   "frames": 1524,
+   "duration": 63.5,
+   "characters": [
+    "CHAR_SANTOSH"
+   ],
+   "location": "DATA_FLOW_3D",
+   "camera": "Abstract + basement",
+   "lighting": "Brand",
+   "description": "Basement offline mode, reconnect sync, access permissions, audit trail आणि backup visualization.",
+   "audio": [
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "डेटा, परवानग्या आणि कामाचा पुरावा यांची रचना योग्य असेल, तरच डिजिटल विश्वास निर्माण होतो.",
+     "tts_text": "डेटा, परवानग्या आणि कामाचा पुरावा यांची रचना योग्य असेल, तरच डिजिटल विश्वास निर्माण होतो.",
+     "start": 1518.725,
+     "end": 1526.186,
+     "wav": "aiec/build/film/voice/NARRATOR_M_b1c58df7b20b.wav"
+    }
+   ],
+   "flags": [
+    "PROPOSED"
+   ],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH23_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH24_SH001",
+   "chapter": "24",
+   "chapter_title": "Grand Finale",
+   "start_tc": "26:00.00",
+   "end_tc": "28:00.96",
+   "start_frame": 37440,
+   "end_frame": 40342,
+   "frames": 2903,
+   "duration": 120.958,
+   "characters": [
+    "CHAR_RAJESH",
+    "CHAR_VIKRAM",
+    "CHAR_SANTOSH",
+    "CHAR_DESHMUKH"
+   ],
+   "location": "CONFERENCE_HALL",
+   "camera": "Slow dolly-in, 35mm",
+   "lighting": "Stage, volumetric",
+   "description": "महाराष्ट्रातील लिफ्ट उद्योग परिषद. राजेश, विक्रम, संतोष आणि देशमुख काका मंचावर. भव्य lighting, slow dolly-in.",
+   "audio": [
+    "DESHMUKH",
+    "RAJESH"
+   ],
+   "lines": [
+    {
+     "who": "RAJESH",
+     "speaker": "राजेश सर",
+     "text": "पूर्वी मी प्रत्येक फोनच्या घंटीला घाबरायचो.",
+     "tts_text": "पूर्वी मी प्रत्येक फोनच्या घंटीला घाबरायचो.",
+     "start": 1561.5,
+     "end": 1564.732,
+     "wav": "aiec/build/film/voice/RAJESH_562c08e0e2d2.wav"
+    },
+    {
+     "who": "RAJESH",
+     "speaker": "राजेश सर",
+     "text": "आज माझ्याकडे संपूर्ण व्यवसाय पाहण्याची एक डिजिटल व्यवस्था आहे.",
+     "tts_text": "आज माझ्याकडे संपूर्ण व्यवसाय पाहण्याची एक डिजिटल व्यवस्था आहे.",
+     "start": 1565.232,
+     "end": 1570.099,
+     "wav": "aiec/build/film/voice/RAJESH_5961ec18b29e.wav"
+    },
+    {
+     "who": "DESHMUKH",
+     "speaker": "देशमुख काका",
+     "text": "आमच्यासाठी महत्त्वाचं एकच — लिफ्ट सेवा वेळेवर मिळावी, आणि कामात पारदर्शकता असावी.",
+     "tts_text": "आमच्यासाठी महत्त्वाचं एकच — लिफ्ट सेवा वेळेवर मिळावी, आणि कामात पारदर्शकता असावी.",
+     "start": 1570.599,
+     "end": 1577.873,
+     "wav": "aiec/build/film/voice/DESHMUKH_d7b7894b1a52.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": null,
+   "blend": "07_CAMERA_SHOTS/CH24_SH001.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  },
+  {
+   "shot_id": "CH24_SH002",
+   "chapter": "24",
+   "chapter_title": "Grand Finale",
+   "start_tc": "28:00.96",
+   "end_tc": "30:00.00",
+   "start_frame": 40343,
+   "end_frame": 43199,
+   "frames": 2857,
+   "duration": 119.042,
+   "characters": [
+    "CHAR_RAJESH"
+   ],
+   "location": "CONFERENCE_HALL",
+   "camera": "Insert signature → skyline pull-back",
+   "lighting": "Stage → golden hour",
+   "description": "करारावर स्वाक्षरी, टाळ्यांचा आवाज, AIEC लोगो आणि भारताच्या skyline वर अंतिम cinematic pull-back.",
+   "audio": [
+    "NARRATOR_F",
+    "NARRATOR_M"
+   ],
+   "lines": [
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "AIEC Elevator OS.",
+     "tts_text": "ए आय ई सी एलिव्हेटर ओ एस.",
+     "start": 1722.623,
+     "end": 1724.821,
+     "wav": "aiec/build/film/voice/NARRATOR_M_5b664ca470a8.wav"
+    },
+    {
+     "who": "NARRATOR_F",
+     "speaker": "निवेदिका",
+     "text": "प्रत्येक लिफ्टसाठी नियंत्रण.",
+     "tts_text": "प्रत्येक लिफ्टसाठी नियंत्रण.",
+     "start": 1725.321,
+     "end": 1727.333,
+     "wav": "aiec/build/film/voice/NARRATOR_F_b4ae3e44d9fe.wav"
+    },
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "प्रत्येक टीमसाठी समन्वय.",
+     "tts_text": "प्रत्येक टीमसाठी समन्वय.",
+     "start": 1727.833,
+     "end": 1729.712,
+     "wav": "aiec/build/film/voice/NARRATOR_M_eba692f1944f.wav"
+    },
+    {
+     "who": "NARRATOR_F",
+     "speaker": "निवेदिका",
+     "text": "प्रत्येक ग्राहकासाठी विश्वास.",
+     "tts_text": "प्रत्येक ग्राहकासाठी विश्वास.",
+     "start": 1730.212,
+     "end": 1732.422,
+     "wav": "aiec/build/film/voice/NARRATOR_F_f00d4cea8d11.wav"
+    },
+    {
+     "who": "NARRATOR_M",
+     "speaker": "निवेदक",
+     "text": "भारतीय लिफ्ट उद्योगाच्या डिजिटल भविष्याची नवी सुरुवात.",
+     "tts_text": "भारतीय लिफ्ट उद्योगाच्या डिजिटल भविष्याची नवी सुरुवात.",
+     "start": 1732.922,
+     "end": 1737.054,
+     "wav": "aiec/build/film/voice/NARRATOR_M_58ffeca4c82b.wav"
+    }
+   ],
+   "flags": [],
+   "end_card": "ALL INDIA ELEVATORS COMPANY · AIEC ELEVATOR OS",
+   "blend": "07_CAMERA_SHOTS/CH24_SH002.blend",
+   "render_status": "Pending",
+   "qc_status": "Pending"
+  }
+ ],
+ "locations": [
+  "ACCOUNTS_OFFICE",
+  "BASEMENT_PIT",
+  "BEDROOM_NIGHT",
+  "BUILDER_OFFICE",
+  "CITY_NIGHT",
+  "CONFERENCE_HALL",
+  "CONFERENCE_ROOM",
+  "CONSTRUCTION_SHAFT",
+  "CONTROL_ROOM",
+  "DATA_FLOW_3D",
+  "HELPDESK",
+  "HR_OFFICE",
+  "LIFT_CABIN_NEW",
+  "MACHINE_ROOM",
+  "MACHINE_ROOM_OLD",
+  "MAP_3D",
+  "MD_OFFICE_DAY",
+  "MD_OFFICE_NIGHT",
+  "MONTAGE_CHAOS",
+  "MONTAGE_COMMERCIAL",
+  "MONTAGE_COMPANY",
+  "MOTION_GRAPHICS",
+  "PURCHASE_DESK",
+  "SALES_DESK",
+  "SERVICE_OFFICE",
+  "SITE_OFFICE",
+  "SOCIETY_LOBBY",
+  "UI_SCREEN",
+  "WAREHOUSE"
+ ],
+ "totals": {
+  "shots": 50,
+  "frames": 43200,
+  "dialogue_seconds": 231.9
+ }
+}

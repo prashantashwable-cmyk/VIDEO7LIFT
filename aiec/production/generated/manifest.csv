@@ -1,0 +1,51 @@
+﻿Shot ID,Chapter,Start TC,End TC,Frames,Duration (s),Characters,Location,Camera,Lighting,Audio,Flags,Render status,QC status,Description
+CH00_SH001,00,00:00.00,00:33.79,811,33.792,,CITY_NIGHT,"Aerial push-in, 32mm","Night, window glow",NARRATOR_M,,Pending,Pending,"रात्रीचे पुणे शहर. उंच इमारती, लिफ्टच्या केबिनमधील प्रकाश, शहरातील वाहतूक. हळू aerial push-in."
+CH00_SH002,00,00:33.79,01:00.00,629,26.208,,MONTAGE_CHAOS,"Fast cut inserts, 50–85mm",Mixed practicals,NARRATOR_M,,Pending,Pending,"जलद कट्स — वहीतील नोंदी, वाजणारा फोन, WhatsApp मेसेजेस, बंद लिफ्ट, त्रस्त सोसायटी. शेवटी काळ्या पडद्यावर AIEC Elevator OS."
+CH01_SH001,01,01:00.00,01:41.00,984,41.0,CHAR_RAJESH,BEDROOM_NIGHT,"Close-up, 50mm","Low-key, phone glow",RAJESH,,Pending,Pending,"राजेश सर रात्री 2 वाजता फोन उचलतात. स्क्रीनवर emergency breakdown. Close-up, low-key lighting."
+CH01_SH002,01,01:41.00,02:15.00,816,34.0,CHAR_RAJESH,MD_OFFICE_DAY,"Dolly-in to MCU, 35mm",Morning sun + monitor,NARRATOR_M,,Pending,Pending,"दिवसाचे दृश्य: डॅशबोर्डवर fleet status, pending calls, AMC renewals, payments. Camera त्यांच्या चेहऱ्यावर स्थिर होतो."
+CH02_SH001,02,02:15.00,02:49.21,821,34.208,CHAR_VIKRAM,SERVICE_OFFICE,"Split-screen, handheld","Fluorescent, harsh",,,Pending,Pending,"विक्रम अनेक फोन कॉल्स घेतो; एका हातात वही, दुसऱ्या हातात मोबाईल. Split-screen chaos."
+CH02_SH002,02,02:49.21,03:30.00,979,40.792,CHAR_VIKRAM,SERVICE_OFFICE,Over-shoulder to screen,"Calm, monitor glow",VIKRAM,,Pending,Pending,"Service dashboard वर breakdown tickets, SLA timer आणि technician assignment. विक्रम एका स्क्रीनवर सर्व पाहतो."
+CH03_SH001,03,03:30.00,04:04.00,816,34.0,CHAR_SANTOSH,BASEMENT_PIT,"Low angle, 24mm",Headlamp + work lamp,,TECH_REVIEW,Pending,Pending,"संतोष बेसमेंटमध्ये लिफ्ट तपासत आहे. नेटवर्क नाही. तो साइट QR स्कॅन करतो, फोटो पुरावा घेतो."
+CH03_SH002,03,04:04.00,04:45.00,984,41.0,CHAR_SANTOSH,SOCIETY_LOBBY,"Insert phone, then MCU",Daylight,SANTOSH,,Pending,Pending,नेटवर्क परत आल्यावर offline queue sync होते. मोबाईल स्क्रीनवर task completed.
+CH04_SH001,04,04:45.00,05:11.17,628,26.167,CHAR_AMIT,CONSTRUCTION_SHAFT,Crane down the shaft,Construction work lights,,TECH_REVIEW,Pending,Pending,"अमित शाफ्ट, पिट, मशीन रूम आणि साइट मोजमाप तपासतो."
+CH04_SH002,04,05:11.17,05:45.00,812,33.833,CHAR_AMIT,SITE_OFFICE,Tablet insert,Daylight,AMIT,,Pending,Pending,"प्रकल्प डॅशबोर्डवर milestones, material readiness, QC आणि pending approvals."
+CH05_SH001,05,05:45.00,06:12.08,650,27.083,CHAR_ROHAN SUP_BUILDER,BUILDER_OFFICE,"Two-shot, 35mm",Office day,,,Pending,Pending,रोहन बिल्डरला भेटतो; नोटबुकमध्ये लीड लिहितो. जुनी पद्धत.
+CH05_SH002,05,06:12.08,06:45.00,790,32.917,CHAR_ROHAN,UI_SCREEN,Screen push,UI,ROHAN,,Pending,Pending,"CRM मध्ये lead capture, survey visit, lift configuration आणि quotation तयार होते."
+CH06_SH001,06,06:45.00,07:11.54,637,26.542,CHAR_MAHESH,WAREHOUSE,Dolly along racks,Warehouse sodium,,TECH_REVIEW,Pending,Pending,महेश स्टोअरमध्ये VVVF drive आणि door sensors मोजतो; वहीत फरक दिसतो.
+CH06_SH002,06,07:11.54,07:45.00,803,33.458,CHAR_MAHESH,WAREHOUSE,Scanner insert,Warehouse,MAHESH,,Pending,Pending,"QR scanning, part issue, project mapping आणि low-stock alert."
+CH07_SH001,07,07:45.00,08:11.25,630,26.25,CHAR_SNEHA,ACCOUNTS_OFFICE,Top-down on files,Desk lamp,,,Pending,Pending,स्नेहा जुन्या फाईल्स आणि थकबाकीच्या बिलांमध्ये अडकलेली.
+CH07_SH002,07,08:11.25,08:45.00,810,33.75,CHAR_SNEHA,ACCOUNTS_OFFICE,Laptop screen push,Clean day,SNEHA,,Pending,Pending,"AMC expiry alerts, invoice generation, payment status आणि collection dashboard."
+CH08_SH001,08,08:45.00,09:22.88,909,37.875,CHAR_POOJA SUP_CUSTOMER,HELPDESK,"MCU, 50mm","Night, monitor glow",POOJA,,Pending,Pending,"पूजाला घाबरलेल्या ग्राहकाचा कॉल. बंद लिफ्ट, आत प्रवासी अडकल्याची तक्रार."
+CH08_SH002,08,09:22.88,10:00.00,891,37.125,CHAR_POOJA,HELPDESK,Dual-monitor push,Monitor glow,POOJA,,Pending,Pending,"Emergency ticket, nearest eligible technician, dispatch alert आणि customer update."
+CH09_SH001,09,10:00.00,10:26.08,626,26.083,CHAR_ASHOK,MACHINE_ROOM,"Detail inserts, macro",Machine-room cold,,TECH_REVIEW,Pending,Pending,"अशोक सेफ्टी चेकलिस्टवर ARD, governor, safety gear आणि rope inspection तपासतो."
+CH09_SH002,09,10:26.08,11:00.00,814,33.917,CHAR_ASHOK,MACHINE_ROOM,Tablet + face,Cold,ASHOK,,Pending,Pending,"Mandatory evidence, audit status, corrective action आणि compliance reminders."
+CH10_SH001,10,11:00.00,11:26.75,642,26.75,CHAR_DESHMUKH SUP_RESIDENTS,SOCIETY_LOBBY,"Wide, handheld",Evening,,,Pending,Pending,देशमुख काकांभोवती रहिवाशांची गर्दी. लिफ्ट बंद असल्याने तक्रारी.
+CH10_SH002,10,11:26.75,12:00.00,798,33.25,CHAR_DESHMUKH,SOCIETY_LOBBY,Phone insert + CU,Warm,DESHMUKH,,Pending,Pending,"ग्राहक पोर्टलवर service history, QR support, complaint status आणि digital report."
+CH11_SH001,11,12:00.00,12:26.67,640,26.667,CHAR_POOJA CHAR_SANTOSH CHAR_MAHESH CHAR_ROHAN,MONTAGE_COMPANY,Parallel cuts,Morning,,,Pending,Pending,"सकाळी 8 ते 10 — helpdesk, dispatch, survey, store, field team अशा विभागांचे parallel cuts."
+CH11_SH002,11,12:26.67,13:00.00,800,33.333,CHAR_RAJESH,MD_OFFICE_NIGHT,Slow push,"Night, monitor",NARRATOR_M,,Pending,Pending,"रात्रीचा dashboard — completed tasks, pending approvals, collections, open exceptions."
+CH12_SH001,12,13:00.00,13:24.88,597,24.875,,MOTION_GRAPHICS,Motion graphics,Brand,,,Pending,Pending,7 दिवसांचा onboarding roadmap animated timeline स्वरूपात.
+CH12_SH002,12,13:24.88,14:00.00,843,35.125,CHAR_RAJESH,MD_OFFICE_DAY,MCU,Day,RAJESH,ILLUSTRATIVE,Pending,Pending,"ROI dashboard; AMC leakage, inventory loss आणि manpower efficiency यांचे illustrative calculation."
+CH13_SH001,13,14:00.00,14:33.08,794,33.083,CHAR_SUNIL,MACHINE_ROOM_OLD,Detail + MCU,Dusty tungsten,,TECH_REVIEW,Pending,Pending,"सुनील जुन्या relay-based लिफ्टचे आवाज, वारंवार breakdown आणि जुने control panel दाखवतो."
+CH13_SH002,13,14:33.08,15:15.00,1006,41.917,CHAR_SUNIL,LIFT_CABIN_NEW,Before/after wipe,Clean LED,SUNIL,TECH_REVIEW ILLUSTRATIVE,Pending,Pending,"AIEC analytics report, modernization proposal, VVVF upgrade आणि नवीन cabin visualization."
+CH14_SH001,14,15:15.00,15:41.71,641,26.708,CHAR_KAVITA,HR_OFFICE,Top-down,Office,,,Pending,Pending,"कविता attendance register, overtime slips आणि travel claims तपासत आहे."
+CH14_SH002,14,15:41.71,16:15.00,799,33.292,CHAR_KAVITA,HR_OFFICE,Screen + MCU,Office,KAVITA,,Pending,Pending,"Geo-attendance, verified task records, payroll summary आणि incentive ledger."
+CH15_SH001,15,16:15.00,16:34.62,471,19.625,SUP_VENDOR CHAR_MAHESH,PURCHASE_DESK,Split-screen call,Office,,,Pending,Pending,Vendor फोनवर delivery date बदलतो; purchase register मध्ये गोंधळ.
+CH15_SH002,15,16:34.62,17:00.00,609,25.375,,UI_SCREEN,Screen push,UI,NARRATOR_M,,Pending,Pending,"Vendor directory, purchase order, goods receipt आणि supplier performance dashboard."
+CH16_SH001,16,17:00.00,17:18.83,452,18.833,CHAR_AMIT SUP_ARCHITECT SUP_BUILDER,BUILDER_OFFICE,Over-table,Day,,,Pending,Pending,"आर्किटेक्ट, बिल्डर आणि AIEC engineer इमारतीच्या lift core drawing वर चर्चा करतात."
+CH16_SH002,16,17:18.83,17:45.00,628,26.167,CHAR_AMIT,UI_SCREEN,Drawing to 3D,UI,AMIT,TECH_REVIEW,Pending,Pending,"Shaft dimensions, lift specifications, site readiness आणि quotation comparison."
+CH17_SH001,17,17:45.00,18:04.58,470,19.583,,MONTAGE_COMMERCIAL,Montage,Day,,,Pending,Pending,"हॉस्पिटल, IT पार्क आणि व्यावसायिक इमारतीतील लिफ्ट वापराचे cinematic montage."
+CH17_SH002,17,18:04.58,18:30.00,610,25.417,,UI_SCREEN,Screen,UI,NARRATOR_M,,Pending,Pending,"अनेक इमारतींचे dashboard, service status आणि maintenance planning."
+CH18_SH001,18,18:30.00,18:49.29,463,19.292,SUP_SENIOR SUP_SECURITY SUP_RESIDENTS,LIFT_CABIN_NEW,Cabin wide,Warm cabin,,,Pending,Pending,"ज्येष्ठ नागरिक, कुटुंब, सुरक्षा रक्षक आणि प्रवासी लिफ्ट वापरताना."
+CH18_SH002,18,18:49.29,19:15.00,617,25.708,SUP_SECURITY,SOCIETY_LOBBY,Phone insert,Lobby,NARRATOR_F,,Pending,Pending,"QR complaint scan, status update आणि helpdesk response."
+CH19_SH001,19,19:15.00,20:06.00,1224,51.0,,UI_SCREEN,Screen flythrough,UI,NARRATOR_M,PROPOSED,Pending,Pending,"AIEC login, role selection, dashboard, lead pipeline, project screen, service tickets, inventory."
+CH19_SH002,19,20:06.00,21:00.00,1296,54.0,,UI_SCREEN,Screen flythrough,UI,NARRATOR_M,PROPOSED,Pending,Pending,"Customer portal, safety checklist, AMC billing, reports आणि admin exception queue."
+CH20_SH001,20,21:00.00,21:28.46,683,28.458,CHAR_ROHAN,SALES_DESK,MCU + screen,Office,ROHAN,,Pending,Pending,रोहन बिल्डरला कॉल करतो; स्क्रीनवर lead profile आणि call notes.
+CH20_SH002,20,21:28.46,22:00.00,757,31.542,CHAR_ROHAN,UI_SCREEN,Phone insert,UI,ROHAN,,Pending,Pending,"WhatsApp follow-up, meeting schedule, quotation share आणि reminder."
+CH21_SH001,21,22:00.00,22:28.79,691,28.792,SUP_CUSTOMER CHAR_ROHAN,CONFERENCE_ROOM,Two-shot,Day,CUSTOMER,,Pending,Pending,ग्राहक विचारतो: माझी टीम हे वापरू शकेल का? इंटरनेट नसेल तर काय?
+CH21_SH002,21,22:28.79,23:00.00,749,31.208,,UI_SCREEN,Screen,UI,NARRATOR_F,,Pending,Pending,"स्क्रीनवर offline-first flow, role-specific interface, data access controls आणि support workflow."
+CH22_SH001,22,23:00.00,23:26.58,638,26.583,,MAP_3D,Map flyover,Night map,,ILLUSTRATIVE,Pending,Pending,"पुण्यातील 50 ते 150 lifts, मुंबई-ठाण्यातील AMC आणि inventory control."
+CH22_SH002,22,23:26.58,24:00.00,802,33.417,,CONTROL_ROOM,Wall display push,Control room,NARRATOR_M,ILLUSTRATIVE,Pending,Pending,पाच शहरांतील 1200+ lifts चा central command dashboard.
+CH23_SH001,23,24:00.00,24:56.50,1356,56.5,,DATA_FLOW_3D,Abstract flythrough,Brand,,PROPOSED,Pending,Pending,3D data flow: Mobile app → sync queue → backend → database → admin dashboard.
+CH23_SH002,23,24:56.50,26:00.00,1524,63.5,CHAR_SANTOSH,DATA_FLOW_3D,Abstract + basement,Brand,NARRATOR_M,PROPOSED,Pending,Pending,"Basement offline mode, reconnect sync, access permissions, audit trail आणि backup visualization."
+CH24_SH001,24,26:00.00,28:00.96,2903,120.958,CHAR_RAJESH CHAR_VIKRAM CHAR_SANTOSH CHAR_DESHMUKH,CONFERENCE_HALL,"Slow dolly-in, 35mm","Stage, volumetric",DESHMUKH + RAJESH,,Pending,Pending,"महाराष्ट्रातील लिफ्ट उद्योग परिषद. राजेश, विक्रम, संतोष आणि देशमुख काका मंचावर. भव्य lighting, slow dolly-in."
+CH24_SH002,24,28:00.96,30:00.00,2857,119.042,CHAR_RAJESH,CONFERENCE_HALL,Insert signature → skyline pull-back,Stage → golden hour,NARRATOR_F + NARRATOR_M,,Pending,Pending,"करारावर स्वाक्षरी, टाळ्यांचा आवाज, AIEC लोगो आणि भारताच्या skyline वर अंतिम cinematic pull-back."

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+/* ---------- phone screens 1080x2340 ---------- */
+.phone{width:1080px;height:2340px;background:radial-gradient(120% 70% at 30% 10%,#1d3557 0%,#0b1426 55%,#05080f 100%)}
+.status{display:flex;justify-content:space-between;padding:38px 64px 0;font:600 40px Mukta;color:#dfe7f3}
+.lock-time{text-align:center;font:300 300px/1 Mukta;margin-top:150px;letter-spacing:-6px}
+.lock-date{text-align:center;font:400 54px Mukta;color:#b9c7dc;margin-top:10px}
+.call-card{margin:120px 56px 0;padding:44px 48px;border-radius:56px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.14)}
+.call-card .row{display:flex;align-items:center;gap:36px}
+.avatar{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#19d3c5,#1a73e8);display:grid;place-items:center;font:700 72px Mukta;color:#fff;flex:none}
+.cname{font:700 66px/1.1 Mukta}.csub{font:400 44px Mukta;color:#b9c7dc;margin-top:6px}
+.btns{display:flex;justify-content:space-around;margin-top:46px}
+.btn{width:170px;height:170px;border-radius:50%;display:grid;place-items:center}
+.btn svg{width:84px;height:84px;fill:#fff}
+.red{background:#ff3b30}.green{background:#34c759}
+.notif{margin:34px 56px 0;padding:34px 40px;border-radius:44px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.1)}
+.nh{display:flex;justify-content:space-between;font:600 36px Mukta;color:#c6d3e6}
+.nh b{color:#5ef08a;font-weight:700}.nh b.r{color:#ff6b6b}
+.nt{font:600 48px/1.25 Mukta;margin-top:10px}
+.in-call .avatar{width:330px;height:330px;font-size:150px;margin:110px auto 0}
+.in-call .cname{text-align:center;margin-top:56px;font-size:80px}
+.in-call .csub{text-align:center;font-size:50px;color:#5ef08a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:60px 0;margin:70px 110px 0;justify-items:center}
+.cb{width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font:600 40px Mukta;color:#dfe7f3}
+.cb.on{background:#e9eef6;color:#0b1426}
+.endcall{width:200px;height:200px;margin:60px auto 0}
+/* notification card textures (1000x230) */
+.ncard{width:1000px;height:190px;padding:26px 40px;border-radius:48px;background:rgba(22,30,46,.94);border:2px solid rgba(255,255,255,.16)}
+/* ---------- bedside clock 640x240 ---------- */
+.clock{width:640px;height:240px;background:#050302;display:grid;place-items:center}
+.clock span{font:300 168px/1 Mukta;color:#ff3b1f;letter-spacing:8px;text-shadow:0 0 18px rgba(255,60,30,.75)}
+/* ---------- dashboard 2560x1440 ---------- */
+.dash{width:2560px;height:1440px;background:#071022;color:var(--ink);padding:0}
+.top{height:120px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;background:#0b1b33;border-bottom:2px solid #16345e}
+.brand{display:flex;align-items:center;gap:22px;font:700 50px Mukta}
+.logo{width:74px;height:74px;border-radius:18px;background:linear-gradient(135deg,#19d3c5,#1a73e8);display:grid;place-items:center}
+.logo i{width:30px;height:44px;border:6px solid #fff;border-radius:6px;display:block;position:relative}
+.brand small{font:400 36px Mukta;color:var(--muted);margin-left:18px}
+.who{font:400 36px Mukta;color:var(--muted)}.who b{color:var(--ink)}
+.body{display:grid;grid-template-columns:700px 1fr 700px;gap:36px;padding:36px 56px}
+.card{background:#0d1d36;border:2px solid #17335a;border-radius:28px;padding:30px 34px}
+.ct{font:600 34px Mukta;color:var(--muted);display:flex;justify-content:space-between}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.k{background:#0d1d36;border:2px solid #17335a;border-radius:26px;padding:26px 30px}
+.k .v{font:700 92px/1.05 Mukta}.k .l{font:400 34px Mukta;color:var(--muted)}
+.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.tl{color:var(--teal)}
+.ring{position:relative;width:520px;height:520px;margin:10px auto 0}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{display:block;font:700 170px/1 Mukta}.ring .c span{font:400 40px Mukta;color:var(--muted)}
+.legend{display:flex;justify-content:center;gap:40px;font:400 34px Mukta;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:10px;vertical-align:-2px}
+.ticket{margin-top:30px;border-radius:28px;padding:30px 34px;background:linear-gradient(135deg,#3a0f16,#1c1020);border:3px solid #ff4d4f}
+.ticket .h{display:flex;justify-content:space-between;font:700 40px Mukta}
+.ticket .t{font:600 46px/1.25 Mukta;margin-top:12px}
+.ticket .s{display:flex;gap:26px;margin-top:20px;font:600 34px Mukta;flex-wrap:wrap}
+.pill{padding:8px 22px;border-radius:40px;background:rgba(255,255,255,.1)}
+.list .r{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid #142b4c;font:400 36px Mukta}
+.list .r:last-child{border:0}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:14px}
+.bar{height:22px;border-radius:12px;background:#142b4c;overflow:hidden;margin:12px 0 22px}.bar i{display:block;height:100%;border-radius:12px}
+.foot{position:absolute;left:56px;bottom:26px;font:400 28px Mukta;color:#5d7393}
+/* ---------- overlays 1080x1920 ---------- */
+.ov{width:1080px;height:1920px;background:transparent}
+.sub{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;text-wrap:balance}
+.sub span{font:600 52px/1.42 Mukta;color:#fbf7ee;text-shadow:0 0 3px #000,0 2px 6px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.65);-webkit-text-stroke:1.5px rgba(0,0,0,.55);paint-order:stroke fill}
+.sub .who{display:block;font:700 34px Mukta;color:#ffb02e;letter-spacing:1px;margin-bottom:6px;text-shadow:0 2px 6px #000}
+.loc{position:absolute;left:90px;top:300px;display:flex;align-items:center;gap:24px}
+.loc i{width:6px;height:86px;background:#ffb02e;display:block}
+.loc span{font:400 58px Mukta;color:#f1ead9;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:180px}
+.end .logo{width:190px;height:190px;border-radius:46px;margin-bottom:56px;box-shadow:0 0 80px rgba(25,211,197,.45)}
+.end .logo i{width:74px;height:110px;border-width:14px;border-radius:14px}
+.end h1{font:700 118px/1 Mukta;letter-spacing:4px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.end h2{font:600 52px Mukta;letter-spacing:14px;color:#19d3c5;margin-top:26px}
+.end p{font:400 40px Mukta;letter-spacing:6px;color:#c9d6e8;margin-top:90px}
+.end .rule{width:420px;height:3px;background:linear-gradient(90deg,transparent,#ffb02e,transparent);margin-top:50px}
+</style></head><body>
+
+<!-- 1. incoming call (lock screen) -->
+<div class="page phone" id="phone_incoming">
+  <div class="status"><span>2:00</span><span>4G ▮▮▮ 38%</span></div>
+  <div class="lock-time">2:00</div>
+  <div class="lock-date">सोमवार, 30 नोव्हेंबर</div>
+  <div class="call-card">
+    <div class="row"><div class="avatar">पू</div><div><div class="cname">पूजा — हेल्पडेस्क</div><div class="csub">येणारा कॉल…</div></div></div>
+    <div class="btns">
+      <div class="btn red"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></div>
+      <div class="btn green"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+    </div>
+  </div>
+  <div class="notif"><div class="nh"><span><b class="r">●</b> फोन</span><span>1:58</span></div><div class="nt">देशमुख काका — 3 मिस्ड कॉल्स</div></div>
+  <div class="notif"><div class="nh"><span><b>●</b> WhatsApp · 14 ग्रुप्स</span><span>आत्ता</span></div><div class="nt">52 नवीन संदेश</div></div>
+</div>
+
+<!-- 2. call in progress -->
+<div class="page phone in-call" id="phone_call">
+  <div class="status"><span>2:00</span><span>4G ▮▮▮ 38%</span></div>
+  <div class="avatar">पू</div>
+  <div class="cname">पूजा — हेल्पडेस्क</div>
+  <div class="csub">कॉल चालू · स्पीकर</div>
+  <div class="grid"><div class="cb">म्यूट</div><div class="cb">कीपॅड</div><div class="cb on">स्पीकर</div></div>
+  <div class="btn red endcall"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></div>
+</div>
+
+<!-- 3. notification cards that slide in over the call screen -->
+<div class="page ncard" id="notif_1"><div class="nh"><span><b>●</b> WhatsApp · सनराईज सोसायटी</span><span>आत्ता</span></div><div class="nt">लिफ्ट B-2 बंद! आत दोन जण अडकलेत</div></div>
+<div class="page ncard" id="notif_2"><div class="nh"><span><b class="r">●</b> फोन</span><span>आत्ता</span></div><div class="nt">देशमुख काका — 4 मिस्ड कॉल्स</div></div>
+<div class="page ncard" id="notif_3"><div class="nh"><span><b class="r">●</b> संतोष (टेक्निशियन)</span><span>आत्ता</span></div><div class="nt">कॉल लागला नाही · नेटवर्क नाही</div></div>
+<div class="page ncard" id="notif_4"><div class="nh"><span><b>●</b> WhatsApp · 14 ग्रुप्स</span><span>आत्ता</span></div><div class="nt">67 नवीन संदेश</div></div>
+
+<!-- 4. bedside clock -->
+<div class="page clock" id="clock"><span>02:00</span></div>
+
+<!-- 5. AIEC command-center dashboard -->
+<div class="page dash" id="dashboard">
+  <div class="top">
+    <div class="brand"><div class="logo"><i></i></div>AIEC Elevator OS<small>कमांड सेंटर</small></div>
+    <div class="who">सुप्रभात, <b>राजेश सर</b> · सोमवार, सकाळी 9:12</div>
+  </div>
+  <div class="body">
+    <div>
+      <div class="kpi">
+        <div class="k"><div class="v tl">18</div><div class="l">आजचे कॉल्स</div></div>
+        <div class="k"><div class="v warn">4</div><div class="l">प्रलंबित कॉल्स</div></div>
+        <div class="k"><div class="v">22</div><div class="l">AMC नूतनीकरण · 30 दिवस</div></div>
+        <div class="k"><div class="v ok">11</div><div class="l">टेक्निशियन फील्डवर</div></div>
+      </div>
+      <div class="card" style="margin-top:26px">
+        <div class="ct"><span>पेमेंट स्टेटस</span><span>या महिन्यात</span></div>
+        <div style="font:700 64px Mukta;margin-top:14px">₹ 38.6 लाख <span style="font:400 34px Mukta;color:#8fa2bd">जमा</span></div>
+        <div class="bar"><i style="width:72%;background:#2ecc71"></i></div>
+        <div style="font:600 44px Mukta" class="warn">₹ 14.2 लाख <span style="font:400 34px Mukta;color:#8fa2bd">थकबाकी · 37 इनव्हॉइस</span></div>
+        <div class="bar"><i style="width:28%;background:#ffb02e"></i></div>
+      </div>
+    </div>
+    <div class="card" style="padding-top:26px">
+      <div class="ct"><span>लिफ्ट फ्लीट स्टेटस</span><span>थेट</span></div>
+      <div class="ring"><svg viewBox="0 0 100 100" width="520" height="520" style="transform:rotate(-90deg)">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#142b4c" stroke-width="9"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#2ecc71" stroke-width="9" stroke-dasharray="255.6 263.9"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#ffb02e" stroke-width="9" stroke-dasharray="5.3 263.9" stroke-dashoffset="-255.6"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#ff4d4f" stroke-width="9" stroke-dasharray="2.64 263.9" stroke-dashoffset="-261"/>
+      </svg><div class="c"><div><b>300</b><span>एकूण लिफ्ट्स</span></div></div></div>
+      <div class="legend"><span><i style="background:#2ecc71"></i>सुरू 291</span><span><i style="background:#ffb02e"></i>देखभाल 6</span><span><i style="background:#ff4d4f"></i>बंद 3</span></div>
+      <div class="ticket">
+        <div class="h"><span class="bad">● आपत्कालीन · L-07</span><span>SLA 00:11:42</span></div>
+        <div class="t">सनराईज सोसायटी, बाणेर — प्रवासी आत अडकले</div>
+        <div class="s"><span class="pill">संतोष नियुक्त</span><span class="pill">अंतर 3.8 किमी</span><span class="pill ok">ग्राहकाला अपडेट पाठवला</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card list">
+        <div class="ct"><span>फील्ड टीम</span><span>GPS</span></div>
+        <div class="r"><span><i class="dot" style="background:#ff4d4f"></i>संतोष · L-07</span><span class="bad">मार्गावर</span></div>
+        <div class="r"><span><i class="dot" style="background:#2ecc71"></i>अजय · हिंजवडी</span><span class="ok">काम सुरू</span></div>
+        <div class="r"><span><i class="dot" style="background:#2ecc71"></i>फारूख · कोथरूड</span><span class="ok">काम सुरू</span></div>
+        <div class="r"><span><i class="dot" style="background:#ffb02e"></i>नितीन · वाकड</span><span class="warn">पार्ट्सची वाट</span></div>
+        <div class="r"><span><i class="dot" style="background:#19d3c5"></i>सागर · औंध</span><span class="tl">उपलब्ध</span></div>
+      </div>
+      <div class="card" style="margin-top:26px">
+        <div class="ct"><span>आजची कामे</span><span>प्रगती</span></div>
+        <div style="font:400 36px Mukta;margin-top:14px">प्रिव्हेंटिव्ह देखभाल · 26 / 40</div>
+        <div class="bar"><i style="width:65%;background:#19d3c5"></i></div>
+        <div style="font:400 36px Mukta">सुरक्षा तपासणी · 5 / 8</div>
+        <div class="bar"><i style="width:62%;background:#1a73e8"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">प्रातिनिधिक स्क्रीन · Illustrative UI — आकडे उदाहरणार्थ</div>
+</div>
+
+<!-- 6. overlays (transparent 1080x1920) -->
+<div class="page ov" id="ov_sub"><div class="sub"><span class="who"></span><span class="txt"></span></div></div>
+<div class="page ov" id="ov_loc"><div class="loc"><i></i><span></span></div></div>
+<div class="page ov" id="ov_end"><div class="end">
+  <div class="logo"><i></i></div>
+  <h1>AIEC</h1><h2>ELEVATOR OS</h2>
+  <div class="rule"></div>
+  <p>ALL INDIA ELEVATORS COMPANY</p>
+</div></div>
+
+<script>
+window.showPage = (id, data) => {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === id));
+  const p = document.getElementById(id);
+  if (data && id === 'ov_sub') { p.querySelector('.who').textContent = data.who || ''; p.querySelector('.txt').textContent = data.text; }
+  if (data && id === 'ov_loc') { p.querySelector('span').textContent = data.text; }
+  return document.fonts.ready.then(() => true);
+};
+</script>
+</body></html>
