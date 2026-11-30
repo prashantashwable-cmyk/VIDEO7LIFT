@@ -218,6 +218,7 @@ def build_set(sc):
     box("rail", (-0.45, y1 - 0.07, 0.9), (0.45, y1 - 0.04, 0.93), steel, coll)
     cl = bpy.data.objects.new("cab_lamp", bpy.data.lights.new("cab_lamp", "AREA"))
     cl.data.energy, cl.data.size, cl.data.color = 130, 0.9, (0.92, 0.96, 1.0)
+    cl.data.use_shadow = False
     cl.location = (0, (y0 + y1) / 2, 2.3)
     coll.objects.link(cl)
     # floor indicator + call buttons
@@ -265,10 +266,12 @@ def build_set(sc):
         s = bpy.data.objects.new(f"spot{k}", bpy.data.lights.new(f"spot{k}", "SPOT"))
         s.data.energy, s.data.color, s.data.spot_size, s.data.spot_blend = 230, WARM, math.radians(95), 0.7
         s.data.shadow_soft_size = 0.12
+        s.data.use_shadow = k in (1, 3)  # CPU budget: only the two key downlights cast shadows
         s.location = (x, y, 2.95)
         coll.objects.link(s)
     fill = bpy.data.objects.new("fill", bpy.data.lights.new("fill", "AREA"))
     fill.data.energy, fill.data.size, fill.data.color = 140, 3.0, (0.95, 0.88, 0.8)
+    fill.data.use_shadow = False
     fill.location = (0.3, -3.6, 2.4)
     fill.rotation_euler = (Vector((0, 1.5, 1.2)) - fill.location).to_track_quat("-Z", "Y").to_euler()
     coll.objects.link(fill)
@@ -363,7 +366,7 @@ def base_scene(n):
     sc.render.fps, sc.frame_start, sc.frame_end = FPS, 1, n
     sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
     sc.render.engine = "BLENDER_EEVEE"
-    sc.eevee.taa_render_samples = 8
+    sc.eevee.taa_render_samples = 6
     sc.eevee.use_shadows = True
     sc.eevee.use_raytracing = False  # CPU budget: ~3x faster; tiles keep their light speculars
     sc.render.image_settings.file_format = "JPEG"

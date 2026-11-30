@@ -8,12 +8,13 @@ ambience are generated per run of identical mood, cross-faded at changes, and
 side-chain ducked under dialogue. Replace with a composed score when available:
 drop a WAV path into a shot's "music_file" and it is used instead.
 """
-import json, sys
+import json, os, sys
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, fftconvolve
 
 SR = 48000
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 rng = np.random.default_rng(11)
 
 
@@ -98,7 +99,56 @@ def music_block(mood, d):
             add(out, pad([midi(n) for n in ch + (ch[0] - 12,)], 3.6, 1.0, 1.5, 2200, 0.11), s)
             add(out, piano(midi(ch[1] + 12), 4, 0.13), s + 0.75)
             add(out, piano(midi(mel[i % 8]), 4, 0.2), s + 1.5)
+    elif mood == "tension":  # D minor 8th-note ostinato, 100 bpm, high string pad
+        beat = 60 / 100 / 2
+        add(out, pad([midi(n) for n in (62, 65, 69)], d + 1, 2, 2, 2600, 0.05), 0)
+        add(out, drone(midi(38), d + 1, 0.07), 0)
+        for i, s in enumerate(np.arange(0, d, beat)):
+            add(out, pluck(midi((50, 50, 57, 50, 53, 50, 57, 55)[i % 8]), 0.28, 0.16), s)
+        for s in np.arange(0, d, beat * 8):
+            add(out, pulse_hit(0.28), s)
+    elif mood == "drive":  # forward motion: ostinato + soft kick + rising arpeggio, 112 bpm
+        beat = 60 / 112
+        prog = [(50, 57, 62, 65), (46, 53, 58, 62), (48, 55, 60, 64), (45, 52, 57, 61)]
+        for b, s in enumerate(np.arange(0, d, beat)):
+            ch = prog[(b // 4) % 4]
+            add(out, kick(0.32), s)
+            for k in range(2):
+                add(out, pluck(midi(ch[0] - 12 + 12 * k), 0.25, 0.14), s + k * beat / 2)
+            if b % 4 == 0:
+                add(out, pad([midi(n) for n in ch[1:]], beat * 4 + 0.3, 0.3, 0.6, 2400, 0.07), s)
+            add(out, pluck(midi(ch[(b % 3) + 1] + 12), 0.4, 0.07), s + beat * 0.5)
+    elif mood == "finale":  # D major swell, wide pad, piano theme, low hits
+        prog = [(50, 57, 62, 66), (47, 54, 59, 62), (43, 50, 55, 59), (45, 52, 57, 61)]
+        mel = (74, 76, 78, 81, 79, 78, 76, 74)
+        add(out, drone(midi(38), d + 1, 0.08), 0)
+        for i, s in enumerate(np.arange(0, d, 4.0)):
+            ch = prog[i % 4]
+            add(out, pad([midi(n) for n in ch + (ch[0] - 12,)], 4.6, 1.2, 1.6, 3000, 0.13), s)
+            add(out, pulse_hit(0.4), s)
+            for k in range(2):
+                add(out, piano(midi(mel[(2 * i + k) % 8]), 4, 0.22), s + 0.8 + k * 1.6)
     return out[: int(d * SR)]
+
+
+def pluck(f, d=0.3, vol=0.15):
+    t = tt(d)
+    y = sum(np.sin(2 * np.pi * f * k * t) / k ** 1.6 for k in range(1, 6)) * np.exp(-t * 9)
+    return (vol * lp(y, 2400) * np.minimum(1, t / 0.003)).astype(np.float32)
+
+
+def kick(vol=0.3):
+    t = tt(0.4); f = 48 + 90 * np.exp(-t * 30)
+    return (vol * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)).astype(np.float32)
+
+
+def chime(notes, step=0.11, d=1.2, vol=0.12):
+    out = np.zeros(int((step * len(notes) + d) * SR), np.float32)
+    for i, m in enumerate(notes):
+        t = tt(d); f = midi(m)
+        y = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 6)) * np.exp(-t * 4)
+        add(out, (vol * y).astype(np.float32), i * step)
+    return out
 
 
 # ------------------------------------------------------------ ambience
@@ -122,6 +172,21 @@ def amb_block(kind, d):
     if kind == "shaft":  # hollow resonant air
         y = bp(noise(n), 60, 400) * 0.06 + bp(noise(n), 900, 1300) * 0.006
         return reverb(y.astype(np.float32), 3.5, 0.5).astype(np.float32)
+    if kind == "lobby":  # quiet hall: room tone, fan hum, murmuring residents
+        y = lp(noise(n), 250) * 0.012 + np.sin(2 * np.pi * 50 * t) * 0.002
+        for s in np.arange(0.3, d, 0.55):
+            if rng.random() < 0.6:
+                m = int(rng.uniform(0.25, 0.6) * SR)
+                env = np.sin(np.pi * np.arange(m) / m) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 5 * np.arange(m) / SR))
+                v = bp(noise(m), rng.uniform(250, 400), rng.uniform(900, 1600)) * env * 0.02
+                add(y, v.astype(np.float32), s)
+        return reverb(y.astype(np.float32), 1.4, 0.35).astype(np.float32)
+    if kind == "office_night":  # empty office at night: AC hum, PC fans, rare keys
+        y = lp(noise(n), 400) * 0.01 + np.sin(2 * np.pi * 120 * t) * 0.0025 + bp(noise(n), 2000, 5000) * 0.0015
+        for s in np.arange(0.5, d, 0.18):
+            if rng.random() < 0.12:
+                add(y, (hp(noise(160), 2500) * 0.04).astype(np.float32), s)
+        return y.astype(np.float32)
     if kind == "office":
         y = lp(noise(n), 300) * 0.015
         for s in np.arange(0.5, d, 0.2):
@@ -150,6 +215,37 @@ def sfx(name):
         y = bp(noise(len(t)), 200, 6000) * np.sin(np.pi * t / 1.6) ** 2 * 0.12
         shimmer = sum(np.sin(2 * np.pi * midi(m) * t) for m in (74, 78, 81, 86)) * np.exp(-((t - 1.0) ** 2) / 0.08) * 0.02
         return (y + shimmer).astype(np.float32)
+    if name == "rewind":  # tape rewind: falling chirps over a hiss sweep
+        t = tt(1.35)
+        y = bp(noise(len(t)), 800, 7000) * 0.05 * np.minimum(1, t / 0.1)
+        for s in np.arange(0, 1.3, 0.09):
+            c = tt(0.06); f = np.linspace(2400, 900, len(c))
+            add(y, (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.035).astype(np.float32), s)
+        return y.astype(np.float32)
+    if name == "ui_tick":
+        n = int(0.03 * SR); c = np.sin(2 * np.pi * 2100 * np.arange(n) / SR) * np.exp(-np.arange(n) / SR * 160) * 0.08
+        return c.astype(np.float32)
+    if name == "alert":
+        return chime((81, 76, 81, 76), 0.16, 0.5, 0.11)
+    if name == "notify":
+        return chime((76, 83), 0.12, 0.9, 0.11)
+    if name == "scan":
+        t = tt(0.12); b = np.sin(2 * np.pi * 1650 * t) * 0.07 * np.minimum(1, (0.12 - t) / 0.02)
+        return np.concatenate([b, np.zeros(int(0.05 * SR))]).astype(np.float32)
+    if name == "shutter":
+        n = int(0.02 * SR); c = hp(noise(n), 2000) * np.exp(-np.arange(n) / SR * 200) * 0.25
+        return np.concatenate([c, np.zeros(int(0.07 * SR)), c * 0.7]).astype(np.float32)
+    if name == "sync":
+        return chime((69, 73, 76, 81, 85), 0.09, 0.7, 0.08)
+    if name == "success":
+        return chime((74, 78, 81, 86), 0.08, 1.2, 0.1)
+    if name == "ding":  # lift arrival
+        return reverb(chime((84, 79), 0.45, 2.0, 0.14), 1.6, 0.3).astype(np.float32)
+    if name == "doors":
+        t = tt(1.6)
+        y = lp(noise(len(t)), 300) * 0.08 + np.sin(2 * np.pi * 95 * t) * 0.012
+        e = np.minimum(1, t / 0.15) * np.minimum(1, (1.6 - t) / 0.3)
+        return (y * e).astype(np.float32)
     return np.zeros(10, np.float32)
 
 
@@ -173,6 +269,18 @@ def stitch(shots, key, builder, total, xf=1.2):
     return out
 
 
+def level(x, target_db=-19.0, max_gain_db=8.0):
+    """Even out voices: gated speech RMS -> target (female TTS voices come out ~4 dB quieter)."""
+    a = np.abs(x)
+    env = lp(a, 10)
+    gate = env > 10 ** (-40 / 20)
+    if gate.sum() < SR * 0.2:
+        return x
+    rms = np.sqrt(np.mean(x[gate] ** 2))
+    g = min(10 ** (max_gain_db / 20), 10 ** (target_db / 20) / max(rms, 1e-6))
+    return (x * g).astype(np.float32)
+
+
 def mix(tl_path, out_path):
     tl = json.load(open(tl_path, encoding="utf8"))
     shots, total = tl["shots"], int(round(tl["total"] * SR))
@@ -182,8 +290,9 @@ def mix(tl_path, out_path):
     fx = np.zeros(total, np.float32)
     for s in shots:
         for l in s["lines"]:
-            _, x = wavfile.read(l["wav"])
-            add(voice, x.astype(np.float32) / 32768, l["start"])
+            wav = l["wav"] if os.path.isabs(l["wav"]) else os.path.join(REPO, l["wav"])
+            _, x = wavfile.read(wav)
+            add(voice, level(x.astype(np.float32) / 32768), l["start"])
         for off, name in s.get("sfx", []):
             add(fx, sfx(name), s["start"] + off)
     voice = reverb(voice, 0.8, 0.07)
