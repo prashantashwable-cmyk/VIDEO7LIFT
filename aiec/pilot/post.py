@@ -17,8 +17,13 @@ sys.path.insert(0, os.path.join(ROOT, "aiec", "tools"))
 from subtitles import write_srt  # noqa: E402
 from qc import check_video  # noqa: E402
 
-B = os.path.join(ROOT, "aiec", "build", "pilot")
-OUT = os.path.join(B, "AIEC_PILOT_3MIN_MARATHI_1080x1920.mp4")
+sys.path.insert(0, HERE)
+import seq  # noqa: E402
+B = seq.B
+_m = seq.script()
+OUT_NAME = getattr(_m, "OUT_NAME", "AIEC_PILOT_3MIN_MARATHI")
+OUT = os.path.join(B, OUT_NAME + "_1080x1920.mp4")
+TITLE = getattr(_m, "TITLE", "AIEC Elevator OS — 3-minute pilot (Marathi)")
 GRADE = ("colorbalance=rs=-0.04:gs=-0.01:bs=0.05:rh=0.04:gh=0.01:bh=-0.04,"
          "eq=contrast=1.04:saturation=1.06,unsharp=5:5:0.45:5:5:0.0,")
 UI_GRADE = "eq=contrast=1.02,"
@@ -36,6 +41,17 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 
+def shot_fades(s):
+    """fade_in / fade_out (s) and fade_color from the sequence script."""
+    c = s.get("fade_color", "black")
+    f = []
+    if s.get("fade_in"):
+        f.append(f"fade=t=in:st=0:d={s['fade_in']}:color={c}")
+    if s.get("fade_out"):
+        f.append(f"fade=t=out:st={s['dur'] - s['fade_out']:.3f}:d={s['fade_out']}:color={s.get('fade_out_color', c)}")
+    return ",".join(f) or "null"
+
+
 def frames_dir(s):
     return os.path.join(ROOT, s["frames_dir"]) if s["kind"] == "reuse" else os.path.join(B, "frames", s["id"])
 
@@ -48,11 +64,12 @@ def clip(s, fps, draft):
     out = os.path.join(B, "clips", s["id"] + ".mp4")
     d = frames_dir(s)
     have = count(d)
-    fade = FADES.get(s["id"], lambda _: "null")(s["dur"])
+    fade = FADES.get(s["id"], lambda _: "null")(s["dur"]) if seq.SEQ == "pilot" else shot_fades(s)
     look = UI_GRADE if s["kind"] == "ui" else GRADE
     vf = f"scale=1080:1920:flags=lanczos,{look}{fade},format=yuv420p"
-    if have >= s["frames"]:
-        src = ["-framerate", str(fps), "-start_number", "1", "-i", os.path.join(d, "f_%04d.jpg")]
+    first = s.get("frames_start", 1) if s["kind"] == "reuse" else 1
+    if have - (first - 1) >= s["frames"]:
+        src = ["-framerate", str(fps), "-start_number", str(first), "-i", os.path.join(d, "f_%04d.jpg")]
     elif draft:
         label = f"{s['id']}  ·  {have}/{s['frames']} frames rendered"
         src = ["-f", "lavfi", "-i", f"color=c=0x101826:s=1080x1920:r={fps}:d={s['dur']}"]
@@ -78,14 +95,16 @@ def main():
         c = os.path.join(B, "clips", s["id"] + ".mp4")
         fresh = os.path.exists(c) and os.path.getmtime(c) > max(
             [os.path.getmtime(os.path.join(frames_dir(s), f)) for f in os.listdir(frames_dir(s))] or [0]) \
+            and os.path.getmtime(c) > os.path.getmtime(os.path.join(B, "timeline.json")) \
             if os.path.isdir(frames_dir(s)) else False
-        clips.append(c if fresh and count(frames_dir(s)) >= s["frames"] else clip(s, fps, a.draft))
+        clips.append(c if fresh and count(frames_dir(s)) - (s.get("frames_start", 1) - 1) >= s["frames"]
+                     else clip(s, fps, a.draft))
         print(f"  clip {s['id']:<20} {s['frames']}f")
     lst = os.path.join(B, "clips", "list.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{c}'\n" for c in clips)
 
-    srt = os.path.join(B, "AIEC_PILOT_3MIN_MARATHI.srt")
+    srt = os.path.join(B, OUT_NAME + ".srt")
     write_srt([l for s in tl["shots"] for l in s["lines"]], srt)
     overlays = json.load(open(os.path.join(B, "overlays.json"), encoding="utf-8"))
 
@@ -117,7 +136,7 @@ def main():
          "-c:v", "libx264", "-preset", "veryfast" if a.draft else "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M",
          "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k",
          "-c:s", "mov_text", "-metadata:s:s:0", "language=mar",
-         "-metadata", "title=AIEC Elevator OS — 3-minute pilot (Marathi)" + (" [DRAFT]" if a.draft else ""),
+         "-metadata", "title=" + TITLE + (" [DRAFT]" if a.draft else ""),
          "-movflags", "+faststart", "-t", f"{tl['total']:.3f}", a.out])
     res = check_video(a.out, tl["total"], srt)
     for r in res:

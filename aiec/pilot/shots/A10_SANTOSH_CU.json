@@ -18,7 +18,7 @@
  "out_dir": "aiec/build/pilot/blend",
  "lines": [
   {
-   "wav": "aiec/build/pilot/voice/SANTOSH_6dde1d921ef4.wav",
+   "wav": "aiec/build/voice/SANTOSH_6dde1d921ef4.wav",
    "text": "आता मी केलेलं काम फक्त तोंडी सांगावं लागत नाही. फोटो, वेळ आणि साइटची नोंद माझ्याकडे आहे.",
    "tts": "आता मी केलेलं काम फक्त तोंडी सांगावं लागत नाही. फोटो, वेळ आणि साइटची नोंद माझ्याकडे आहे.",
    "start": 0.5

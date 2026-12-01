@@ -18,7 +18,7 @@
  "out_dir": "aiec/build/pilot/blend",
  "lines": [
   {
-   "wav": "aiec/build/pilot/voice/VIKRAM_ef3d2ac98a8e.wav",
+   "wav": "aiec/build/voice/VIKRAM_ef3d2ac98a8e.wav",
    "text": "आता प्रत्येक कॉलचा नंबर आहे, प्रत्येक कामाची जबाबदारी आहे, आणि प्रत्येक विलंबाचा रेकॉर्ड आहे.",
    "tts": "आता प्रत्येक कॉलचा नंबर आहे, प्रत्येक कामाची जबाबदारी आहे, आणि प्रत्येक विलंबाचा रेकॉर्ड आहे.",
    "start": 0.5

@@ -18,13 +18,13 @@
  "out_dir": "aiec/build/pilot/blend",
  "lines": [
   {
-   "wav": "aiec/build/pilot/voice/RAJESH_562c08e0e2d2.wav",
+   "wav": "aiec/build/voice/RAJESH_562c08e0e2d2.wav",
    "text": "पूर्वी मी प्रत्येक फोनच्या घंटीला घाबरायचो.",
    "tts": "पूर्वी मी प्रत्येक फोनच्या घंटीला घाबरायचो.",
    "start": 0.6
   },
   {
-   "wav": "aiec/build/pilot/voice/RAJESH_5961ec18b29e.wav",
+   "wav": "aiec/build/voice/RAJESH_5961ec18b29e.wav",
    "text": "आज माझ्याकडे संपूर्ण व्यवसाय पाहण्याची एक डिजिटल व्यवस्था आहे.",
    "tts": "आज माझ्याकडे संपूर्ण व्यवसाय पाहण्याची एक डिजिटल व्यवस्था आहे.",
    "start": 4.332

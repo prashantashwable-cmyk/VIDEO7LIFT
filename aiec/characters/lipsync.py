@@ -215,8 +215,8 @@ def bake(objects, start_frame, curves):
                 bake_values(sk, f'key_blocks["{k}"].value', start_frame, np.asarray(v, float))
 
 
-def nods(arm, start_frame, env, amp_deg=2.2, seed=3):
-    """Small head/neck motion that follows speech emphasis + slow drift."""
+def nods(arm, start_frame, env, amp_deg=2.2, seed=3, pitch_offset=0.0, yaw_offset=0.0):
+    """Small head/neck motion that follows speech emphasis + slow drift (+ a held look offset)."""
     import bpy  # noqa: F401
     from mathutils import Euler
     rng = np.random.default_rng(seed)
@@ -231,5 +231,6 @@ def nods(arm, start_frame, env, amp_deg=2.2, seed=3):
             continue
         pb.rotation_mode = "XYZ"
         for f in range(n):
-            pb.rotation_euler = Euler((math.radians(pitch[f] * share), math.radians(yaw[f] * share), 0))
+            pb.rotation_euler = Euler((math.radians((pitch[f] + pitch_offset) * share),
+                                       math.radians((yaw[f] + yaw_offset) * share), 0))
             pb.keyframe_insert("rotation_euler", frame=start_frame + f)

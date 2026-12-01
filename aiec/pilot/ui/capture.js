@@ -1,16 +1,18 @@
-// Pilot 2D assets with headless Chromium (Playwright):
-//   node aiec/pilot/ui/capture.js        (needs aiec/build/pilot/timeline.json)
-// screens  -> aiec/build/pilot/ui/<state>.png   (1080x1920, animated by pilot/ui_clips.py)
-// signs    -> aiec/build/pilot/tex/*.png        (lobby set textures)
-// overlays -> aiec/build/pilot/ov/*.png + overlays.json (subtitles, cards, finale graphics)
+// 2D assets of a sequence with headless Chromium (Playwright):
+//   node aiec/pilot/ui/capture.js                    (pilot; needs aiec/build/pilot/timeline.json)
+//   AIEC_SEQ=ch01 node aiec/pilot/ui/capture.js      (a chapter of the film)
+// screens  -> aiec/build/<seq>/ui/<state>.png   every state the timeline uses (ui shots + montage segments);
+//             a shot's "ui_pages" {state: [page, data]} fills a template page (e.g. chapter cards)
+// signs    -> aiec/build/pilot/tex/*.png        (lobby set textures; pilot only)
+// overlays -> aiec/build/<seq>/ov/*.png + overlays.json (subtitles, cards, finale graphics)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 
-const B = path.resolve(__dirname, '../../build/pilot');
+const SEQ = process.env.AIEC_SEQ || 'pilot';
+const B = path.resolve(__dirname, '../../build', SEQ);
 const SPEAKER = { RAJESH: 'राजेश सर', POOJA: 'पूजा', POOJA_PHONE: 'पूजा · फोनवर', VIKRAM: 'विक्रम',
-                  SANTOSH: 'संतोष', DESHMUKH: 'देशमुख काका' };
-const STATES = ['card_rewind', 'dispatch_1', 'dispatch_2', 'dispatch_3', 'tech_1', 'tech_2', 'sla_1', 'sla_2', 'sla_3',
-  'field_1', 'field_2', 'field_3', 'field_4', 'field_5', 'portal_1', 'portal_2', 'mod_1', 'mod_2', 'mod_3', 'mod_4'];
+                  SANTOSH: 'संतोष', DESHMUKH: 'देशमुख काका', AMIT: 'अमित', ROHAN: 'रोहन', MAHESH: 'महेश',
+                  SNEHA: 'स्नेहा', ASHOK: 'अशोक', SUNIL: 'सुनील', KAVITA: 'कविता', CUSTOMER: 'ग्राहक' };
 const SIGNS = [['board', 1600, 700], ['plaque', 600, 260], ['notice1', 800, 1100], ['notice2', 800, 1100]];
 
 (async () => {
@@ -20,12 +22,14 @@ const SIGNS = [['board', 1600, 700], ['plaque', 600, 260], ['notice1', 800, 1100
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   page.on('pageerror', e => console.log('ERR', e.message));
 
-  await page.goto('file://' + path.join(__dirname, '..', 'signs.html'));
-  for (const [id, w, h] of SIGNS) {
-    await page.setViewportSize({ width: w, height: h });
-    await page.evaluate(id => show(id), id);
-    await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: path.join(B, 'tex', id + '.png'), clip: { x: 0, y: 0, width: w, height: h } });
+  if (SEQ === 'pilot') {
+    await page.goto('file://' + path.join(__dirname, '..', 'signs.html'));
+    for (const [id, w, h] of SIGNS) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.evaluate(id => show(id), id);
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(B, 'tex', id + '.png'), clip: { x: 0, y: 0, width: w, height: h } });
+    }
   }
 
   await page.goto('file://' + path.join(__dirname, 'pilot_ui.html'));
@@ -36,7 +40,13 @@ const SIGNS = [['board', 1600, 700], ['plaque', 600, 260], ['notice1', 800, 1100
     await page.waitForTimeout(30);
     await page.screenshot({ path: out, omitBackground: !!transparent, clip: { x: 0, y: 0, width: 1080, height: 1920 } });
   };
-  for (const id of STATES) await shot(id, path.join(B, 'ui', id + '.png'));
+  const states = new Map();  // state -> [page, data]
+  for (const s of tl.shots) {
+    const pages = s.ui_pages || {};
+    for (const [st] of (s.states || [])) states.set(st, pages[st] || [st, null]);
+    for (const [src] of (s.segments || [])) if (src.startsWith('ui:')) states.set(src.slice(3), pages[src.slice(3)] || [src.slice(3), null]);
+  }
+  for (const [st, [pg, data]] of states) await shot(pg, path.join(B, 'ui', st + '.png'), data);
 
   const overlays = [];
   let n = 0;
@@ -64,6 +74,6 @@ const SIGNS = [['board', 1600, 700], ['plaque', 600, 260], ['notice1', 800, 1100
     }
   }
   fs.writeFileSync(path.join(B, 'overlays.json'), JSON.stringify(overlays, null, 1));
-  console.log('screens', STATES.length, 'overlays', overlays.length);
+  console.log('screens', states.size, 'overlays', overlays.length);
   await browser.close();
 })();

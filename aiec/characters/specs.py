@@ -37,6 +37,7 @@ SPECS = {
     "CHAR_VIKRAM": _s(
         id="CHAR_VIKRAM", gender=1.0, age_years=40, height_m=1.76, muscle=0.55, weight=0.62,
         skin_tone=0.66, hair="short04", hair_color=BLACK_HAIR, eyebrows="eyebrow010",
+        props=["phone"],
         clothes=[("clothes", "male_casualsuit01"), ("clothes", "shoes01")],
         details={"head/head-rectangular.target.gz": 0.5, "head/head-scale-vert-incr.target.gz": 0.2,
                  "nose/nose-scale-vert-incr.target.gz": 0.3, "eyebrows/eyebrows-angle-down.target.gz": 0.5}),

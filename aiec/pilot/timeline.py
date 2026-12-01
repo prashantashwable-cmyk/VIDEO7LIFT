@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Synthesize the pilot voices and lock the shot timeline to exactly 180 s @ 24 fps.
+"""Synthesize the voices and lock a sequence's timeline to its exact length @ 24 fps.
 
-  python aiec/pilot/timeline.py          -> aiec/build/pilot/timeline.json
+  python aiec/pilot/timeline.py                  -> aiec/build/pilot/timeline.json (180.0 s)
+  AIEC_SEQ=ch01 python aiec/pilot/timeline.py    -> aiec/build/ch01/timeline.json
 
 reuse shots keep the length of their rendered frames (A13 is cut to what it needs);
 every other shot gets max(min, lead + lines + tail); the finale absorbs the rest.
@@ -11,10 +12,13 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
-from pilot_script import SHOTS, TOTAL_SECONDS, FPS  # noqa: E402
 from voice import synthesize  # noqa: E402
+import seq  # noqa: E402
 
-BUILD = os.path.join(ROOT, "aiec", "build", "pilot")
+_m = seq.script()
+SHOTS, TOTAL_SECONDS, FPS = _m.SHOTS, _m.TOTAL_SECONDS, _m.FPS
+ABSORB = getattr(_m, "ABSORB", SHOTS[-1]["id"])  # shot that absorbs the remainder
+BUILD = seq.B
 TAIL = 0.45
 
 
@@ -25,7 +29,7 @@ def frames_in(d):
 
 def main():
     all_lines = [ln for s in SHOTS for ln in s.get("lines", [])]
-    synthesize(all_lines, os.path.join(BUILD, "voice"))
+    synthesize(all_lines, seq.VOICE)
 
     plan = []
     for s in SHOTS:
@@ -35,25 +39,33 @@ def main():
             if "fixed_lines" in s:
                 cur = s["fixed_lines"][k]
             placed.append({"who": ln["who"], "text": ln["sub"] or ln["text"], "tts": ln["text"],
-                           "src": ln["src"], "ch": ln["ch"], "vo": ln["vo"],
+                           "src": ln["src"], "ch": ln["ch"], "vo": ln["vo"], "basis": ln.get("basis"),
                            "rel": round(cur, 3), "dur": ln["dur"], "wav": os.path.relpath(ln["wav"], ROOT)})
             cur += ln["dur"] + ln["gap"]
         need = max(s.get("min", 0), cur + TAIL if placed else 0)
         n = int(round(need * FPS))
+        if s["kind"] == "montage":  # hard-cut segments: (src, start_frame, seconds)
+            n = sum(int(round(seg[2] * FPS)) for seg in s["segments"])
         if s["kind"] == "reuse":
-            have = frames_in(s["frames_dir"])
-            if not s.get("min"):
+            first = s.get("frames_start", 1)
+            have = frames_in(s["frames_dir"]) - (first - 1)
+            if "frames" in s:
+                n = s["frames"]
+            elif not s.get("min"):
                 n = have
             if have < n:
-                raise SystemExit(f"{s['id']}: needs {n} frames, only {have} rendered")
+                raise SystemExit(f"{s['id']}: needs {n} frames from {first}, only {have} rendered")
         plan.append((s, placed, n))
 
     total = int(round(TOTAL_SECONDS * FPS))
     used = sum(n for _, _, n in plan)
     if used > total:
-        raise SystemExit(f"pilot runs long: {used / FPS:.2f}s > {TOTAL_SECONDS}s — trim mins or lines")
-    s, placed, n = plan[-1]
-    plan[-1] = (s, placed, n + total - used)  # finale absorbs the remainder
+        raise SystemExit(f"{seq.SEQ} runs long: {used / FPS:.2f}s > {TOTAL_SECONDS}s — trim mins or lines")
+    k = [i for i, (s, _, _) in enumerate(plan) if s["id"] == ABSORB][0]
+    s, placed, n = plan[k]
+    if s["kind"] in ("reuse", "montage") and total - used:
+        raise SystemExit(f"absorber {ABSORB} has a fixed length; {(total - used) / FPS:.2f}s left over")
+    plan[k] = (s, placed, n + total - used)
 
     shots, frame = [], 0
     for s, placed, n in plan:
@@ -69,7 +81,7 @@ def main():
     for s in shots:
         speech = sum(l["dur"] for l in s["lines"])
         print(f"{s['id']:<20} {s['kind']:<5} {s['start']:7.2f}s {s['dur']:6.2f}s {s['frames']:5d}f  speech {speech:5.2f}s")
-    print("total", frame, "frames =", frame / FPS, "s;  finale extra", round((total - used) / FPS, 2), "s")
+    print("total", frame, "frames =", frame / FPS, f"s;  {ABSORB} absorbs", round((total - used) / FPS, 2), "s")
 
 
 if __name__ == "__main__":

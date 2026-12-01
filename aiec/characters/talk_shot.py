@@ -6,7 +6,8 @@
 Config keys: id, character, lines [{wav, text, start}], plate (background image),
 duration, camera {dist_start, dist_end, height, side, lens, fstop}, yaw (deg the
 character turns away from camera), exposure, lights {key, fill, rim, practical},
-light_colors {same keys: [r, g, b]}, world [r, g, b], out_dir.  Writes
+light_colors {same keys: [r, g, b]}, world [r, g, b], out_dir, props {name: bool},
+pose {phone: ear|chest, side}, look {pitch, yaw} (deg), expr {face unit: offset}, practical_strobe (Hz).  Writes
 <out_dir or aiec/build/lipsync>/<id>.blend (render with aiec/blender/render_shot.py)
 and <id>_audio.json for the mix.
 """
@@ -18,6 +19,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import mh  # noqa: E402
 import lipsync  # noqa: E402
+import pose  # noqa: E402
 
 OUT = os.path.join(mh.ROOT, "build", "lipsync")
 CHARS = os.path.join(mh.ROOT, "build", "characters")
@@ -74,6 +76,13 @@ def build(cfg):
     arm, meshes = append_character(cfg["character"])
     arm.rotation_euler.z = math.radians(cfg.get("yaw", -16))
     bpy.context.view_layer.update()
+    for name, on in cfg.get("props", {}).items():  # e.g. {"helmet": false}
+        o = bpy.data.objects.get(f'{cfg["character"]}_prop_{name}')
+        if o:
+            o.hide_render = o.hide_viewport = not on
+    if cfg.get("pose"):  # {"phone": "ear" | "chest", "side": "r"}
+        pose.phone(arm, cfg["character"], cfg["pose"]["phone"], cfg["pose"].get("side", "r"))
+        bpy.context.view_layer.update()
     head = arm.matrix_world @ arm.pose.bones["head"].head
     eye = head + Vector((0, 0, 0.06))
 
@@ -133,8 +142,14 @@ def build(cfg):
     area("key_monitor", eye + Vector((0.55 * mx, -0.75, -0.05)), eye, L.get("key", 9.0), col("key", (0.78, 0.86, 1.0)), 0.45)
     area("fill", eye + Vector((-0.9 * mx, -0.7, -0.3)), eye, L.get("fill", 1.6), col("fill", (1.0, 0.85, 0.7)), 1.2)
     area("rim_window", eye + Vector((-0.55 * mx, 0.9, 0.35)), eye, L.get("rim", 22.0), col("rim", (0.55, 0.7, 1.0)), 0.8)
-    area("rim_practical", eye + Vector((0.7 * mx, 0.75, 0.05)), eye, L.get("practical", 8.0),
-         col("practical", (1.0, 0.68, 0.38)), 0.3)
+    prac = area("rim_practical", eye + Vector((0.7 * mx, 0.75, 0.05)), eye, L.get("practical", 8.0),
+                col("practical", (1.0, 0.68, 0.38)), 0.3)
+    if cfg.get("practical_strobe"):  # rotating amber beacon: pulses of light
+        hz, e0 = cfg["practical_strobe"], L.get("practical", 8.0)
+        for f in range(1, n + 1):
+            ph = (f / fps * hz) % 1.0
+            prac.data.energy = e0 * (0.08 + 0.92 * max(0.0, math.cos(ph * 2 * math.pi)) ** 6)
+            prac.data.keyframe_insert("energy", frame=f)
 
     # performance: lip-sync per line, then blinks / brows / nods over the whole shot
     env = np.zeros(n)
@@ -149,7 +164,10 @@ def build(cfg):
         audio.append({"wav": wav, "start": ln["start"], "text": ln["text"]})
     lipsync.bake(meshes, 1, lipsync.blinks(n, fps, seed=cfg.get("seed", 7)))
     lipsync.bake(meshes, 1, lipsync.brows(env))
-    lipsync.nods(arm, 1, env)
+    lk = cfg.get("look", {})  # held head offsets, e.g. looking down at a phone
+    lipsync.nods(arm, 1, env, pitch_offset=lk.get("pitch", 0.0), yaw_offset=lk.get("yaw", 0.0))
+    if cfg.get("expr"):
+        pose.expression(meshes, cfg["expr"])
     for f in range(1, n + 1):  # breathing
         for bone, amp in (("spine_02", 0.5), ("spine_03", 0.4)):
             pb = arm.pose.bones.get(bone)

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Frames for the pilot's 2D shots (no 3D render): UI screen sequences, the rewind
-transition and the finale background.
+"""Frames for a sequence's 2D shots (no 3D render): UI screen sequences, hard-cut
+montages, the pilot's rewind transition and finale background.
 
-    python3 aiec/pilot/ui_clips.py        -> aiec/build/pilot/frames/<SHOT>/f_####.jpg (1080x1920)
+    python3 aiec/pilot/ui_clips.py                  -> aiec/build/pilot/frames/<SHOT>/f_####.jpg (1080x1920)
+    AIEC_SEQ=ch00 python3 aiec/pilot/ui_clips.py    -> aiec/build/ch00/frames/...
 Needs node aiec/pilot/ui/capture.js first. Pillow + numpy (system Python).
 
 UI shots: each state from pilot_script "states" [(state, t)], 0.3 s crossfades, a slow
@@ -16,7 +17,9 @@ from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
-B = os.path.join(ROOT, "aiec", "build", "pilot")
+sys.path.insert(0, HERE)
+import seq  # noqa: E402
+B = seq.B
 W, H, FPS, XF = 1080, 1920, 24, 0.3
 
 
@@ -95,19 +98,41 @@ def finale(s, out):
         write(out, k, load(src[min(len(src) - 1, int(k * len(src) / n))]))
 
 
+def montage(s, out):
+    """Hard cuts. segments: [src, start_frame, seconds] — src is a frames folder (repo-relative)
+    or "ui:<state>" (a captured screen, held with a slow push)."""
+    k = 0
+    for src, first, secs in s["segments"]:
+        n = int(round(secs * FPS))
+        if src.startswith("ui:"):
+            im = load(os.path.join(B, "ui", src[3:] + ".png"))
+            for i in range(n):
+                u = i / max(1, n - 1)
+                write(out, k, push(im, 1.0 + 0.035 * u, ay=0.2))
+                k += 1
+        else:
+            fs = frames_of(src)
+            for i in range(n):
+                write(out, k, load(fs[min(len(fs) - 1, first - 1 + i)]))
+                k += 1
+    assert k == s["frames"], (s["id"], k, s["frames"])
+
+
 def main():
     tl = json.load(open(os.path.join(B, "timeline.json"), encoding="utf-8"))
     only = sys.argv[1:]
     for s in tl["shots"]:
-        if s["kind"] != "ui" or (only and s["id"] not in only):
+        if s["kind"] not in ("ui", "montage") or (only and s["id"] not in only):
             continue
         out = os.path.join(B, "frames", s["id"])
         os.makedirs(out, exist_ok=True)
         for f in os.listdir(out):
             os.remove(os.path.join(out, f))
-        if s["ui"] == "rewind":
+        if s["kind"] == "montage":
+            montage(s, out)
+        elif s.get("ui") == "rewind":
             rewind(s, tl, out)
-        elif s["ui"] == "finale":
+        elif s.get("ui") == "finale":
             finale(s, out)
         else:
             ui_shot(s, out)

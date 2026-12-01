@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Pilot 3D shots: write the dialogue close-up configs from the timeline and build
-every 3D shot .blend (one process per shot: bpy is unstable on long runs).
+"""3D shots of a sequence (AIEC_SEQ, default pilot): write the dialogue close-up configs
+from the timeline and build every 3D shot .blend (one process per shot: bpy is unstable
+on long runs).  Talk shots take plate/yaw/camera/pose/expr/look/props inline from the
+sequence script (pilot falls back to PLATE_FOR/FRAMING); scene shots are the pilot lobby
+or a "recam" (new camera move on an existing set, blender/recam.py).
 
     python aiec/pilot/shots.py            # configs -> aiec/pilot/shots/*.json, blends -> aiec/build/pilot/blend/
     python aiec/pilot/shots.py --configs  # configs only
@@ -12,7 +15,9 @@ import json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
-B = os.path.join(ROOT, "aiec", "build", "pilot")
+sys.path.insert(0, HERE)
+import seq  # noqa: E402
+B = seq.B
 PY = sys.executable
 WARM = [1.0, 0.8, 0.6]
 
@@ -31,6 +36,10 @@ LOOKS = {  # plate -> lights, colours, world, exposure
                     "light_colors": {"key": WARM, "fill": [1.0, 0.9, 0.8], "rim": [1.0, 0.76, 0.52],
                                      "practical": [1.0, 0.7, 0.45]},
                     "world": [0.02, 0.018, 0.015], "plate_strength": 1.0, "exposure": -0.2},
+    "pit": {"lights": {"key": 7.0, "fill": 0.9, "rim": 12.0, "practical": 16.0},  # lift pit: work lamp + amber beacon
+            "light_colors": {"key": [1.0, 0.8, 0.56], "fill": [0.7, 0.75, 0.85], "rim": [0.6, 0.72, 0.95],
+                             "practical": [1.0, 0.45, 0.06]},
+            "world": [0.01, 0.01, 0.012], "plate_strength": 0.9, "exposure": -0.1},
     "md_office": {"lights": {"key": 15.0, "fill": 4.0, "rim": 30.0, "practical": 3.0},
                   "light_colors": {"key": [1.0, 0.96, 0.9], "fill": [1.0, 0.86, 0.7], "rim": [0.96, 0.98, 1.0],
                                    "practical": [1.0, 0.75, 0.5]},
@@ -47,22 +56,37 @@ FRAMING = {  # shot -> yaw, camera
 }
 
 
+def plate_path(name):
+    """A plate name -> this sequence's plates/ first, then the pilot's (shared office/lobby plates)."""
+    for d in (os.path.join(B, "plates"), os.path.join(ROOT, "aiec", "build", "pilot", "plates")):
+        if os.path.exists(os.path.join(d, name + ".png")):
+            return os.path.relpath(os.path.join(d, name + ".png"), ROOT)
+    raise SystemExit(f"plate {name}.png not found")
+
+
 def configs():
     tl = json.load(open(os.path.join(B, "timeline.json"), encoding="utf-8"))
     out = []
-    os.makedirs(os.path.join(HERE, "shots"), exist_ok=True)
+    cfg_dir = os.path.join(HERE, "shots") if seq.SEQ == "pilot" else os.path.join(ROOT, "aiec", "edit", "shots")
+    os.makedirs(cfg_dir, exist_ok=True)
     for s in tl["shots"]:
         if s["kind"] != "talk":
             continue
-        plate = PLATE_FOR[s["id"]]
-        yaw, cam = FRAMING[s["id"]]
+        plate = PLATE_FOR.get(s["id"]) or s["plate"]  # pilot table first (its script hints are coarser)
+        yaw, cam = (s["yaw"], s["camera"]) if "yaw" in s else FRAMING[s["id"]]
+        look = dict(LOOKS[s.get("look_preset", plate)])
+        look.update(s.get("light_overrides", {}))
         cfg = {"id": s["id"], "character": s["character"], "duration": s["dur"], "yaw": yaw,
-               "plate": f"aiec/build/pilot/plates/{plate}.png", "plate_dist": 3.4,
+               "plate": plate_path(plate), "plate_dist": 3.4,
                "camera": {"lens": 85, "fstop": 2.0, **cam}, "samples": 8, "seed": len(s["id"]),
-               "out_dir": "aiec/build/pilot/blend",
-               "lines": [{"wav": l["wav"], "text": l["text"], "tts": l["tts"], "start": l["rel"]} for l in s["lines"]],
-               "mirror_lights": yaw > 0, **LOOKS[plate]}
-        p = os.path.join(HERE, "shots", s["id"] + ".json")
+               "out_dir": os.path.relpath(os.path.join(B, "blend"), ROOT),
+               "lines": [{"wav": l["wav"], "text": l["text"], "tts": l["tts"], "start": l["rel"]}
+                         for l in s["lines"] if not l.get("vo")],
+               "mirror_lights": yaw > 0, **look}
+        for k in ("pose", "expr", "look", "props", "practical_strobe"):
+            if k in s:
+                cfg[k] = s[k]
+        p = os.path.join(cfg_dir, s["id"] + ".json")
         json.dump(cfg, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         out.append(p)
     return tl, out
@@ -77,9 +101,22 @@ def main():
         r = subprocess.run([PY, os.path.join(ROOT, "aiec", "characters", "talk_shot.py"), "--config", p],
                            capture_output=True, text=True)
         print(os.path.basename(p), "OK" if r.returncode == 0 else "FAIL\n" + r.stderr[-1500:])
-    for sid in ("A02_LOBBY_CALL", "A09_LOBBY_OPEN"):
-        r = subprocess.run([PY, os.path.join(HERE, "lobby.py"), "--shot", sid], capture_output=True, text=True)
-        print(sid, "OK" if r.returncode == 0 else "FAIL\n" + r.stderr[-1500:])
+    for sh in tl["shots"]:
+        if sh["kind"] != "scene":
+            continue
+        if "recam" in sh:  # new camera move on an existing set
+            rc = sh["recam"]
+            cmd = [PY, os.path.join(ROOT, "aiec", "blender", "recam.py"), "--blend", os.path.join(ROOT, rc["blend"]),
+                   "--out", os.path.join(B, "blend", sh["id"] + ".blend")]
+            for k, v in rc.items():
+                if k != "blend":
+                    val = ",".join(map(str, v)) if isinstance(v, (list, tuple)) else str(v)
+                    cmd.append(f"--{k.replace('_', '-')}={val}")  # '=' form: values may start with '-'
+            cmd.append(f"--frames={sh['frames']}")
+        else:  # pilot lobby set
+            cmd = [PY, os.path.join(HERE, "lobby.py"), "--shot", sh["id"]]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        print(sh["id"], "OK" if r.returncode == 0 else "FAIL\n" + r.stderr[-1500:])
 
 
 if __name__ == "__main__":

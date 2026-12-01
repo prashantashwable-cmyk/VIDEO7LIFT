@@ -18,7 +18,7 @@
  "out_dir": "aiec/build/pilot/blend",
  "lines": [
   {
-   "wav": "aiec/build/pilot/voice/POOJA_d21630e36957.wav",
+   "wav": "aiec/build/voice/POOJA_d21630e36957.wav",
    "text": "कृपया शांत राहा. मी तुमची तक्रार नोंदवली आहे.",
    "tts": "कृपया शांत राहा. मी तुमची तक्रार नोंदवली आहे.",
    "start": 0.5

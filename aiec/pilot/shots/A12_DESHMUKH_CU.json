@@ -18,7 +18,7 @@
  "out_dir": "aiec/build/pilot/blend",
  "lines": [
   {
-   "wav": "aiec/build/pilot/voice/DESHMUKH_529a5e0489ba.wav",
+   "wav": "aiec/build/voice/DESHMUKH_529a5e0489ba.wav",
    "text": "आता तक्रार कुठे गेली, कोण येणार आणि काय काम झालं — हे आम्हाला स्वतः पाहता येतं.",
    "tts": "आता तक्रार कुठे गेली, कोण येणार आणि काय काम झालं — हे आम्हाला स्वतः पाहता येतं.",
    "start": 0.5

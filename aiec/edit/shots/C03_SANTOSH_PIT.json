@@ -1,0 +1,69 @@
+{
+ "id": "C03_SANTOSH_PIT",
+ "character": "CHAR_SANTOSH",
+ "duration": 9.0,
+ "yaw": -20,
+ "plate": "aiec/build/ch03/plates/pit.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.25,
+  "dist_end": 1.05,
+  "side": 0.12,
+  "look_drop": -0.14
+ },
+ "samples": 8,
+ "seed": 15,
+ "out_dir": "aiec/build/ch03/blend",
+ "lines": [],
+ "mirror_lights": false,
+ "lights": {
+  "key": 7.0,
+  "fill": 0.9,
+  "rim": 12.0,
+  "practical": 16.0
+ },
+ "light_colors": {
+  "key": [
+   1.0,
+   0.8,
+   0.56
+  ],
+  "fill": [
+   0.7,
+   0.75,
+   0.85
+  ],
+  "rim": [
+   0.6,
+   0.72,
+   0.95
+  ],
+  "practical": [
+   1.0,
+   0.45,
+   0.06
+  ]
+ },
+ "world": [
+  0.01,
+  0.01,
+  0.012
+ ],
+ "plate_strength": 0.9,
+ "exposure": -0.1,
+ "pose": {
+  "phone": "chest",
+  "side": "r"
+ },
+ "expr": {
+  "eyebrows-left-down": 0.15,
+  "eyebrows-right-down": 0.15
+ },
+ "look": {
+  "pitch": 14.0,
+  "yaw": -6.0
+ },
+ "practical_strobe": 0.6
+}
