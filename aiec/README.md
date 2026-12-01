@@ -14,7 +14,8 @@ Marathi UI textures, edge-tts (scratch voices) or AI4Bharat IndicF5 (local voice
 | **M2** | 60-सेकंदांचा Proof of Quality (राजेश सर, रात्री 2:00) | 🟡 रेंडर पूर्ण, QC 12/12 PASS — **मंजुरीच्या प्रतीक्षेत** (खालील मर्यादा पाहा) |
 | **M2b** | पात्र-संच (12 rigged पात्रे) + चेहरा / मराठी lip-sync test | 🟡 तयार — **मंजुरीच्या प्रतीक्षेत** ([पाहा](#पात्र-संच-आणि-मराठी-lip-sync-m2b)) |
 | **M3** | 3-मिनिटांचा pilot (एक संपूर्ण कथा) | 🟡 तयार — **मंजुरीच्या प्रतीक्षेत** ([पाहा](#3-मिनिटांचा-pilot-m3--एक-ब्रेकडाउन-सुरुवातीपासून-शेवटपर्यंत)) |
-| M4–M6 | सर्व shots, post, 30-min master | ⏳ GPU workstation वर |
+| **M4** | सर्व प्रकरणे, प्रकरणानुसार (pilot पद्धतीने) | 🟡 **प्रकरण 0–3 तयार** (00:00–04:45, QC 12/12) · प्रकरण 4–7 रेंडर सुरू · 8–24 पुढे ([पाहा](#m4--प्रकरणानुसार-चित्रपट-प्रकरण-03-तयार)) |
+| M5–M6 | post, 30-min master | ⏳ M4 नंतर (`edit/join.py` ने प्रकरणे जोडून) |
 
 ### 60-second proof — काय सिद्ध होते, काय नाही
 
@@ -113,6 +114,28 @@ restartable batches मध्ये.
 - आवाज edge-tts scratch track; संगीत synthesized placeholder.
 - Screens वरील सर्व आकडे/वेळा डेमो डेटा; लिफ्ट-तांत्रिक तपशील (`TECH_REVIEW`) पात्र लिफ्ट इंजिनियरकडून तपासायचे.
 
+## M4 — प्रकरणानुसार चित्रपट (प्रकरण 0–3 तयार)
+
+![Chapters 0-3 contact sheet](edit/release/AIEC_CH00-CH03_contact_sheet.jpg)
+
+Pilot ची पद्धत आता प्रत्येक प्रकरणासाठी: `aiec/edit/chNN.py` मध्ये प्रकरणाचे shots, आणि त्याच `aiec/pilot`
+tools ने `AIEC_SEQ=chNN` देऊन timeline → screens → 3D shots → render → mix → post → QC. प्रत्येक प्रकरण
+blueprint च्या timecode इतकेच लांब (उदा. प्रकरण 1 = 01:00–02:15 = 75.000 s). `edit/join.py` प्रकरणे जोडते.
+
+- **प्रकरण 0–3 (00:00–04:45):** QC **12/12 PASS** प्रत्येक प्रकरणाला आणि जोडलेल्या reel ला
+  ([edit/release/AIEC_CH00-CH03_QC.json](edit/release/AIEC_CH00-CH03_QC.json)) — 285.000 s, −14.4 LUFS,
+  19 subtitle cues ([SRT](edit/release/AIEC_CH00-CH03_MARATHI.srt)).
+- **पुनर्वापर:** proof आणि pilot मधले rendered shots (शहर, बेडरूम, फोन, शाफ्ट, कमांड सेंटर, राजेश/विक्रम/संतोष
+  close-ups, लॉबी, field app) नव्याने कापून वापरले. नवीन 3D: शहरातून crane-up (proof set वर नवीन कॅमेरा —
+  `blender/recam.py`), राजेशचा सकाळचा शांत close-up, विक्रमचा गोंधळलेला close-up, पिटमधला संतोष.
+- **नवीन screens:** प्रकरण cards, वही, WhatsApp-सारखे संदेश, मिस्ड कॉल्स, विक्रमचे 4 कॉल्स, कमांड सेंटर,
+  विक्रमचे screens (प्रत्येक कॉलला नंबर / प्रत्येक कामाचा जबाबदार / प्रत्येक विलंबाची नोंद), संतोषची कामांची नोंद.
+- **निवेदन:** blueprint मधील ओळी जशाच्या तशा (`screenplay.py` मधून थेट, पुन्हा टाइप न करता). प्रत्येक
+  प्रकरणात 1–3 ओळींचे निवेदन blueprint च्या **स्वतःच्या shot वर्णनावरून** बनवले — `src="derived"`, मूळ वर्णनासह
+  [edit/REVIEW_LINES.md](edit/REVIEW_LINES.md) मध्ये — **मंजुरी हवी**. नवीन दावा नाही.
+- **प्रकरण 4–7 (अमित, रोहन, महेश, स्नेहा):** scripts, screens, आवाज, mix तयार; प्रत्येक पात्राचे 2 close-ups
+  (आधी / नंतर) रेंडर होत आहेत.
+
 ## महत्त्वाचा निष्कर्ष: पटकथेत संवाद कमी आहे
 
 Blueprint मधील सर्व संवाद/निवेदन ≈ **3.9 मिनिटे** आहे (30 पैकी, ~13%). प्रत्येक प्रकरणाची coverage
@@ -148,7 +171,12 @@ aiec/
     post_talk.py           frames → graded MP4 with voice, room tone, subtitles + QC
     cast_sheet.py          labelled review sheet → review/AIEC_CAST_v1.jpg
     LICENSES.md            license register for every character asset
-  pilot/                   3-minute pilot (Milestone M3)
+  edit/                    the 30-minute film, chapter by chapter (Milestone M4)
+    common.py              blueprint lines verbatim from screenplay.py, derived narration, chapter cards
+    ch00.py … ch07.py      one script per chapter (same shot kinds as the pilot), exact blueprint length
+    review_lines.py        REVIEW_LINES.md — every spoken line with its source, for script approval
+    join.py                finished chapters -> one reel / the master, merged subtitles, QC
+  pilot/                   3-minute pilot (Milestone M3); its tools build any sequence via AIEC_SEQ
     pilot_script.py        shot list: blueprint lines, kinds (reuse / talk / scene / ui), UI states, SFX
     timeline.py            voices + locked 180.0 s timeline
     shots.py               close-up configs (light presets) + builds every 3D shot .blend
@@ -210,6 +238,14 @@ PY=python bash aiec/pilot/render_pilot.sh       # close-ups 50 %, lobby 45 % (CP
 python3 aiec/pilot/ui_clips.py                  # 2D shots
 python  aiec/tools/mix_audio.py aiec/build/pilot/timeline.json aiec/build/pilot/mix.wav
 python3 aiec/pilot/post.py
+
+# 30-minute film, chapter by chapter (same tools, AIEC_SEQ=chNN)
+export AIEC_SEQ=ch01
+python  aiec/pilot/timeline.py && node aiec/pilot/ui/capture.js && python aiec/pilot/shots.py
+PY=python bash aiec/pilot/render_pilot.sh       # this chapter's 3D shots, restartable
+python3 aiec/pilot/ui_clips.py && python aiec/tools/mix_audio.py aiec/build/ch01/timeline.json aiec/build/ch01/mix.wav
+python3 aiec/pilot/post.py                      # -> aiec/build/ch01/AIEC_CH01_..._1080x1920.mp4 + QC
+python3 aiec/edit/join.py ch00 ch01 ch02 ch03   # -> aiec/build/reel/ + QC
 
 # Full film on the workstation (Windows)
 powershell -ExecutionPolicy Bypass -File aiec\tools\setup_project.ps1 -Root D:\AIEC_MOVIE
