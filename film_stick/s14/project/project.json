@@ -1,0 +1,1836 @@
+{
+ "version": 1,
+ "style": "B2",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "font": "fonts/Kalam-Bold.ttf",
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0.3
+ },
+ "captions": [
+  {
+   "start": 0.15,
+   "end": 1.13,
+   "text": "संध्याकाळ."
+  },
+  {
+   "start": 1.13,
+   "end": 2.94,
+   "text": "मुख्यालयाच्या खिडकीतून"
+  },
+  {
+   "start": 2.94,
+   "end": 4.756,
+   "text": "शहराचे दिवे दिसतात."
+  },
+  {
+   "start": 5.106,
+   "end": 6.446,
+   "text": "अरुणने ही कंपनी"
+  },
+  {
+   "start": 6.446,
+   "end": 7.416,
+   "text": "उभी केली."
+  },
+  {
+   "start": 7.416,
+   "end": 7.756,
+   "text": "पण हळूहळू"
+  },
+  {
+   "start": 7.756,
+   "end": 9.276,
+   "text": "प्रत्येक प्रश्न,"
+  },
+  {
+   "start": 9.276,
+   "end": 11.016,
+   "text": "त्याच्याच फोनवर"
+  },
+  {
+   "start": 11.016,
+   "end": 11.923,
+   "text": "येऊ लागला."
+  },
+  {
+   "start": 12.323,
+   "end": 13.173,
+   "text": "आता तो एकूण"
+  },
+  {
+   "start": 13.173,
+   "end": 14.573,
+   "text": "चित्र पाहतो."
+  },
+  {
+   "start": 14.573,
+   "end": 16.563,
+   "text": "किती कामं सुरू आहेत,"
+  },
+  {
+   "start": 16.563,
+   "end": 18.293,
+   "text": "पैसे किती आले,"
+  },
+  {
+   "start": 18.293,
+   "end": 20.214,
+   "text": "आणि कुठे काम अडलं आहे."
+  },
+  {
+   "start": 20.614,
+   "end": 22.494,
+   "text": "रोजची कामं रोहितकडे."
+  },
+  {
+   "start": 22.494,
+   "end": 24.954,
+   "text": "अरुण मोठे नियम ठरवतो,"
+  },
+  {
+   "start": 24.954,
+   "end": 26.584,
+   "text": "सवलतीची मर्यादा,"
+  },
+  {
+   "start": 26.584,
+   "end": 28.059,
+   "text": "आणि दुसरी मंजुरी."
+  },
+  {
+   "start": 28.509,
+   "end": 30.809,
+   "text": "तो विनायकच्या इमारतीचं"
+  },
+  {
+   "start": 30.809,
+   "end": 31.819,
+   "text": "छायाचित्र पाहतो."
+  },
+  {
+   "start": 31.819,
+   "end": 33.129,
+   "text": "भाजीची पिशवी"
+  },
+  {
+   "start": 33.129,
+   "end": 34.589,
+   "text": "घेतलेल्या आजी,"
+  },
+  {
+   "start": 34.589,
+   "end": 36.46,
+   "text": "लिफ्टने सहज वर जातात."
+  },
+  {
+   "start": 36.91,
+   "end": 38.82,
+   "text": "मला प्रत्येक फोनचा"
+  },
+  {
+   "start": 38.82,
+   "end": 40.09,
+   "text": "मालक व्हायचं नाही."
+  },
+  {
+   "start": 40.09,
+   "end": 42.62,
+   "text": "प्रत्येक कामाला योग्य मालक"
+  },
+  {
+   "start": 42.62,
+   "end": 44.446,
+   "text": "मिळालेला पाहायचा आहे."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 4.856,
+   "layers": [
+    {
+     "type": "image",
+     "id": "hq",
+     "path": "art/hq_night.png",
+     "x": 0,
+     "y": 420,
+     "w": 1280
+    },
+    {
+     "type": "image",
+     "id": "lights",
+     "path": "art/lights.png",
+     "x": 140,
+     "y": 420,
+     "w": 1000,
+     "keys": [
+      {
+       "t": 1.6,
+       "x": 140,
+       "y": 420,
+       "alpha": 1
+      },
+      {
+       "t": 2.4,
+       "x": 140,
+       "y": 420,
+       "alpha": 0.6
+      },
+      {
+       "t": 3.2,
+       "x": 140,
+       "y": 420,
+       "alpha": 1
+      },
+      {
+       "t": 4.856,
+       "x": 140,
+       "y": 420,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "More city windows light up as evening falls"
+     },
+     "from": 1.6
+    },
+    {
+     "type": "text",
+     "id": "h-hq",
+     "text": "मुख्यालय",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "text",
+     "id": "h-hq-sub",
+     "text": "संध्याकाळ",
+     "x": 115,
+     "y": 380,
+     "size": 60,
+     "bold": false,
+     "color": "#7a4b2a",
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 115,
+       "y": 380,
+       "alpha": 1
+      }
+     ],
+     "from": 1.0
+    },
+    {
+     "type": "image",
+     "id": "arun-window",
+     "path": "art/arun_window.png",
+     "x": 420,
+     "y": 960,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 424,
+       "y": 960
+      },
+      {
+       "t": 1.2,
+       "x": 416,
+       "y": 960
+      },
+      {
+       "t": 2.4,
+       "x": 424,
+       "y": 960
+      },
+      {
+       "t": 3.6,
+       "x": 416,
+       "y": 960
+      },
+      {
+       "t": 4.8,
+       "x": 424,
+       "y": 960
+      },
+      {
+       "t": 4.856,
+       "x": 420,
+       "y": 960
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Arun stands at the window, looking at the city"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The headquarters window full of city lights; Arun stands in front of it.",
+    "background_ids": [
+     "hq"
+    ],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-hq",
+       "h-hq-sub"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "city",
+      "role": "information",
+      "layer_ids": [
+       "lights"
+      ],
+      "region": {
+       "x": 140,
+       "y": 420,
+       "w": 980,
+       "h": 780
+      },
+      "intent": "The city's lights coming on through the window"
+     },
+     {
+      "id": "arun",
+      "role": "actor",
+      "layer_ids": [
+       "arun-window"
+      ],
+      "region": {
+       "x": 400,
+       "y": 950,
+       "w": 440,
+       "h": 715
+      },
+      "intent": "Arun at the window"
+     }
+    ]
+   }
+  },
+  {
+   "start": 4.856,
+   "end": 12.073,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-flood",
+     "text": "प्रत्येक प्रश्न त्याच्याकडे",
+     "x": 110,
+     "y": 230,
+     "size": 84,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "phone",
+     "path": "art/phone_flood.png",
+     "x": 460,
+     "y": 470,
+     "w": 280,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 460,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 460,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Arun's phone, flooded with questions"
+     },
+     "from": 0.7
+    },
+    {
+     "type": "image",
+     "id": "q0",
+     "path": "art/qbubble.png",
+     "x": 90,
+     "y": 470,
+     "w": 320,
+     "keys": [
+      {
+       "t": 3.46,
+       "x": 90,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 90,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A question for Arun: कोण कुठे गेला?"
+     },
+     "from": 3.46
+    },
+    {
+     "type": "text",
+     "id": "q0-t",
+     "text": "कोण कुठे गेला?",
+     "x": 120,
+     "y": 502,
+     "size": 40,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 270,
+     "keys": [
+      {
+       "t": 3.46,
+       "x": 120,
+       "y": 502,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 120,
+       "y": 496,
+       "alpha": 1
+      }
+     ],
+     "from": 3.46
+    },
+    {
+     "type": "image",
+     "id": "q1",
+     "path": "art/qbubble.png",
+     "x": 780,
+     "y": 470,
+     "w": 320,
+     "keys": [
+      {
+       "t": 4.06,
+       "x": 780,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 780,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A question for Arun: ग्राहकाचा फोन"
+     },
+     "from": 4.06
+    },
+    {
+     "type": "text",
+     "id": "q1-t",
+     "text": "ग्राहकाचा फोन",
+     "x": 810,
+     "y": 502,
+     "size": 40,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 270,
+     "keys": [
+      {
+       "t": 4.06,
+       "x": 810,
+       "y": 502,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 810,
+       "y": 496,
+       "alpha": 1
+      }
+     ],
+     "from": 4.06
+    },
+    {
+     "type": "image",
+     "id": "q2",
+     "path": "art/qbubble.png",
+     "x": 90,
+     "y": 800,
+     "w": 320,
+     "keys": [
+      {
+       "t": 4.66,
+       "x": 90,
+       "y": 800,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 90,
+       "y": 794,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A question for Arun: कोणाला पैसे?"
+     },
+     "from": 4.66
+    },
+    {
+     "type": "text",
+     "id": "q2-t",
+     "text": "कोणाला पैसे?",
+     "x": 120,
+     "y": 832,
+     "size": 40,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 270,
+     "keys": [
+      {
+       "t": 4.66,
+       "x": 120,
+       "y": 832,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 120,
+       "y": 826,
+       "alpha": 1
+      }
+     ],
+     "from": 4.66
+    },
+    {
+     "type": "image",
+     "id": "q3",
+     "path": "art/qbubble.png",
+     "x": 780,
+     "y": 800,
+     "w": 320,
+     "keys": [
+      {
+       "t": 5.26,
+       "x": 780,
+       "y": 800,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 780,
+       "y": 794,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A question for Arun: सवलत किती?"
+     },
+     "from": 5.26
+    },
+    {
+     "type": "text",
+     "id": "q3-t",
+     "text": "सवलत किती?",
+     "x": 810,
+     "y": 832,
+     "size": 40,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 270,
+     "keys": [
+      {
+       "t": 5.26,
+       "x": 810,
+       "y": 832,
+       "alpha": 1
+      },
+      {
+       "t": 7.217,
+       "x": 810,
+       "y": 826,
+       "alpha": 1
+      }
+     ],
+     "from": 5.26
+    },
+    {
+     "type": "image",
+     "id": "arun-flood",
+     "path": "art/arun_flooded.png",
+     "x": 440,
+     "y": 1080,
+     "w": 340,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 446,
+       "y": 1080
+      },
+      {
+       "t": 0.8,
+       "x": 434,
+       "y": 1080
+      },
+      {
+       "t": 1.6,
+       "x": 446,
+       "y": 1080
+      },
+      {
+       "t": 2.4,
+       "x": 434,
+       "y": 1080
+      },
+      {
+       "t": 3.2,
+       "x": 446,
+       "y": 1080
+      },
+      {
+       "t": 4.0,
+       "x": 434,
+       "y": 1080
+      },
+      {
+       "t": 4.8,
+       "x": 446,
+       "y": 1080
+      },
+      {
+       "t": 5.6,
+       "x": 434,
+       "y": 1080
+      },
+      {
+       "t": 6.4,
+       "x": 446,
+       "y": 1080
+      },
+      {
+       "t": 7.2,
+       "x": 434,
+       "y": 1080
+      },
+      {
+       "t": 7.217,
+       "x": 440,
+       "y": 1080
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Arun, hands on his head, swamped"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "His phone in the middle with four questions popping up around it; Arun, overwhelmed, below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-flood"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "questions",
+      "role": "information",
+      "layer_ids": [
+       "phone",
+       "q0",
+       "q0-t",
+       "q1",
+       "q1-t",
+       "q2",
+       "q2-t",
+       "q3",
+       "q3-t"
+      ],
+      "region": {
+       "x": 80,
+       "y": 450,
+       "w": 1040,
+       "h": 600
+      },
+      "intent": "Who went where, a customer call, who to pay, what discount"
+     },
+     {
+      "id": "arun",
+      "role": "actor",
+      "layer_ids": [
+       "arun-flood"
+      ],
+      "region": {
+       "x": 420,
+       "y": 1070,
+       "w": 380,
+       "h": 595
+      },
+      "intent": "Arun overwhelmed"
+     }
+    ]
+   }
+  },
+  {
+   "start": 12.073,
+   "end": 20.364,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-picture",
+     "text": "एकूण चित्र",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "dash",
+     "path": "art/dashboard.png",
+     "x": 100,
+     "y": 470,
+     "w": 1000,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 100,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 8.291,
+       "x": 100,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The whole business on one screen"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "d1",
+     "text": "सुरू कामं",
+     "x": 185,
+     "y": 570,
+     "size": 40,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 2.9,
+       "x": 185,
+       "y": 570,
+       "alpha": 1
+      },
+      {
+       "t": 8.291,
+       "x": 185,
+       "y": 564,
+       "alpha": 1
+      }
+     ],
+     "from": 2.9
+    },
+    {
+     "type": "text",
+     "id": "d2",
+     "text": "पैसे आले",
+     "x": 490,
+     "y": 570,
+     "size": 40,
+     "bold": true,
+     "color": "#8a6a1e",
+     "keys": [
+      {
+       "t": 4.89,
+       "x": 490,
+       "y": 570,
+       "alpha": 1
+      },
+      {
+       "t": 8.291,
+       "x": 490,
+       "y": 564,
+       "alpha": 1
+      }
+     ],
+     "from": 4.89
+    },
+    {
+     "type": "text",
+     "id": "d3",
+     "text": "अडलेलं काम",
+     "x": 780,
+     "y": 570,
+     "size": 40,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 6.62,
+       "x": 780,
+       "y": 570,
+       "alpha": 1
+      },
+      {
+       "t": 8.291,
+       "x": 780,
+       "y": 564,
+       "alpha": 1
+      }
+     ],
+     "from": 6.62
+    },
+    {
+     "type": "image",
+     "id": "arun-point",
+     "path": "art/arun_point.png",
+     "x": 640,
+     "y": 1100,
+     "w": 330,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 644,
+       "y": 1100
+      },
+      {
+       "t": 1.0,
+       "x": 636,
+       "y": 1100
+      },
+      {
+       "t": 2.0,
+       "x": 644,
+       "y": 1100
+      },
+      {
+       "t": 3.0,
+       "x": 636,
+       "y": 1100
+      },
+      {
+       "t": 4.0,
+       "x": 644,
+       "y": 1100
+      },
+      {
+       "t": 5.0,
+       "x": 636,
+       "y": 1100
+      },
+      {
+       "t": 6.0,
+       "x": 644,
+       "y": 1100
+      },
+      {
+       "t": 7.0,
+       "x": 636,
+       "y": 1100
+      },
+      {
+       "t": 8.0,
+       "x": 644,
+       "y": 1100
+      },
+      {
+       "t": 8.291,
+       "x": 640,
+       "y": 1100
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Arun points at where work is stuck"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "A wide overview screen with three panels, each labelled as it is named; Arun points at it from below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-picture"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "screen",
+      "role": "information",
+      "layer_ids": [
+       "dash",
+       "d1",
+       "d2",
+       "d3"
+      ],
+      "region": {
+       "x": 100,
+       "y": 460,
+       "w": 1020,
+       "h": 640
+      },
+      "intent": "Running jobs, money received, and where work is stuck"
+     },
+     {
+      "id": "arun",
+      "role": "actor",
+      "layer_ids": [
+       "arun-point"
+      ],
+      "region": {
+       "x": 620,
+       "y": 1090,
+       "w": 420,
+       "h": 575
+      },
+      "intent": "Arun pointing at the screen"
+     }
+    ]
+   }
+  },
+  {
+   "start": 20.364,
+   "end": 28.259,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-rules",
+     "text": "नियम आणि जबाबदारी",
+     "x": 110,
+     "y": 230,
+     "size": 90,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "text",
+     "id": "rohit-t",
+     "text": "रोजची कामं — रोहित",
+     "x": 100,
+     "y": 520,
+     "size": 50,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 480,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 100,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 7.895,
+       "x": 100,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "from": 0.7
+    },
+    {
+     "type": "image",
+     "id": "rohit",
+     "path": "art/rohit_list.png",
+     "x": 120,
+     "y": 700,
+     "w": 360,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 124,
+       "y": 700
+      },
+      {
+       "t": 1.0,
+       "x": 116,
+       "y": 700
+      },
+      {
+       "t": 2.0,
+       "x": 124,
+       "y": 700
+      },
+      {
+       "t": 3.0,
+       "x": 116,
+       "y": 700
+      },
+      {
+       "t": 4.0,
+       "x": 124,
+       "y": 700
+      },
+      {
+       "t": 5.0,
+       "x": 116,
+       "y": 700
+      },
+      {
+       "t": 6.0,
+       "x": 124,
+       "y": 700
+      },
+      {
+       "t": 7.0,
+       "x": 116,
+       "y": 700
+      },
+      {
+       "t": 7.895,
+       "x": 120,
+       "y": 700
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Rohit handles the daily work"
+     }
+    },
+    {
+     "type": "image",
+     "id": "rules",
+     "path": "art/card_summary.png",
+     "x": 600,
+     "y": 470,
+     "w": 520,
+     "keys": [
+      {
+       "t": 2.33,
+       "x": 600,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.895,
+       "x": 600,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The rules Arun sets"
+     },
+     "from": 2.33
+    },
+    {
+     "type": "text",
+     "id": "rules-t",
+     "text": "अरुणचे नियम",
+     "x": 650,
+     "y": 530,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 2.53,
+       "x": 650,
+       "y": 530,
+       "alpha": 1
+      },
+      {
+       "t": 7.895,
+       "x": 650,
+       "y": 524,
+       "alpha": 1
+      }
+     ],
+     "from": 2.53
+    },
+    {
+     "type": "text",
+     "id": "r1",
+     "text": "सवलतीची मर्यादा",
+     "x": 650,
+     "y": 680,
+     "size": 46,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 430,
+     "keys": [
+      {
+       "t": 4.99,
+       "x": 650,
+       "y": 680,
+       "alpha": 1
+      },
+      {
+       "t": 7.895,
+       "x": 650,
+       "y": 674,
+       "alpha": 1
+      }
+     ],
+     "from": 4.99
+    },
+    {
+     "type": "text",
+     "id": "r2",
+     "text": "दुसरी मंजुरी",
+     "x": 650,
+     "y": 800,
+     "size": 46,
+     "bold": true,
+     "color": "#4f6d8a",
+     "w": 430,
+     "keys": [
+      {
+       "t": 6.62,
+       "x": 650,
+       "y": 800,
+       "alpha": 1
+      },
+      {
+       "t": 7.895,
+       "x": 650,
+       "y": 794,
+       "alpha": 1
+      }
+     ],
+     "from": 6.62
+    },
+    {
+     "type": "image",
+     "id": "arun-rules",
+     "path": "art/arun_rules.png",
+     "x": 760,
+     "y": 1100,
+     "w": 320,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 763,
+       "y": 1100
+      },
+      {
+       "t": 1.1,
+       "x": 757,
+       "y": 1100
+      },
+      {
+       "t": 2.2,
+       "x": 763,
+       "y": 1100
+      },
+      {
+       "t": 3.3,
+       "x": 757,
+       "y": 1100
+      },
+      {
+       "t": 4.4,
+       "x": 763,
+       "y": 1100
+      },
+      {
+       "t": 5.5,
+       "x": 757,
+       "y": 1100
+      },
+      {
+       "t": 6.6,
+       "x": 763,
+       "y": 1100
+      },
+      {
+       "t": 7.7,
+       "x": 757,
+       "y": 1100
+      },
+      {
+       "t": 7.895,
+       "x": 760,
+       "y": 1100
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Arun, setting the limits"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Rohit with the daily list on the left; Arun's rule card on the right with its two rules; Arun below the card.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-rules"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "rohit",
+      "role": "actor",
+      "layer_ids": [
+       "rohit-t",
+       "rohit"
+      ],
+      "region": {
+       "x": 90,
+       "y": 500,
+       "w": 500,
+       "h": 1165
+      },
+      "intent": "Rohit owns the daily work"
+     },
+     {
+      "id": "rules",
+      "role": "information",
+      "layer_ids": [
+       "rules",
+       "rules-t",
+       "r1",
+       "r2"
+      ],
+      "region": {
+       "x": 590,
+       "y": 450,
+       "w": 530,
+       "h": 640
+      },
+      "intent": "Discount limit and second approval"
+     },
+     {
+      "id": "arun",
+      "role": "actor",
+      "layer_ids": [
+       "arun-rules"
+      ],
+      "region": {
+       "x": 740,
+       "y": 1090,
+       "w": 380,
+       "h": 575
+      },
+      "intent": "Arun beside his rules"
+     }
+    ]
+   }
+  },
+  {
+   "start": 28.259,
+   "end": 36.56,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-photo",
+     "text": "एक छायाचित्र",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "photo",
+     "path": "art/photo_lobby.png",
+     "x": 100,
+     "y": 460,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 100,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 8.301,
+       "x": 100,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A photo of the lobby of Vinayak's building"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "image",
+     "id": "aaji",
+     "path": "art/aaji_bag.png",
+     "x": 150,
+     "y": 760,
+     "w": 240,
+     "keys": [
+      {
+       "t": 3.56,
+       "x": 160,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 6.16,
+       "x": 360,
+       "y": 750,
+       "alpha": 1
+      },
+      {
+       "t": 6.96,
+       "x": 380,
+       "y": 750,
+       "alpha": 0.15
+      },
+      {
+       "t": 8.301,
+       "x": 380,
+       "y": 750,
+       "alpha": 0.15
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The old lady with her vegetable bag walks into the lift"
+     },
+     "from": 3.56
+    },
+    {
+     "type": "image",
+     "id": "up",
+     "path": "art/arrow_up.png",
+     "x": 520,
+     "y": 520,
+     "w": 90,
+     "keys": [
+      {
+       "t": 6.96,
+       "x": 520,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 8.301,
+       "x": 520,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The lift takes her up"
+     },
+     "from": 6.96
+    },
+    {
+     "type": "image",
+     "id": "arun-smile",
+     "path": "art/arun_smile.png",
+     "x": 790,
+     "y": 1000,
+     "w": 320,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 794,
+       "y": 1000
+      },
+      {
+       "t": 1.2,
+       "x": 786,
+       "y": 1000
+      },
+      {
+       "t": 2.4,
+       "x": 794,
+       "y": 1000
+      },
+      {
+       "t": 3.6,
+       "x": 786,
+       "y": 1000
+      },
+      {
+       "t": 4.8,
+       "x": 794,
+       "y": 1000
+      },
+      {
+       "t": 6.0,
+       "x": 786,
+       "y": 1000
+      },
+      {
+       "t": 7.2,
+       "x": 794,
+       "y": 1000
+      },
+      {
+       "t": 8.301,
+       "x": 790,
+       "y": 1000
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Arun smiles at the photo"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The framed lobby photo; the old lady walks into the lift and it goes up; Arun smiles beside it.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-photo"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "photo",
+      "role": "information",
+      "layer_ids": [
+       "photo",
+       "aaji",
+       "up"
+      ],
+      "region": {
+       "x": 90,
+       "y": 450,
+       "w": 670,
+       "h": 830
+      },
+      "intent": "The lobby photo with the old lady going up in the lift"
+     },
+     {
+      "id": "arun",
+      "role": "actor",
+      "layer_ids": [
+       "arun-smile"
+      ],
+      "region": {
+       "x": 770,
+       "y": 990,
+       "w": 350,
+       "h": 675
+      },
+      "intent": "Arun smiling"
+     }
+    ]
+   }
+  },
+  {
+   "start": 36.56,
+   "end": 45.346,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-truth",
+     "text": "अरुणला उमगलेलं",
+     "x": 110,
+     "y": 230,
+     "size": 96,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "summary",
+     "path": "art/card_summary.png",
+     "x": 90,
+     "y": 470,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 90,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 8.785,
+       "x": 90,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The owner's real job"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "tr-1",
+     "text": "प्रत्येक फोनचा मालक — नाही",
+     "x": 140,
+     "y": 610,
+     "size": 46,
+     "bold": true,
+     "color": "#8c8273",
+     "w": 560,
+     "keys": [
+      {
+       "t": 0.75,
+       "x": 140,
+       "y": 610,
+       "alpha": 1
+      },
+      {
+       "t": 8.785,
+       "x": 140,
+       "y": 604,
+       "alpha": 1
+      }
+     ],
+     "from": 0.75
+    },
+    {
+     "type": "text",
+     "id": "tr-2",
+     "text": "प्रत्येक कामाला",
+     "x": 140,
+     "y": 780,
+     "size": 58,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 560,
+     "keys": [
+      {
+       "t": 3.93,
+       "x": 140,
+       "y": 780,
+       "alpha": 1
+      },
+      {
+       "t": 8.785,
+       "x": 140,
+       "y": 774,
+       "alpha": 1
+      }
+     ],
+     "from": 3.93
+    },
+    {
+     "type": "text",
+     "id": "tr-3",
+     "text": "योग्य मालक",
+     "x": 140,
+     "y": 900,
+     "size": 66,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 560,
+     "keys": [
+      {
+       "t": 4.73,
+       "x": 140,
+       "y": 900,
+       "alpha": 1
+      },
+      {
+       "t": 8.785,
+       "x": 140,
+       "y": 894,
+       "alpha": 1
+      }
+     ],
+     "from": 4.73
+    },
+    {
+     "type": "image",
+     "id": "arun-end",
+     "path": "art/arun_smile.png",
+     "x": 750,
+     "y": 920,
+     "w": 370,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 1.2,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 2.4,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 3.6,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 4.8,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 6.0,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 7.2,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 8.4,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 8.785,
+       "x": 750,
+       "y": 920
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Arun, at ease"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The summary card on the left, written line by line; Arun on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-truth"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "truth",
+      "role": "information",
+      "layer_ids": [
+       "summary",
+       "tr-1",
+       "tr-2",
+       "tr-3"
+      ],
+      "region": {
+       "x": 90,
+       "y": 460,
+       "w": 660,
+       "h": 790
+      },
+      "intent": "Not the owner of every call, but every job with the right owner"
+     },
+     {
+      "id": "smile",
+      "role": "actor",
+      "layer_ids": [
+       "arun-end"
+      ],
+      "region": {
+       "x": 740,
+       "y": 910,
+       "w": 380,
+       "h": 755
+      },
+      "intent": "Arun stands calmly beside his summary"
+     }
+    ]
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "time": 7.92,
+   "kind": "tap",
+   "gain": 0.045
+  },
+  {
+   "time": 8.52,
+   "kind": "tap",
+   "gain": 0.045
+  },
+  {
+   "time": 9.12,
+   "kind": "tap",
+   "gain": 0.045
+  },
+  {
+   "time": 9.72,
+   "kind": "tap",
+   "gain": 0.045
+  },
+  {
+   "time": 34.82,
+   "kind": "chime",
+   "gain": 0.045
+  },
+  {
+   "time": 40.09,
+   "kind": "chime",
+   "gain": 0.035
+  }
+ ],
+ "ambience": [
+  {
+   "path": "amb_evening.wav",
+   "start": 0,
+   "end": 45.346,
+   "gain": 0.04,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music.wav",
+  "gain": 0.085
+ },
+ "portrait": {
+  "safe_area": {
+   "left": 0.06,
+   "right": 0.12,
+   "top": 0.08,
+   "bottom": 0.18
+  }
+ },
+ "reference_review": {
+  "author_id": "claude-code",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "Claude Code cloud container, CPU only, no image-generation tool",
+   "limitations": [
+    "Artwork drawn with a Python ink kit (b2ink.py), not an image model",
+    "Marathi narration from free edge-tts voices (marathi-voice skill); captions aligned per line, split at measured pauses",
+    "Music and ambience synthesised locally (original, no licence needed)"
+   ]
+  }
+ }
+}

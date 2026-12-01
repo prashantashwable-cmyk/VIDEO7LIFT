@@ -100,3 +100,11 @@ ring at once (customer, supplier, technician, accounts); one list with the most 
 and, for it, how long, with whom and the next reminder; a supplier delay handled by telling Vijay,
 getting a new date from Shekhar and giving Vinayak the reason; "paused, with reason" is never shown as
 "late"; his closing words.
+
+## Scene 14 — Arun Deshmukh, headquarters (45 s)
+
+`film_stick/s14/`. Six shots: evening at headquarters with the city lights coming on; every question
+used to land on his phone; now he sees the whole picture (running jobs, money received, where work is
+stuck); Rohit runs the day while Arun sets the rules (discount limit, second approval); a photo from
+Vinayak's building where an old lady with her vegetable bag goes up in the lift; his closing words.
+Music: a slower evening line over a lower tanpura.
