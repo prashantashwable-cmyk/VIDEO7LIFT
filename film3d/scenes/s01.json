@@ -1,0 +1,13 @@
+{
+  "id": "s01",
+  "script": "film3d/scenes/s01_building.py",
+  "seconds": 8.0,
+  "render_step": 1,
+  "samples": 8,
+  "mood": ["--time", "morning", "--heading", "235", "--fog-visibility", "2500"],
+  "ambience": "exterior",
+  "location": {"text": "पिंपरी-चिंचवड", "sub": "सकाळचे सात · सह्याद्री निवास", "start": 0.3, "end": 2.9},
+  "lines": [
+    {"id": "s01_oldman", "who": "OLD_MAN", "text": "इमारत सुंदर झाली रे… पण रोज हे जिने चढायचे कसे?", "at": 0.7}
+  ]
+}

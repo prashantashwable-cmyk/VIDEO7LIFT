@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="mr-IN">
+<head>
+<meta charset="utf-8">
+<title>स्वाती — दृश्य ०७</title>
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="lib/whiteboard.css">
+<script src="lib/katex/katex.min.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/whiteboard.js"></script>
+<script src="lib/character.js"></script>
+<script src="characters.js"></script>
+<script src="lib/media.js"></script>
+<script src="assets/manifest.js"></script>
+<script src="timeline.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// Scene 07 — Swati, sales. Portrait only (render with --aspect 9:16).
+// Board: six portrait regions, 1080 x 1920 each, in two rows (S route):
+//   R0 calls -> R1 before -> R2 now | R5 closing <- R4 Vinayak <- R3 proposal
+const RG = [[0, 0], [1260, 0], [2520, 0], [2520, 2100], [1260, 2100], [0, 2100]];
+const ox = (i) => RG[i][0], oy = (i) => RG[i][1];
+const CAM = (i) => ({ x: RG[i][0] + 540, y: RG[i][1] + 960, zoom: 1 });
+const TEAL = '#1F8A84', MUSTARD = '#C27C0E';
+
+// ---- props (local coordinates) ----
+const PHONE = (ring) => [
+  { d: 'M-28,-70 L28,-70 Q40,-70 40,-58 L40,58 Q40,70 28,70 L-28,70 Q-40,70 -40,58 L-40,-58 Q-40,-70 -28,-70 Z', fill: '#EEF1F5' },
+  { d: 'M-30,-50 L30,-50 L30,42 L-30,42 Z', fill: '#CFE0F2', width: 3 },
+  { d: 'M-8,56 L8,56', width: 4 },
+  ...(ring ? [
+    { d: 'M54,-44 Q68,-28 54,-12', color: 'red', width: 4 },
+    { d: 'M66,-56 Q86,-28 66,0', color: 'red', width: 4 },
+    { d: 'M-54,-44 Q-68,-28 -54,-12', color: 'red', width: 4 },
+  ] : []),
+];
+const NOTEBOOK = [
+  { d: 'M0,0 L170,0 L170,220 L0,220 Z', fill: '#F4E2BE' },
+  { d: 'M24,0 L24,220', width: 3 },
+  { d: 'M44,150 L150,150', width: 3 }, { d: 'M44,180 L132,180', width: 3 },
+];
+const SHEET = (fill) => [
+  { d: 'M0,0 L150,0 L190,40 L190,240 L0,240 Z', fill },
+  { d: 'M150,0 L150,40 L190,40', width: 3 },
+  { d: 'M24,84 L160,84', width: 3 }, { d: 'M24,118 L160,118', width: 3 },
+  { d: 'M24,152 L128,152', width: 3 }, { d: 'M24,186 L150,186', width: 3 },
+];
+const CALENDAR = [
+  { d: 'M0,14 L120,14 L120,124 L0,124 Z', fill: '#FFFFFF' },
+  { d: 'M0,14 L120,14 L120,44 L0,44 Z', fill: '#F6D3CF' },
+  { d: 'M30,0 L30,26', width: 5 }, { d: 'M90,0 L90,26', width: 5 },
+  { d: 'M22,66 L44,66', width: 4 }, { d: 'M50,66 L72,66', width: 4 }, { d: 'M78,66 L100,66', width: 4 },
+  { d: 'M22,96 L44,96', width: 4 }, { d: 'M50,96 L72,96', width: 4 },
+];
+const BIGPHONE = [
+  { d: 'M24,0 L236,0 Q260,0 260,24 L260,386 Q260,410 236,410 L24,410 Q0,410 0,386 L0,24 Q0,0 24,0 Z', fill: '#EEF1F5' },
+  { d: 'M20,40 L240,40 L240,360 L20,360 Z', fill: '#FFFFFF', width: 3 },
+  { d: 'M20,40 L240,40 L240,84 L20,84 Z', fill: '#CDE8E5', width: 3 },
+  { d: 'M38,126 L222,126 Q232,126 232,136 L232,210 Q232,220 222,220 L70,220 L48,240 L54,220 L38,220 Q28,220 28,210 L28,136 Q28,126 38,126 Z', fill: '#E6F0FA', width: 3 },
+  { d: 'M110,386 L150,386', width: 5 },
+];
+
+EV.composition({
+  audio: 'audio/narration.m4a',
+  fonts: ['56px "Kalam"', '700 56px "Kalam"', '40px "Mukta"'],
+  build: async ({ T }) => {
+    const b = WB.board({
+      T, paper: 'plain', seed: 's07', lang: 'mr-IN',
+      fonts: { hand: '"Kalam", "Excalifont", cursive', en: '"Kalam", "Excalifont", cursive', caption: '"Mukta", "Noto Sans Devanagari", sans-serif' },
+    });
+    const nameTag = (name, x, top, color, at) => b.text(name, { x, y: top, size: 44, align: 'center', color, at, noFact: true });
+
+    // ===== Cover =====
+    const cover = b.cover({ title: 'विक्री म्हणजे फक्त {red:“हो”}?', subtitle: 'AIEC च्या स्वातीचा एक दिवस', tag: 'दृश्य ०७ · विक्री प्रतिनिधी' });
+    const A = cover.area;
+    cover.add(b.character('स्वाती', { hud: true, at: 0, dur: 0, x: A.x + A.w * 0.42, y: A.y + A.h, size: Math.min(520, A.h * 0.95), expr: 'smile', blink: false }));
+    cover.add(b.sketch(PHONE(true), { hud: true, at: 0, dur: 0, x: A.x + A.w * 0.8, y: A.y + A.h * 0.45, scale: 1.3 }));
+    b.camera(0, CAM(0), 0);
+    b.at(cover.end);
+
+    // ===== R0 · फोनच फोन =====
+    const X0 = ox(0), Y0 = oy(0);
+    const s0 = b.character('स्वाती', { x: X0 + 220, y: Y0 + 1335, size: 320, at: T.word('c1', 'स्वातीच्या') - 0.6 });
+    nameTag('स्वाती', X0 + 220, Y0 + 952, TEAL, s0);
+    b.text('एकाच वेळी {red:अनेक फोन}', { x: X0 + 540, y: Y0 + 190, size: 76, align: 'center', at: T.word('c1', 'फोन') });
+    const calls = [
+      { side: 'L', y: 400, text: 'किंमत किती?', at: T.word('c2', 'किंमत') },
+      { side: 'R', y: 570, text: 'जुन्याऐवजी नवी लिफ्ट', at: T.word('c2', 'जुन्या') },
+      { side: 'L', y: 740, text: 'किती मजले?', at: T.word('c3', 'मजल्यांची') },
+      { side: 'R', y: 910, text: 'मागचा प्रस्ताव?', at: T.word('c3', 'प्रस्तावाबद्दल') - 0.2 },
+    ];
+    for (const c of calls) {
+      const L = c.side === 'L';
+      b.sketch(PHONE(true), { x: X0 + (L ? 130 : 950), y: Y0 + c.y, scale: 0.9, at: c.at - 0.45, dur: 0.45 });
+      b.bubble(c.text, { x: X0 + (L ? 225 : 855), y: Y0 + c.y - 46, anchor: L ? 'left' : 'right', tail: L ? 'left' : 'right', size: 44, at: c.at });
+    }
+    s0.expr(T.start('c2'), 'surprised');
+    s0.expr(T.start('c3'), 'confused');
+    const yes = b.text('फक्त “हो” मिळवणं', { x: X0 + 440, y: Y0 + 1045, size: 58, at: T.word('c4', 'फक्त') });
+    b.strike(yes, { at: T.word('c4', 'नाही') });
+    const right = b.text('{blue:गरज} समजून\n{blue:योग्य प्रस्ताव}', { x: X0 + 440, y: Y0 + 1170, size: 54, at: T.word('c5', 'गरज') });
+    b.underline(right, { at: T.word('c5', 'विक्री') - 0.4, color: 'blue' });
+    s0.expr(T.word('c5', 'योग्य'), 'smile');
+
+    // ===== R1 · पूर्वी =====
+    const X1 = ox(1), Y1 = oy(1);
+    b.camera(T.end('c5') + 0.1, CAM(1), 1.1);
+    const t1 = T.end('c5') + 1.3;
+    b.text('पूर्वी : {red:प्रत्येकासाठी वेगळी वही}', { x: X1 + 540, y: Y1 + 190, size: 60, align: 'center', maxWidth: 960, at: t1 });
+    const s1 = b.character('स्वाती', { x: X1 + 200, y: Y1 + 1335, size: 300, at: t1 + 0.4 });
+    for (let i = 0; i < 4; i++) {
+      const at = T.word('b1', 'वही') - 0.3 + i * 0.35;
+      b.sketch(NOTEBOOK, { x: X1 + 65 + i * 235, y: Y1 + 330 + (i % 2) * 18, at, dur: 0.4 });
+      b.text(`वही ${'१२३४'[i]}`, { x: X1 + 65 + i * 235 + 97, y: Y1 + 370 + (i % 2) * 18, size: 40, align: 'center', at: at + 0.35, overlap: true });
+    }
+    b.note('शेवटचं बोलणं कधी?', { x: X1 + 60, y: Y1 + 620, w: 470, color: 'yellow', rotate: -2, at: T.word('b2', 'शेवटचं') });
+    b.note('कोणती किंमत?', { x: X1 + 600, y: Y1 + 650, w: 400, color: 'yellow', rotate: 2, at: T.word('b2', 'कोणती') });
+    b.note('पुन्हा फोन कधी?', { x: X1 + 200, y: Y1 + 800, w: 450, color: 'yellow', rotate: -1, at: T.word('b2', 'पुन्हा') });
+    s1.expr(T.start('b2'), 'think');
+    b.sketch(PHONE(true), { x: X1 + 960, y: Y1 + 1050, scale: 0.9, at: T.start('b3') - 0.5, dur: 0.4 });
+    b.bubble('तुम्ही मला परत फोन\nकरणार होतात!', { x: X1 + 880, y: Y1 + 975, anchor: 'right', tail: 'right', size: 44, color: 'red', at: T.start('b3') - 0.1 });
+    s1.expr(T.start('b3'), 'surprised');
+    s1.expr(T.word('b4', 'स्वातीच्या'), 'sad');
+    b.text('{red:अपराधीपणा…}', { x: X1 + 420, y: Y1 + 1225, size: 56, at: T.word('b4', 'अपराधीपणा') });
+
+    // ===== R2 · आता =====
+    const X2 = ox(2), Y2 = oy(2);
+    b.camera(T.end('b4') + 0.1, CAM(2), 1.1);
+    const t2 = T.end('b4') + 1.3;
+    b.text('आता : {blue:एक ग्राहक, एक नोंद}', { x: X2 + 540, y: Y2 + 190, size: 60, align: 'center', at: t2 });
+    b.polyline([[X2 + 60, Y2 + 320], [X2 + 1020, Y2 + 320], [X2 + 1020, Y2 + 960], [X2 + 60, Y2 + 960]], { closed: true, fill: '#EEF5FC', color: 'blue', at: t2 + 0.5, dur: 0.8 });
+    b.text('ग्राहकाचं काम', { x: X2 + 100, y: Y2 + 340, size: 48, color: 'blue', at: t2 + 1.2 });
+    b.line(X2 + 120, Y2 + 500, X2 + 960, Y2 + 500, { at: T.word('n1', 'बोलणं') - 0.3, dur: 0.6 });
+    for (const [i, x] of [[0, 200], [1, 440]]) {
+      b.dot(X2 + x, Y2 + 500, { r: 12, color: 'blue', at: T.word('n1', 'बोलणं') + 0.2 + i * 0.3 });
+      b.text('बोलणं', { x: X2 + x, y: Y2 + 525, size: 40, align: 'center', at: T.word('n1', 'बोलणं') + 0.3 + i * 0.3 });
+    }
+    b.dot(X2 + 780, Y2 + 500, { r: 14, color: 'red', at: T.word('n1', 'पुढची') });
+    const nextDate = b.text('पुढची तारीख', { x: X2 + 780, y: Y2 + 525, size: 40, align: 'center', color: 'red', at: T.word('n1', 'पुढची') + 0.1 });
+    b.highlight(nextDate, { color: 'yellow', at: T.word('n1', 'जोडलेली') });
+    const items = [
+      { t: 'मजले', w: 'मजले', x: 120, y: 640 }, { t: 'क्षमता', w: 'क्षमता', x: 120, y: 735 },
+      { t: 'दरवाजाचा प्रकार', w: 'दरवाजाचा', x: 120, y: 830 }, { t: 'साहित्य', w: 'साहित्य', x: 600, y: 640 },
+      { t: 'जागेची स्थिती', w: 'जागेची', x: 600, y: 735 },
+    ];
+    for (const it of items) {
+      const at = T.word('n2', it.w);
+      b.check(X2 + it.x + 22, Y2 + it.y + 34, { color: 'blue', size: 44, at, dur: 0.3 });
+      b.text(it.t, { x: X2 + it.x + 70, y: Y2 + it.y, size: 50, at: at + 0.15 });
+    }
+    const s2 = b.character('स्वाती', { x: X2 + 540, y: Y2 + 1335, size: 300, at: t2 + 0.3, expr: 'smile' });
+    s2.point(T.word('n2', 'मजले') - 0.2, X2 + 300, Y2 + 760, { hold: 2.2 });
+
+    // ===== R3 · प्रस्ताव =====
+    const X3 = ox(3), Y3 = oy(3);
+    b.camera(T.end('n2') + 0.05, CAM(3), 1.1);
+    const t3 = T.end('n2') + 1.2;
+    b.text('{blue:प्रस्ताव} तयार करताना', { x: X3 + 540, y: Y3 + 190, size: 60, align: 'center', at: t3 });
+    b.sketch(SHEET('#FFFFFF'), { x: X3 + 60, y: Y3 + 330, at: T.word('n3', 'आधीचे') - 0.2, dur: 0.4 });
+    b.sketch(SHEET('#FFFFFF'), { x: X3 + 110, y: Y3 + 360, at: T.word('n3', 'आधीचे') + 0.25, dur: 0.4, overlap: true });
+    b.text('आधीचे प्रस्ताव', { x: X3 + 205, y: Y3 + 620, size: 40, align: 'center', at: T.word('n3', 'प्रस्ताव', 1) });
+    b.note('ग्राहकाने सुचवलेली किंमत', { x: X3 + 50, y: Y3 + 700, w: 470, color: 'yellow', rotate: -2, at: T.word('n3', 'सुचवलेली') - 0.3 });
+    b.arrow(X3 + 380, Y3 + 470, X3 + 600, Y3 + 470, { color: 'blue', at: T.word('n3', 'तिच्यासमोर') - 0.3 });
+    b.sketch(SHEET('#E6F0FA'), { x: X3 + 640, y: Y3 + 330, color: 'blue', at: T.word('n3', 'तिच्यासमोर') + 0.1, dur: 0.5 });
+    b.text('{blue:नवा प्रस्ताव}', { x: X3 + 735, y: Y3 + 600, size: 44, align: 'center', at: T.word('n3', 'असते') });
+    // the negotiating limit
+    b.line(X3 + 80, Y3 + 1000, X3 + 1000, Y3 + 1000, { at: T.word('n4', 'ठरलेल्या') - 0.2, dur: 0.6 });
+    b.line(X3 + 660, Y3 + 930, X3 + 660, Y3 + 1070, { color: 'red', dash: [16, 12], at: T.word('n4', 'मर्यादेत') - 0.2, dur: 0.4 });
+    b.text('{red:मर्यादा}', { x: X3 + 660, y: Y3 + 870, size: 44, align: 'center', at: T.word('n4', 'मर्यादेत') });
+    const talk = b.text('{blue:बोलणी}', { x: X3 + 150, y: Y3 + 1025, size: 50, at: T.word('n4', 'बोलणी') });
+    b.check(talk.box.x + talk.box.w + 40, Y3 + 1060, { color: 'blue', size: 44, at: T.word('n4', 'करते') });
+    b.text('मोठी सवलत', { x: X3 + 700, y: Y3 + 1025, size: 46, at: T.word('n4', 'मोठी') - 0.2 });
+    b.arrow(X3 + 820, Y3 + 1100, X3 + 820, Y3 + 1180, { at: T.word('n4', 'मंजुरीकडे') - 0.3, dur: 0.3 });
+    b.circle(X3 + 820, Y3 + 1255, 70, { color: 'red', at: T.word('n4', 'मंजुरीकडे'), dur: 0.4 });
+    b.text('{red:मंजुरी}', { x: X3 + 820, y: Y3 + 1255, size: 40, align: 'center', valign: 'middle', at: T.word('n4', 'जाते') - 0.2, overlap: true });
+    // the validity date
+    b.sketch(CALENDAR, { x: X3 + 70, y: Y3 + 1180, at: T.word('n5', 'मुदत') - 0.3, dur: 0.4 });
+    b.text('मुदत संपली', { x: X3 + 220, y: Y3 + 1170, size: 46, at: T.word('n5', 'मुदत') });
+    const oldPrice = b.text('जुनी किंमत', { x: X3 + 220, y: Y3 + 1245, size: 46, at: T.word('n5', 'जुन्या') - 0.1 });
+    b.strike(oldPrice, { at: T.word('n5', 'होत'), cross: true });
+
+    // ===== R4 · विनायकचा फोन =====
+    const X4 = ox(4), Y4 = oy(4);
+    b.camera(T.end('n5') + 0.02, CAM(4), 1.0);
+    const t4 = T.end('n5') + 1.05;
+    const vin = b.character('विनायक', { x: X4 + 200, y: Y4 + 1335, size: 310, at: t4, expr: 'serious' });
+    nameTag('विनायक', X4 + 200, Y4 + 965, MUSTARD, t4 + 0.6);
+    b.sketch(PHONE(false), { x: X4 + 300, y: Y4 + 1110, scale: 0.55, at: t4 + 1.2, dur: 0.3, overlap: true });
+    const s4 = b.character('स्वाती', { x: X4 + 880, y: Y4 + 1335, size: 310, at: t4 + 0.5, faceTo: vin, expr: 'neutral' });
+    b.sketch(PHONE(false), { x: X4 + 780, y: Y4 + 1110, scale: 0.55, at: t4 + 1.6, dur: 0.3, overlap: true });
+    vin.say('v1');
+    b.bubble('समितीला किंमत {red:जास्त} वाटते', { x: X4 + 60, y: Y4 + 200, anchor: 'left', tail: 'left', size: 46, color: MUSTARD, at: T.word('v1', 'समितीला') });
+    s4.expr(T.start('v2'), 'explain');
+    s4.say('v2');
+    b.bubble('किंमत कमी करायची,\nकी {blue:एकूण खर्च} समजायचा?', { x: X4 + 1020, y: Y4 + 350, anchor: 'right', tail: 'right', size: 46, color: TEAL, at: T.word('v2', 'किंमत') });
+    vin.expr(T.word('v3', 'शांत'), 'think');
+    b.text('खर्चाचं {blue:स्पष्ट विभाजन}', { x: X4 + 540, y: Y4 + 610, size: 52, align: 'center', at: T.word('v3', 'खर्चाचं') - 0.3 });
+    const segs = [300, 220, 200, 160], fills = ['#CFE0F2', '#E6F0FA', '#FDE7B0', '#F6D3CF'];
+    let sx = X4 + 100;
+    segs.forEach((w, i) => {
+      b.polyline([[sx, Y4 + 720], [sx + w, Y4 + 720], [sx + w, Y4 + 800], [sx, Y4 + 800]], { closed: true, fill: fills[i], color: 'blue', at: T.word('v3', 'स्पष्ट') + i * 0.3, dur: 0.3 });
+      sx += w;
+    });
+    vin.expr(T.word('v3', 'विभाजन') + 0.2, 'smile');
+    vin.nod(T.word('v3', 'विभाजन') + 0.5);
+
+    // ===== R5 · शब्द पाळणं =====
+    const X5 = ox(5), Y5 = oy(5);
+    b.camera(T.end('v3') + 0.05, CAM(5), 1.1);
+    const t5 = T.end('v3') + 1.2;
+    b.sketch(BIGPHONE, { x: X5 + 90, y: Y5 + 210, scale: 1.15, at: t5, dur: 0.7 });
+    b.text('भेटीची आठवण', { x: X5 + 90 + 130 * 1.15, y: Y5 + 210 + 173 * 1.15, size: 36, align: 'center', valign: 'middle', at: T.word('v4', 'आठवण') + 0.1, overlap: true });
+    const steps = [
+      { t: '{blue:१.} WhatsApp उघडते', at: T.word('v4', 'उघडून') - 0.2, y: 250 },
+      { t: '{blue:२.} स्वतः पाठवते', at: T.word('v4', 'पाठवते') - 0.2, y: 370 },
+      { t: '{blue:३.} नोंद करते', at: T.word('v4', 'नोंद') - 0.2, y: 490 },
+    ];
+    for (const st of steps) b.text(st.t, { x: X5 + 440, y: Y5 + st.y, size: 48, at: st.at });
+    const s5 = b.character('स्वाती', { x: X5 + 820, y: Y5 + 1335, size: 320, at: T.end('v4') - 1.2, expr: 'smile' });
+    s5.say(['v5', 'v6']);
+    b.text('किंमत सांगणं {red:सोपं}', { x: X5 + 70, y: Y5 + 730, size: 56, at: T.word('v5', 'किंमत') - 0.2 });
+    b.text('काय मिळणार?\nपुढे काय होणार?', { x: X5 + 70, y: Y5 + 850, size: 52, color: 'blue', at: T.word('v5', 'त्याला') });
+    const last = b.text('हे सांगणं {red:महत्त्वाचं}', { x: X5 + 70, y: Y5 + 1040, size: 56, at: T.word('v5', 'आणि') });
+    b.underline(last, { at: T.word('v5', 'हे') - 0.2, double: true, color: 'red' });
+
+    b.overview({ at: T.start('v6') - 0.1 });
+    return b;
+  },
+});
+</script>
+</body>
+</html>

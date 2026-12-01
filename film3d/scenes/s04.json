@@ -1,0 +1,42 @@
+{
+  "id": "s04",
+  "script": "film3d/scenes/s04_aiec_office.py",
+  "seconds": 13.0,
+  "render_step": 2,
+  "samples": 8,
+  "mood": [
+    "--time",
+    "blue_hour",
+    "--heading",
+    "180"
+  ],
+  "ambience": "dusk",
+  "sfx": [
+    [
+      6.6,
+      "tap"
+    ]
+  ],
+  "location": {
+    "text": "AIEC कार्यालय",
+    "sub": "संध्याकाळ · स्वाती देशमुख, विक्री",
+    "start": 0.3,
+    "end": 2.9
+  },
+  "lines": [
+    {
+      "id": "s04_a",
+      "who": "NARRATOR",
+      "text": "स्वाती नवीन नोंद उघडते. निखिलचे फोटो, साइटची माहिती आणि संपर्क, सगळं एकाच ठिकाणी.",
+      "at": 0.4,
+      "rate": "+4%"
+    },
+    {
+      "id": "s04_b",
+      "who": "VINAYAK",
+      "fx": "room",
+      "text": "मी बोललेली गोष्ट आता कुणाच्या आठवणीवर अवलंबून नाही.",
+      "at": 8.1
+    }
+  ]
+}

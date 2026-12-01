@@ -1,0 +1,2286 @@
+{
+ "version": 1,
+ "style": "B2",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "font": "fonts/Kalam-Bold.ttf",
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0.3
+ },
+ "captions": [
+  {
+   "start": 0.15,
+   "end": 1.77,
+   "text": "दुपारी रोहितसमोर एकाच"
+  },
+  {
+   "start": 1.77,
+   "end": 3.782,
+   "text": "वेळी चार फोन वाजतात."
+  },
+  {
+   "start": 4.082,
+   "end": 4.852,
+   "text": "ग्राहक,"
+  },
+  {
+   "start": 4.852,
+   "end": 6.082,
+   "text": "पुरवठादार,"
+  },
+  {
+   "start": 6.082,
+   "end": 7.842,
+   "text": "साइटवरचा तंत्रज्ञ,"
+  },
+  {
+   "start": 7.842,
+   "end": 9.582,
+   "text": "आणि हिशेब विभाग."
+  },
+  {
+   "start": 9.582,
+   "end": 11.558,
+   "text": "प्रत्येकाला उत्तर हवं."
+  },
+  {
+   "start": 11.958,
+   "end": 13.328,
+   "text": "आता त्याच्यासमोर"
+  },
+  {
+   "start": 13.328,
+   "end": 14.508,
+   "text": "एकच यादी आहे."
+  },
+  {
+   "start": 14.508,
+   "end": 16.658,
+   "text": "सर्वांत गंभीर काम,"
+  },
+  {
+   "start": 16.658,
+   "end": 17.676,
+   "text": "सर्वांत वर."
+  },
+  {
+   "start": 17.976,
+   "end": 19.386,
+   "text": "किती दिवस झाले,"
+  },
+  {
+   "start": 19.386,
+   "end": 20.756,
+   "text": "कोणाकडे आहे,"
+  },
+  {
+   "start": 20.756,
+   "end": 22.176,
+   "text": "आणि पुढे कोणाला"
+  },
+  {
+   "start": 22.176,
+   "end": 23.456,
+   "text": "आठवण करायची,"
+  },
+  {
+   "start": 23.456,
+   "end": 24.521,
+   "text": "सगळं दिसतं."
+  },
+  {
+   "start": 24.971,
+   "end": 26.191,
+   "text": "पुरवठादाराकडून"
+  },
+  {
+   "start": 26.191,
+   "end": 27.981,
+   "text": "उशीराची बातमी येते."
+  },
+  {
+   "start": 27.981,
+   "end": 30.311,
+   "text": "रोहित विजयला कळवतो,"
+  },
+  {
+   "start": 30.311,
+   "end": 31.571,
+   "text": "शेखरकडून नवी"
+  },
+  {
+   "start": 31.571,
+   "end": 32.631,
+   "text": "तारीख घेतो,"
+  },
+  {
+   "start": 32.631,
+   "end": 33.511,
+   "text": "आणि विनायकला"
+  },
+  {
+   "start": 33.511,
+   "end": 34.714,
+   "text": "कारण सांगतो."
+  },
+  {
+   "start": 35.164,
+   "end": 37.184,
+   "text": "थांबलेलं काम कारणासह"
+  },
+  {
+   "start": 37.184,
+   "end": 38.134,
+   "text": "नोंदवलं जातं."
+  },
+  {
+   "start": 38.134,
+   "end": 40.094,
+   "text": "उगाच उशीर म्हणून"
+  },
+  {
+   "start": 40.094,
+   "end": 41.281,
+   "text": "दाखवलं जात नाही."
+  },
+  {
+   "start": 41.731,
+   "end": 42.991,
+   "text": "कोण किती व्यस्त आहे,"
+  },
+  {
+   "start": 42.991,
+   "end": 43.881,
+   "text": "हे नाही."
+  },
+  {
+   "start": 43.881,
+   "end": 45.871,
+   "text": "कोणतं काम पूर्ण झालं,"
+  },
+  {
+   "start": 45.871,
+   "end": 47.561,
+   "text": "आणि कोणतं कुठे थांबलं,"
+  },
+  {
+   "start": 47.561,
+   "end": 48.516,
+   "text": "हे महत्त्वाचं."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 11.708,
+   "layers": [
+    {
+     "type": "image",
+     "id": "office",
+     "path": "art/office_room.png",
+     "x": 0,
+     "y": 420,
+     "w": 1280
+    },
+    {
+     "type": "text",
+     "id": "h-phones",
+     "text": "एकाच वेळी चार फोन",
+     "x": 110,
+     "y": 230,
+     "size": 92,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "text",
+     "id": "h-phones-sub",
+     "text": "दुपार",
+     "x": 115,
+     "y": 380,
+     "size": 60,
+     "bold": false,
+     "color": "#7a4b2a",
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 115,
+       "y": 380,
+       "alpha": 1
+      }
+     ],
+     "from": 1.0
+    },
+    {
+     "type": "image",
+     "id": "ph0",
+     "path": "art/phone_ring.png",
+     "x": 100,
+     "y": 530,
+     "w": 170,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 100,
+       "y": 530,
+       "alpha": 1
+      },
+      {
+       "t": 1.0,
+       "x": 106,
+       "y": 530
+      },
+      {
+       "t": 1.3,
+       "x": 100,
+       "y": 530
+      },
+      {
+       "t": 1.6,
+       "x": 106,
+       "y": 530
+      },
+      {
+       "t": 11.708,
+       "x": 100,
+       "y": 530,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The ग्राहक line rings"
+     },
+     "from": 0.7
+    },
+    {
+     "type": "text",
+     "id": "ph0-t",
+     "text": "ग्राहक",
+     "x": 110,
+     "y": 700,
+     "size": 42,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 4.482,
+       "x": 110,
+       "y": 700,
+       "alpha": 1
+      },
+      {
+       "t": 11.708,
+       "x": 110,
+       "y": 694,
+       "alpha": 1
+      }
+     ],
+     "from": 4.482
+    },
+    {
+     "type": "image",
+     "id": "ph1",
+     "path": "art/phone_ring.png",
+     "x": 360,
+     "y": 480,
+     "w": 170,
+     "keys": [
+      {
+       "t": 1.2,
+       "x": 360,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 1.5,
+       "x": 366,
+       "y": 480
+      },
+      {
+       "t": 1.8,
+       "x": 360,
+       "y": 480
+      },
+      {
+       "t": 2.1,
+       "x": 366,
+       "y": 480
+      },
+      {
+       "t": 11.708,
+       "x": 360,
+       "y": 480,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The पुरवठादार line rings"
+     },
+     "from": 1.2
+    },
+    {
+     "type": "text",
+     "id": "ph1-t",
+     "text": "पुरवठादार",
+     "x": 370,
+     "y": 650,
+     "size": 42,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 5.252,
+       "x": 370,
+       "y": 650,
+       "alpha": 1
+      },
+      {
+       "t": 11.708,
+       "x": 370,
+       "y": 644,
+       "alpha": 1
+      }
+     ],
+     "from": 5.252
+    },
+    {
+     "type": "image",
+     "id": "ph2",
+     "path": "art/phone_ring.png",
+     "x": 640,
+     "y": 480,
+     "w": 170,
+     "keys": [
+      {
+       "t": 1.7,
+       "x": 640,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 2.0,
+       "x": 646,
+       "y": 480
+      },
+      {
+       "t": 2.3,
+       "x": 640,
+       "y": 480
+      },
+      {
+       "t": 2.6,
+       "x": 646,
+       "y": 480
+      },
+      {
+       "t": 11.708,
+       "x": 640,
+       "y": 480,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The तंत्रज्ञ line rings"
+     },
+     "from": 1.7
+    },
+    {
+     "type": "text",
+     "id": "ph2-t",
+     "text": "तंत्रज्ञ",
+     "x": 650,
+     "y": 650,
+     "size": 42,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 6.482,
+       "x": 650,
+       "y": 650,
+       "alpha": 1
+      },
+      {
+       "t": 11.708,
+       "x": 650,
+       "y": 644,
+       "alpha": 1
+      }
+     ],
+     "from": 6.482
+    },
+    {
+     "type": "image",
+     "id": "ph3",
+     "path": "art/phone_ring.png",
+     "x": 890,
+     "y": 530,
+     "w": 170,
+     "keys": [
+      {
+       "t": 2.2,
+       "x": 890,
+       "y": 530,
+       "alpha": 1
+      },
+      {
+       "t": 2.5,
+       "x": 896,
+       "y": 530
+      },
+      {
+       "t": 2.8,
+       "x": 890,
+       "y": 530
+      },
+      {
+       "t": 3.1,
+       "x": 896,
+       "y": 530
+      },
+      {
+       "t": 11.708,
+       "x": 890,
+       "y": 530,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The हिशेब line rings"
+     },
+     "from": 2.2
+    },
+    {
+     "type": "text",
+     "id": "ph3-t",
+     "text": "हिशेब",
+     "x": 900,
+     "y": 700,
+     "size": 42,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 8.242,
+       "x": 900,
+       "y": 700,
+       "alpha": 1
+      },
+      {
+       "t": 11.708,
+       "x": 900,
+       "y": 694,
+       "alpha": 1
+      }
+     ],
+     "from": 8.242
+    },
+    {
+     "type": "image",
+     "id": "rohit-busy",
+     "path": "art/rohit_desk_busy.png",
+     "x": 190,
+     "y": 890,
+     "w": 900,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 0.4,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 0.8,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 1.2,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 1.6,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 2.0,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 2.4,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 2.8,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 3.2,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 3.6,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 4.0,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 4.4,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 4.8,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 5.2,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 5.6,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 6.0,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 6.4,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 6.8,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 7.2,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 7.6,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 8.0,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 8.4,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 8.8,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 9.2,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 9.6,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 10.0,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 10.4,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 10.8,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 11.2,
+       "x": 190,
+       "y": 894
+      },
+      {
+       "t": 11.6,
+       "x": 190,
+       "y": 886
+      },
+      {
+       "t": 11.708,
+       "x": 190,
+       "y": 890
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Rohit at his desk, pulled four ways at once"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Four phones ring in a row across the top, each labelled with who is calling; Rohit at his desk below.",
+    "background_ids": [
+     "office"
+    ],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-phones",
+       "h-phones-sub"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "phones",
+      "role": "information",
+      "layer_ids": [
+       "ph0",
+       "ph0-t",
+       "ph1",
+       "ph1-t",
+       "ph2",
+       "ph2-t",
+       "ph3",
+       "ph3-t"
+      ],
+      "region": {
+       "x": 90,
+       "y": 460,
+       "w": 1030,
+       "h": 330
+      },
+      "intent": "Customer, supplier, technician and accounts, all calling at once"
+     },
+     {
+      "id": "desk",
+      "role": "actor",
+      "layer_ids": [
+       "rohit-busy"
+      ],
+      "region": {
+       "x": 190,
+       "y": 880,
+       "w": 900,
+       "h": 785
+      },
+      "intent": "Rohit at his desk with the list on his screen"
+     }
+    ]
+   }
+  },
+  {
+   "start": 11.708,
+   "end": 24.721,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-list",
+     "text": "एकच यादी",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "list",
+     "path": "art/card_summary.png",
+     "x": 90,
+     "y": 460,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 90,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 90,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The office's one list of work needing attention"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "list-t",
+     "text": "लक्ष द्यायची कामं",
+     "x": 140,
+     "y": 520,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 140,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 140,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "from": 0.8
+    },
+    {
+     "type": "image",
+     "id": "bar0",
+     "path": "art/bar_red.png",
+     "x": 120,
+     "y": 630,
+     "w": 24,
+     "keys": [
+      {
+       "t": 3.2,
+       "x": 120,
+       "y": 630,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 120,
+       "y": 624,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Priority of: माल — तारीख बदलली"
+     },
+     "from": 3.2
+    },
+    {
+     "type": "text",
+     "id": "row0",
+     "text": "माल — तारीख बदलली",
+     "x": 165,
+     "y": 640,
+     "size": 40,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 520,
+     "keys": [
+      {
+       "t": 3.2,
+       "x": 165,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 165,
+       "y": 634,
+       "alpha": 1
+      }
+     ],
+     "from": 3.2
+    },
+    {
+     "type": "image",
+     "id": "bar1",
+     "path": "art/bar_amber.png",
+     "x": 120,
+     "y": 750,
+     "w": 24,
+     "keys": [
+      {
+       "t": 1.6,
+       "x": 120,
+       "y": 750,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 120,
+       "y": 744,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Priority of: साइटवर अडथळा"
+     },
+     "from": 1.6
+    },
+    {
+     "type": "text",
+     "id": "row1",
+     "text": "साइटवर अडथळा",
+     "x": 165,
+     "y": 760,
+     "size": 40,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 520,
+     "keys": [
+      {
+       "t": 1.6,
+       "x": 165,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 165,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "from": 1.6
+    },
+    {
+     "type": "image",
+     "id": "bar2",
+     "path": "art/bar_amber.png",
+     "x": 120,
+     "y": 870,
+     "w": 24,
+     "keys": [
+      {
+       "t": 1.9,
+       "x": 120,
+       "y": 870,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 120,
+       "y": 864,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Priority of: बिल मंजुरी"
+     },
+     "from": 1.9
+    },
+    {
+     "type": "text",
+     "id": "row2",
+     "text": "बिल मंजुरी",
+     "x": 165,
+     "y": 880,
+     "size": 40,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 520,
+     "keys": [
+      {
+       "t": 1.9,
+       "x": 165,
+       "y": 880,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 165,
+       "y": 874,
+       "alpha": 1
+      }
+     ],
+     "from": 1.9
+    },
+    {
+     "type": "image",
+     "id": "bar3",
+     "path": "art/bar_green.png",
+     "x": 120,
+     "y": 990,
+     "w": 24,
+     "keys": [
+      {
+       "t": 2.2,
+       "x": 120,
+       "y": 990,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 120,
+       "y": 984,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Priority of: नवीन कर्मचारी — कागदपत्रं"
+     },
+     "from": 2.2
+    },
+    {
+     "type": "text",
+     "id": "row3",
+     "text": "नवीन कर्मचारी — कागदपत्रं",
+     "x": 165,
+     "y": 1000,
+     "size": 40,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 520,
+     "keys": [
+      {
+       "t": 2.2,
+       "x": 165,
+       "y": 1000,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 165,
+       "y": 994,
+       "alpha": 1
+      }
+     ],
+     "from": 2.2
+    },
+    {
+     "type": "image",
+     "id": "chip0",
+     "path": "art/chip.png",
+     "x": 760,
+     "y": 480,
+     "w": 340,
+     "keys": [
+      {
+       "t": 6.668,
+       "x": 760,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 760,
+       "y": 474,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "For the top item: किती दिवस?"
+     },
+     "from": 6.668
+    },
+    {
+     "type": "text",
+     "id": "chip0-t",
+     "text": "किती दिवस?",
+     "x": 790,
+     "y": 510,
+     "size": 44,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 280,
+     "keys": [
+      {
+       "t": 6.668,
+       "x": 790,
+       "y": 510,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 790,
+       "y": 504,
+       "alpha": 1
+      }
+     ],
+     "from": 6.668
+    },
+    {
+     "type": "image",
+     "id": "chip1",
+     "path": "art/chip.png",
+     "x": 760,
+     "y": 630,
+     "w": 340,
+     "keys": [
+      {
+       "t": 8.078,
+       "x": 760,
+       "y": 630,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 760,
+       "y": 624,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "For the top item: कोणाकडे?"
+     },
+     "from": 8.078
+    },
+    {
+     "type": "text",
+     "id": "chip1-t",
+     "text": "कोणाकडे?",
+     "x": 790,
+     "y": 660,
+     "size": 44,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 280,
+     "keys": [
+      {
+       "t": 8.078,
+       "x": 790,
+       "y": 660,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 790,
+       "y": 654,
+       "alpha": 1
+      }
+     ],
+     "from": 8.078
+    },
+    {
+     "type": "image",
+     "id": "chip2",
+     "path": "art/chip.png",
+     "x": 760,
+     "y": 780,
+     "w": 340,
+     "keys": [
+      {
+       "t": 9.678,
+       "x": 760,
+       "y": 780,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 760,
+       "y": 774,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "For the top item: पुढची आठवण"
+     },
+     "from": 9.678
+    },
+    {
+     "type": "text",
+     "id": "chip2-t",
+     "text": "पुढची आठवण",
+     "x": 790,
+     "y": 810,
+     "size": 44,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 280,
+     "keys": [
+      {
+       "t": 9.678,
+       "x": 790,
+       "y": 810,
+       "alpha": 1
+      },
+      {
+       "t": 13.013,
+       "x": 790,
+       "y": 804,
+       "alpha": 1
+      }
+     ],
+     "from": 9.678
+    },
+    {
+     "type": "image",
+     "id": "rohit-point",
+     "path": "art/rohit_point.png",
+     "x": 760,
+     "y": 980,
+     "w": 340,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 764,
+       "y": 980
+      },
+      {
+       "t": 1.0,
+       "x": 756,
+       "y": 980
+      },
+      {
+       "t": 2.0,
+       "x": 764,
+       "y": 980
+      },
+      {
+       "t": 3.0,
+       "x": 756,
+       "y": 980
+      },
+      {
+       "t": 4.0,
+       "x": 764,
+       "y": 980
+      },
+      {
+       "t": 5.0,
+       "x": 756,
+       "y": 980
+      },
+      {
+       "t": 6.0,
+       "x": 764,
+       "y": 980
+      },
+      {
+       "t": 7.0,
+       "x": 756,
+       "y": 980
+      },
+      {
+       "t": 8.0,
+       "x": 764,
+       "y": 980
+      },
+      {
+       "t": 9.0,
+       "x": 756,
+       "y": 980
+      },
+      {
+       "t": 10.0,
+       "x": 764,
+       "y": 980
+      },
+      {
+       "t": 11.0,
+       "x": 756,
+       "y": 980
+      },
+      {
+       "t": 12.0,
+       "x": 764,
+       "y": 980
+      },
+      {
+       "t": 13.0,
+       "x": 756,
+       "y": 980
+      },
+      {
+       "t": 13.013,
+       "x": 760,
+       "y": 980
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Rohit points at the top of the list"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The priority list on the left with the most serious item on top; for that item, how long, with whom and the next reminder on the right; Rohit below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-list"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "list",
+      "role": "information",
+      "layer_ids": [
+       "list",
+       "list-t",
+       "bar0",
+       "row0",
+       "bar1",
+       "row1",
+       "bar2",
+       "row2",
+       "bar3",
+       "row3"
+      ],
+      "region": {
+       "x": 80,
+       "y": 440,
+       "w": 660,
+       "h": 800
+      },
+      "intent": "The list ordered by how serious each item is"
+     },
+     {
+      "id": "chips",
+      "role": "information",
+      "layer_ids": [
+       "chip0",
+       "chip0-t",
+       "chip1",
+       "chip1-t",
+       "chip2",
+       "chip2-t"
+      ],
+      "region": {
+       "x": 750,
+       "y": 460,
+       "w": 370,
+       "h": 470
+      },
+      "intent": "How long, with whom, and who to remind next"
+     },
+     {
+      "id": "rohit",
+      "role": "actor",
+      "layer_ids": [
+       "rohit-point"
+      ],
+      "region": {
+       "x": 740,
+       "y": 970,
+       "w": 380,
+       "h": 695
+      },
+      "intent": "Rohit pointing up at the list"
+     }
+    ]
+   }
+  },
+  {
+   "start": 24.721,
+   "end": 34.914,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-delay",
+     "text": "उशीराची बातमी",
+     "x": 110,
+     "y": 230,
+     "size": 104,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "van",
+     "path": "art/van_late.png",
+     "x": 100,
+     "y": 470,
+     "w": 320,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 100,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 10.193,
+       "x": 100,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The supplier's delivery will be late"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "image",
+     "id": "rohit-phone",
+     "path": "art/rohit_phone.png",
+     "x": 120,
+     "y": 880,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 120,
+       "y": 883
+      },
+      {
+       "t": 1.1,
+       "x": 120,
+       "y": 877
+      },
+      {
+       "t": 2.2,
+       "x": 120,
+       "y": 883
+      },
+      {
+       "t": 3.3,
+       "x": 120,
+       "y": 877
+      },
+      {
+       "t": 4.4,
+       "x": 120,
+       "y": 883
+      },
+      {
+       "t": 5.5,
+       "x": 120,
+       "y": 877
+      },
+      {
+       "t": 6.6,
+       "x": 120,
+       "y": 883
+      },
+      {
+       "t": 7.7,
+       "x": 120,
+       "y": 877
+      },
+      {
+       "t": 8.8,
+       "x": 120,
+       "y": 883
+      },
+      {
+       "t": 9.9,
+       "x": 120,
+       "y": 877
+      },
+      {
+       "t": 10.193,
+       "x": 120,
+       "y": 880
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Rohit makes the calls"
+     }
+    },
+    {
+     "type": "image",
+     "id": "p0",
+     "path": "art/vijay_mini.png",
+     "x": 900,
+     "y": 470,
+     "w": 210,
+     "keys": [
+      {
+       "t": 3.66,
+       "x": 900,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 10.193,
+       "x": 900,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "विजय — कळवलं"
+     },
+     "from": 3.66
+    },
+    {
+     "type": "text",
+     "id": "p0-t",
+     "text": "विजय — कळवलं",
+     "x": 560,
+     "y": 600,
+     "size": 42,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 330,
+     "keys": [
+      {
+       "t": 3.66,
+       "x": 560,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 10.193,
+       "x": 560,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "from": 3.66
+    },
+    {
+     "type": "image",
+     "id": "p1",
+     "path": "art/shekhar_mini.png",
+     "x": 900,
+     "y": 820,
+     "w": 210,
+     "keys": [
+      {
+       "t": 5.99,
+       "x": 900,
+       "y": 820,
+       "alpha": 1
+      },
+      {
+       "t": 10.193,
+       "x": 900,
+       "y": 814,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "शेखर — नवी तारीख"
+     },
+     "from": 5.99
+    },
+    {
+     "type": "text",
+     "id": "p1-t",
+     "text": "शेखर — नवी तारीख",
+     "x": 560,
+     "y": 950,
+     "size": 42,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 330,
+     "keys": [
+      {
+       "t": 5.99,
+       "x": 560,
+       "y": 950,
+       "alpha": 1
+      },
+      {
+       "t": 10.193,
+       "x": 560,
+       "y": 944,
+       "alpha": 1
+      }
+     ],
+     "from": 5.99
+    },
+    {
+     "type": "image",
+     "id": "p2",
+     "path": "art/vinayak_mini.png",
+     "x": 900,
+     "y": 1170,
+     "w": 210,
+     "keys": [
+      {
+       "t": 8.31,
+       "x": 900,
+       "y": 1170,
+       "alpha": 1
+      },
+      {
+       "t": 10.193,
+       "x": 900,
+       "y": 1164,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "विनायक — कारण"
+     },
+     "from": 8.31
+    },
+    {
+     "type": "text",
+     "id": "p2-t",
+     "text": "विनायक — कारण",
+     "x": 560,
+     "y": 1300,
+     "size": 42,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 330,
+     "keys": [
+      {
+       "t": 8.31,
+       "x": 560,
+       "y": 1300,
+       "alpha": 1
+      },
+      {
+       "t": 10.193,
+       "x": 560,
+       "y": 1294,
+       "alpha": 1
+      }
+     ],
+     "from": 8.31
+    }
+   ],
+   "portrait": {
+    "intent": "The late van at the top left, Rohit on the phone below it; on the right, Vijay, Shekhar and Vinayak each get what they need, one after another.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-delay"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "news",
+      "role": "information",
+      "layer_ids": [
+       "van"
+      ],
+      "region": {
+       "x": 90,
+       "y": 450,
+       "w": 360,
+       "h": 290
+      },
+      "intent": "News that the delivery is late"
+     },
+     {
+      "id": "caller",
+      "role": "actor",
+      "layer_ids": [
+       "rohit-phone"
+      ],
+      "region": {
+       "x": 100,
+       "y": 870,
+       "w": 420,
+       "h": 795
+      },
+      "intent": "Rohit on the phone"
+     },
+     {
+      "id": "relay",
+      "role": "actor",
+      "layer_ids": [
+       "p0",
+       "p0-t",
+       "p1",
+       "p1-t",
+       "p2",
+       "p2-t"
+      ],
+      "region": {
+       "x": 550,
+       "y": 450,
+       "w": 570,
+       "h": 1215
+      },
+      "intent": "Vijay is told, Shekhar gives a new date, Vinayak hears the reason"
+     }
+    ]
+   }
+  },
+  {
+   "start": 34.914,
+   "end": 41.381,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-paused",
+     "text": "थांबलेलं, उशीर नाही",
+     "x": 110,
+     "y": 230,
+     "size": 92,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "tag-a",
+     "path": "art/tag_amber.png",
+     "x": 110,
+     "y": 500,
+     "w": 600,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 110,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 6.466,
+       "x": 110,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Paused, with the reason recorded"
+     },
+     "from": 0.7
+    },
+    {
+     "type": "image",
+     "id": "pause",
+     "path": "art/pause.png",
+     "x": 160,
+     "y": 540,
+     "w": 110,
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 160,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 6.466,
+       "x": 160,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Paused"
+     },
+     "from": 1.0
+    },
+    {
+     "type": "text",
+     "id": "tag-a-t",
+     "text": "थांबलेलं — कारणासह",
+     "x": 290,
+     "y": 560,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 400,
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 290,
+       "y": 560,
+       "alpha": 1
+      },
+      {
+       "t": 6.466,
+       "x": 290,
+       "y": 554,
+       "alpha": 1
+      }
+     ],
+     "from": 1.0
+    },
+    {
+     "type": "image",
+     "id": "tag-r",
+     "path": "art/tag_red.png",
+     "x": 110,
+     "y": 800,
+     "w": 600,
+     "keys": [
+      {
+       "t": 3.32,
+       "x": 110,
+       "y": 800,
+       "alpha": 1
+      },
+      {
+       "t": 6.466,
+       "x": 110,
+       "y": 794,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "It is not shown as late"
+     },
+     "from": 3.32
+    },
+    {
+     "type": "text",
+     "id": "tag-r-t",
+     "text": "उशीर",
+     "x": 300,
+     "y": 860,
+     "size": 60,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 3.32,
+       "x": 300,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 6.466,
+       "x": 300,
+       "y": 854,
+       "alpha": 1
+      }
+     ],
+     "from": 3.32
+    },
+    {
+     "type": "image",
+     "id": "x",
+     "path": "art/cross.png",
+     "x": 560,
+     "y": 830,
+     "w": 120,
+     "keys": [
+      {
+       "t": 4.02,
+       "x": 560,
+       "y": 830,
+       "alpha": 1
+      },
+      {
+       "t": 6.466,
+       "x": 560,
+       "y": 824,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Not late"
+     },
+     "from": 4.02
+    },
+    {
+     "type": "image",
+     "id": "rohit-point2",
+     "path": "art/rohit_point.png",
+     "x": 760,
+     "y": 940,
+     "w": 340,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 764,
+       "y": 940
+      },
+      {
+       "t": 1.0,
+       "x": 756,
+       "y": 940
+      },
+      {
+       "t": 2.0,
+       "x": 764,
+       "y": 940
+      },
+      {
+       "t": 3.0,
+       "x": 756,
+       "y": 940
+      },
+      {
+       "t": 4.0,
+       "x": 764,
+       "y": 940
+      },
+      {
+       "t": 5.0,
+       "x": 756,
+       "y": 940
+      },
+      {
+       "t": 6.0,
+       "x": 764,
+       "y": 940
+      },
+      {
+       "t": 6.466,
+       "x": 760,
+       "y": 940
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Rohit records the pause and its reason"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Two tags: 'paused, with reason' on top, and 'late' crossed out below; Rohit at the lower right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-paused"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "tags",
+      "role": "information",
+      "layer_ids": [
+       "tag-a",
+       "pause",
+       "tag-a-t",
+       "tag-r",
+       "tag-r-t",
+       "x"
+      ],
+      "region": {
+       "x": 100,
+       "y": 480,
+       "w": 640,
+       "h": 540
+      },
+      "intent": "Paused for a reason is recorded as paused, never as late"
+     },
+     {
+      "id": "rohit",
+      "role": "actor",
+      "layer_ids": [
+       "rohit-point2"
+      ],
+      "region": {
+       "x": 740,
+       "y": 930,
+       "w": 380,
+       "h": 735
+      },
+      "intent": "Rohit pointing at the tags"
+     }
+    ]
+   }
+  },
+  {
+   "start": 41.381,
+   "end": 49.417,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-truth",
+     "text": "रोहितला उमगलेलं",
+     "x": 110,
+     "y": 230,
+     "size": 96,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "summary",
+     "path": "art/card_summary.png",
+     "x": 90,
+     "y": 470,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 90,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 8.036,
+       "x": 90,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "What matters in his office"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "tr-1",
+     "text": "कोण किती व्यस्त — नाही",
+     "x": 140,
+     "y": 600,
+     "size": 50,
+     "bold": true,
+     "color": "#8c8273",
+     "w": 560,
+     "keys": [
+      {
+       "t": 0.75,
+       "x": 140,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 8.036,
+       "x": 140,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "from": 0.75
+    },
+    {
+     "type": "text",
+     "id": "tr-2",
+     "text": "काय पूर्ण झालं",
+     "x": 140,
+     "y": 760,
+     "size": 62,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 560,
+     "keys": [
+      {
+       "t": 2.9,
+       "x": 140,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 8.036,
+       "x": 140,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "from": 2.9
+    },
+    {
+     "type": "text",
+     "id": "tr-3",
+     "text": "काय कुठे थांबलं",
+     "x": 140,
+     "y": 920,
+     "size": 62,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 560,
+     "keys": [
+      {
+       "t": 4.89,
+       "x": 140,
+       "y": 920,
+       "alpha": 1
+      },
+      {
+       "t": 8.036,
+       "x": 140,
+       "y": 914,
+       "alpha": 1
+      }
+     ],
+     "from": 4.89
+    },
+    {
+     "type": "image",
+     "id": "rohit-smile",
+     "path": "art/rohit_smile.png",
+     "x": 750,
+     "y": 920,
+     "w": 370,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 1.2,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 2.4,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 3.6,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 4.8,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 6.0,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 7.2,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 8.036,
+       "x": 750,
+       "y": 920
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Rohit, calm with a clear picture"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The summary card on the left, written line by line; Rohit on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-truth"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "truth",
+      "role": "information",
+      "layer_ids": [
+       "summary",
+       "tr-1",
+       "tr-2",
+       "tr-3"
+      ],
+      "region": {
+       "x": 90,
+       "y": 460,
+       "w": 660,
+       "h": 790
+      },
+      "intent": "Not who is busy, but what is done and what is stuck where"
+     },
+     {
+      "id": "smile",
+      "role": "actor",
+      "layer_ids": [
+       "rohit-smile"
+      ],
+      "region": {
+       "x": 740,
+       "y": 910,
+       "w": 380,
+       "h": 755
+      },
+      "intent": "Rohit stands calmly beside his summary"
+     }
+    ]
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.6,
+   "kind": "jingle",
+   "gain": 0.035
+  },
+  {
+   "time": 1.1,
+   "kind": "jingle",
+   "gain": 0.035
+  },
+  {
+   "time": 1.6,
+   "kind": "jingle",
+   "gain": 0.035
+  },
+  {
+   "time": 2.1,
+   "kind": "jingle",
+   "gain": 0.035
+  },
+  {
+   "time": 14.51,
+   "kind": "tap",
+   "gain": 0.05
+  },
+  {
+   "time": 27.98,
+   "kind": "tap",
+   "gain": 0.04
+  },
+  {
+   "time": 38.53,
+   "kind": "paper",
+   "gain": 0.05
+  },
+  {
+   "time": 43.88,
+   "kind": "chime",
+   "gain": 0.04
+  }
+ ],
+ "ambience": [
+  {
+   "path": "amb_office.wav",
+   "start": 0,
+   "end": 49.417,
+   "gain": 0.045,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music.wav",
+  "gain": 0.08
+ },
+ "portrait": {
+  "safe_area": {
+   "left": 0.06,
+   "right": 0.12,
+   "top": 0.08,
+   "bottom": 0.18
+  }
+ },
+ "reference_review": {
+  "author_id": "claude-code",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "Claude Code cloud container, CPU only, no image-generation tool",
+   "limitations": [
+    "Artwork drawn with a Python ink kit (b2ink.py), not an image model",
+    "Marathi narration from free edge-tts voices (marathi-voice skill); captions aligned per line, split at measured pauses",
+    "Music and ambience synthesised locally (original, no licence needed)"
+   ]
+  }
+ }
+}

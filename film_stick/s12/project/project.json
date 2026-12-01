@@ -1,0 +1,2633 @@
+{
+ "version": 1,
+ "style": "B2",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "font": "fonts/Kalam-Bold.ttf",
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0.3
+ },
+ "captions": [
+  {
+   "start": 0.15,
+   "end": 1.96,
+   "text": "सकाळची शिट्टी वाजते."
+  },
+  {
+   "start": 1.96,
+   "end": 3.18,
+   "text": "सागरसाठी"
+  },
+  {
+   "start": 3.18,
+   "end": 4.48,
+   "text": "प्रत्येक साइट,"
+  },
+  {
+   "start": 4.48,
+   "end": 6.174,
+   "text": "एक वेगळी जबाबदारी."
+  },
+  {
+   "start": 6.474,
+   "end": 7.734,
+   "text": "आता फोनवर आजचं"
+  },
+  {
+   "start": 7.734,
+   "end": 9.334,
+   "text": "पुढचं काम दिसतं."
+  },
+  {
+   "start": 9.334,
+   "end": 10.914,
+   "text": "साइटवर पोहोचताच तो"
+  },
+  {
+   "start": 10.914,
+   "end": 12.978,
+   "text": "उपस्थिती नोंदवतो."
+  },
+  {
+   "start": 13.278,
+   "end": 15.548,
+   "text": "काम सुरू करण्यापूर्वी"
+  },
+  {
+   "start": 15.548,
+   "end": 16.258,
+   "text": "हेल्मेट,"
+  },
+  {
+   "start": 16.258,
+   "end": 17.148,
+   "text": "पट्टा,"
+  },
+  {
+   "start": 17.148,
+   "end": 17.888,
+   "text": "अडथळे,"
+  },
+  {
+   "start": 17.888,
+   "end": 18.558,
+   "text": "मचान,"
+  },
+  {
+   "start": 18.558,
+   "end": 19.348,
+   "text": "सगळं तपासतो."
+  },
+  {
+   "start": 19.348,
+   "end": 20.698,
+   "text": "फोटो घेतो."
+  },
+  {
+   "start": 21.098,
+   "end": 23.728,
+   "text": "दरवाजाची सुरक्षा तपासणी दुसऱ्या"
+  },
+  {
+   "start": 23.728,
+   "end": 24.728,
+   "text": "तंत्रज्ञाला"
+  },
+  {
+   "start": 24.728,
+   "end": 26.088,
+   "text": "दाखवावी लागते."
+  },
+  {
+   "start": 26.088,
+   "end": 27.818,
+   "text": "सागरला ते जास्तीचं"
+  },
+  {
+   "start": 27.818,
+   "end": 28.705,
+   "text": "काम वाटतं."
+  },
+  {
+   "start": 29.005,
+   "end": 30.065,
+   "text": "फोटोत इथे एक"
+  },
+  {
+   "start": 30.065,
+   "end": 31.395,
+   "text": "छोटी चूक दिसते."
+  },
+  {
+   "start": 31.395,
+   "end": 33.416,
+   "text": "आत्ताच दुरुस्त करू."
+  },
+  {
+   "start": 33.766,
+   "end": 35.196,
+   "text": "दुसऱ्याची नजर म्हणजे"
+  },
+  {
+   "start": 35.196,
+   "end": 36.446,
+   "text": "अविश्वास नाही."
+  },
+  {
+   "start": 36.446,
+   "end": 37.876,
+   "text": "ती सुरक्षिततेची"
+  },
+  {
+   "start": 37.876,
+   "end": 39.355,
+   "text": "दुसरी संधी आहे."
+  },
+  {
+   "start": 39.755,
+   "end": 40.785,
+   "text": "पाऊस आला,"
+  },
+  {
+   "start": 40.785,
+   "end": 42.565,
+   "text": "किंवा माल कमी आला,"
+  },
+  {
+   "start": 42.565,
+   "end": 43.845,
+   "text": "तर तो कारणासह"
+  },
+  {
+   "start": 43.845,
+   "end": 45.065,
+   "text": "काम थांबवतो."
+  },
+  {
+   "start": 45.065,
+   "end": 45.505,
+   "text": "त्याचा दोष"
+  },
+  {
+   "start": 45.505,
+   "end": 47.809,
+   "text": "त्याच्यावर येत नाही."
+  },
+  {
+   "start": 48.259,
+   "end": 49.779,
+   "text": "मला स्पष्ट पायऱ्या,"
+  },
+  {
+   "start": 49.779,
+   "end": 50.759,
+   "text": "सुरक्षितता,"
+  },
+  {
+   "start": 50.759,
+   "end": 51.879,
+   "text": "आणि माझ्या मेहनतीचा"
+  },
+  {
+   "start": 51.879,
+   "end": 52.991,
+   "text": "हिशेब द्या."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 6.224,
+   "layers": [
+    {
+     "type": "image",
+     "id": "site",
+     "path": "art/site_room.png",
+     "x": 0,
+     "y": 420,
+     "w": 1280
+    },
+    {
+     "type": "text",
+     "id": "h-whistle",
+     "text": "सकाळची शिट्टी",
+     "x": 110,
+     "y": 230,
+     "size": 104,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "text",
+     "id": "h-whistle-sub",
+     "text": "सह्याद्री निवास",
+     "x": 115,
+     "y": 380,
+     "size": 60,
+     "bold": false,
+     "color": "#7a4b2a",
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 115,
+       "y": 380,
+       "alpha": 1
+      }
+     ],
+     "from": 1.0
+    },
+    {
+     "type": "image",
+     "id": "whistle",
+     "path": "art/whistle.png",
+     "x": 150,
+     "y": 560,
+     "w": 230,
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 150,
+       "y": 560,
+       "alpha": 1
+      },
+      {
+       "t": 0.7,
+       "x": 156,
+       "y": 556
+      },
+      {
+       "t": 1.0,
+       "x": 150,
+       "y": 560
+      },
+      {
+       "t": 1.3,
+       "x": 156,
+       "y": 556
+      },
+      {
+       "t": 1.6,
+       "x": 150,
+       "y": 560,
+       "alpha": 1
+      },
+      {
+       "t": 6.224,
+       "x": 150,
+       "y": 560,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The site whistle blows: the working day begins"
+     },
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "sagar-walk",
+     "path": "art/sagar_walk.png",
+     "x": 760,
+     "y": 960,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 760,
+       "y": 960
+      },
+      {
+       "t": 4.357,
+       "x": 600,
+       "y": 960
+      },
+      {
+       "t": 6.224,
+       "x": 592,
+       "y": 960
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar walks onto the site with his tool bag"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The site at morning; the whistle sounds at the top left and Sagar walks in from the right.",
+    "background_ids": [
+     "site"
+    ],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-whistle",
+       "h-whistle-sub"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "whistle",
+      "role": "information",
+      "layer_ids": [
+       "whistle"
+      ],
+      "region": {
+       "x": 140,
+       "y": 540,
+       "w": 260,
+       "h": 230
+      },
+      "intent": "The whistle that starts the day"
+     },
+     {
+      "id": "arrive",
+      "role": "actor",
+      "layer_ids": [
+       "sagar-walk"
+      ],
+      "region": {
+       "x": 580,
+       "y": 940,
+       "w": 540,
+       "h": 725
+      },
+      "intent": "Sagar's walk onto the site"
+     }
+    ]
+   }
+  },
+  {
+   "start": 6.224,
+   "end": 13.028,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-task",
+     "text": "आजचं काम",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "phone",
+     "path": "art/phone_task.png",
+     "x": 120,
+     "y": 440,
+     "w": 440,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 120,
+       "y": 440,
+       "alpha": 1
+      },
+      {
+       "t": 6.804,
+       "x": 120,
+       "y": 434,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Today's work on Sagar's phone"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "ph-title",
+     "text": "आजचं काम",
+     "x": 170,
+     "y": 490,
+     "size": 44,
+     "bold": true,
+     "color": "#ffffff",
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 170,
+       "y": 490,
+       "alpha": 1
+      },
+      {
+       "t": 6.804,
+       "x": 170,
+       "y": 484,
+       "alpha": 1
+      }
+     ],
+     "from": 0.8
+    },
+    {
+     "type": "text",
+     "id": "step-prev",
+     "text": "कालची पायरी — पूर्ण",
+     "x": 180,
+     "y": 640,
+     "size": 40,
+     "bold": true,
+     "color": "#8c8273",
+     "w": 340,
+     "keys": [
+      {
+       "t": 1.2,
+       "x": 180,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 6.804,
+       "x": 180,
+       "y": 634,
+       "alpha": 1
+      }
+     ],
+     "from": 1.2
+    },
+    {
+     "type": "text",
+     "id": "step-now",
+     "text": "आजची पायरी",
+     "x": 190,
+     "y": 790,
+     "size": 50,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 330,
+     "keys": [
+      {
+       "t": 1.91,
+       "x": 190,
+       "y": 790,
+       "alpha": 1
+      },
+      {
+       "t": 6.804,
+       "x": 190,
+       "y": 784,
+       "alpha": 1
+      }
+     ],
+     "from": 1.91
+    },
+    {
+     "type": "image",
+     "id": "pin",
+     "path": "art/pin.png",
+     "x": 680,
+     "y": 500,
+     "w": 120,
+     "keys": [
+      {
+       "t": 3.51,
+       "x": 680,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 6.804,
+       "x": 680,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "He is at the site"
+     },
+     "from": 3.51
+    },
+    {
+     "type": "text",
+     "id": "att-t",
+     "text": "उपस्थिती",
+     "x": 820,
+     "y": 540,
+     "size": 52,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 3.81,
+       "x": 820,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 6.804,
+       "x": 820,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "from": 3.81
+    },
+    {
+     "type": "image",
+     "id": "att-tick",
+     "path": "art/tick.png",
+     "x": 1010,
+     "y": 520,
+     "w": 80,
+     "keys": [
+      {
+       "t": 5.09,
+       "x": 1010,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 6.804,
+       "x": 1010,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Attendance recorded"
+     },
+     "from": 5.09
+    },
+    {
+     "type": "image",
+     "id": "sagar-phone",
+     "path": "art/sagar_phone.png",
+     "x": 700,
+     "y": 900,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 0.8,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 1.6,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 2.4,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 3.2,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 4.0,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 4.8,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 5.6,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 6.4,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 6.804,
+       "x": 700,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar checks today's step on his phone"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The task screen on the left shows yesterday done and today's step; attendance is marked at the top right; Sagar below it.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-task"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "screen",
+      "role": "information",
+      "layer_ids": [
+       "phone",
+       "ph-title",
+       "step-prev",
+       "step-now"
+      ],
+      "region": {
+       "x": 100,
+       "y": 420,
+       "w": 500,
+       "h": 1000
+      },
+      "intent": "Yesterday's step and today's step"
+     },
+     {
+      "id": "attend",
+      "role": "information",
+      "layer_ids": [
+       "pin",
+       "att-t",
+       "att-tick"
+      ],
+      "region": {
+       "x": 660,
+       "y": 480,
+       "w": 460,
+       "h": 220
+      },
+      "intent": "Attendance on arrival at the site"
+     },
+     {
+      "id": "reader",
+      "role": "actor",
+      "layer_ids": [
+       "sagar-phone"
+      ],
+      "region": {
+       "x": 680,
+       "y": 890,
+       "w": 440,
+       "h": 775
+      },
+      "intent": "Sagar reading his phone"
+     }
+    ]
+   }
+  },
+  {
+   "start": 13.028,
+   "end": 20.848,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-safe",
+     "text": "आधी सुरक्षा",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "g0",
+     "path": "art/g_helmet.png",
+     "x": 110,
+     "y": 470,
+     "w": 200,
+     "keys": [
+      {
+       "t": 2.92,
+       "x": 110,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 110,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "हेल्मेट checked"
+     },
+     "from": 2.92
+    },
+    {
+     "type": "text",
+     "id": "g0-t",
+     "text": "हेल्मेट",
+     "x": 130,
+     "y": 690,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 2.92,
+       "x": 130,
+       "y": 690,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 130,
+       "y": 684,
+       "alpha": 1
+      }
+     ],
+     "from": 2.92
+    },
+    {
+     "type": "image",
+     "id": "g0-ok",
+     "path": "art/tick.png",
+     "x": 300,
+     "y": 660,
+     "w": 70,
+     "keys": [
+      {
+       "t": 3.42,
+       "x": 300,
+       "y": 660,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 300,
+       "y": 654,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "हेल्मेट: OK"
+     },
+     "from": 3.42
+    },
+    {
+     "type": "image",
+     "id": "g1",
+     "path": "art/g_harness.png",
+     "x": 430,
+     "y": 470,
+     "w": 200,
+     "keys": [
+      {
+       "t": 3.82,
+       "x": 430,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 430,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "पट्टा checked"
+     },
+     "from": 3.82
+    },
+    {
+     "type": "text",
+     "id": "g1-t",
+     "text": "पट्टा",
+     "x": 450,
+     "y": 690,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 3.82,
+       "x": 450,
+       "y": 690,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 450,
+       "y": 684,
+       "alpha": 1
+      }
+     ],
+     "from": 3.82
+    },
+    {
+     "type": "image",
+     "id": "g1-ok",
+     "path": "art/tick.png",
+     "x": 620,
+     "y": 660,
+     "w": 70,
+     "keys": [
+      {
+       "t": 4.32,
+       "x": 620,
+       "y": 660,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 620,
+       "y": 654,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "पट्टा: OK"
+     },
+     "from": 4.32
+    },
+    {
+     "type": "image",
+     "id": "g2",
+     "path": "art/g_barricade.png",
+     "x": 110,
+     "y": 800,
+     "w": 200,
+     "keys": [
+      {
+       "t": 4.72,
+       "x": 110,
+       "y": 800,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 110,
+       "y": 794,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "अडथळे checked"
+     },
+     "from": 4.72
+    },
+    {
+     "type": "text",
+     "id": "g2-t",
+     "text": "अडथळे",
+     "x": 130,
+     "y": 1020,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 4.72,
+       "x": 130,
+       "y": 1020,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 130,
+       "y": 1014,
+       "alpha": 1
+      }
+     ],
+     "from": 4.72
+    },
+    {
+     "type": "image",
+     "id": "g2-ok",
+     "path": "art/tick.png",
+     "x": 300,
+     "y": 990,
+     "w": 70,
+     "keys": [
+      {
+       "t": 5.22,
+       "x": 300,
+       "y": 990,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 300,
+       "y": 984,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "अडथळे: OK"
+     },
+     "from": 5.22
+    },
+    {
+     "type": "image",
+     "id": "g3",
+     "path": "art/g_scaffold.png",
+     "x": 430,
+     "y": 800,
+     "w": 200,
+     "keys": [
+      {
+       "t": 5.62,
+       "x": 430,
+       "y": 800,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 430,
+       "y": 794,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "मचान checked"
+     },
+     "from": 5.62
+    },
+    {
+     "type": "text",
+     "id": "g3-t",
+     "text": "मचान",
+     "x": 450,
+     "y": 1020,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 5.62,
+       "x": 450,
+       "y": 1020,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 450,
+       "y": 1014,
+       "alpha": 1
+      }
+     ],
+     "from": 5.62
+    },
+    {
+     "type": "image",
+     "id": "g3-ok",
+     "path": "art/tick.png",
+     "x": 620,
+     "y": 990,
+     "w": 70,
+     "keys": [
+      {
+       "t": 6.12,
+       "x": 620,
+       "y": 990,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 620,
+       "y": 984,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "मचान: OK"
+     },
+     "from": 6.12
+    },
+    {
+     "type": "image",
+     "id": "camera",
+     "path": "art/camera.png",
+     "x": 790,
+     "y": 520,
+     "w": 230,
+     "keys": [
+      {
+       "t": 6.52,
+       "x": 790,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 7.819,
+       "x": 790,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A photo for the day's safety record"
+     },
+     "from": 6.52
+    },
+    {
+     "type": "image",
+     "id": "sagar-photo",
+     "path": "art/sagar_photo.png",
+     "x": 720,
+     "y": 980,
+     "w": 360,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 724,
+       "y": 980
+      },
+      {
+       "t": 1.0,
+       "x": 716,
+       "y": 980
+      },
+      {
+       "t": 2.0,
+       "x": 724,
+       "y": 980
+      },
+      {
+       "t": 3.0,
+       "x": 716,
+       "y": 980
+      },
+      {
+       "t": 4.0,
+       "x": 724,
+       "y": 980
+      },
+      {
+       "t": 5.0,
+       "x": 716,
+       "y": 980
+      },
+      {
+       "t": 6.0,
+       "x": 724,
+       "y": 980
+      },
+      {
+       "t": 7.0,
+       "x": 716,
+       "y": 980
+      },
+      {
+       "t": 7.819,
+       "x": 720,
+       "y": 980
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar checks each item and takes the photo"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Four safety items ticked one by one on the left; the camera and Sagar on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-safe"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "gear",
+      "role": "information",
+      "layer_ids": [
+       "g0",
+       "g0-t",
+       "g0-ok",
+       "g1",
+       "g1-t",
+       "g1-ok",
+       "g2",
+       "g2-t",
+       "g2-ok",
+       "g3",
+       "g3-t",
+       "g3-ok"
+      ],
+      "region": {
+       "x": 100,
+       "y": 450,
+       "w": 600,
+       "h": 650
+      },
+      "intent": "Helmet, harness, barricades and scaffold, each ticked"
+     },
+     {
+      "id": "photo",
+      "role": "information",
+      "layer_ids": [
+       "camera"
+      ],
+      "region": {
+       "x": 770,
+       "y": 500,
+       "w": 350,
+       "h": 260
+      },
+      "intent": "The safety photo"
+     },
+     {
+      "id": "sagar",
+      "role": "actor",
+      "layer_ids": [
+       "sagar-photo"
+      ],
+      "region": {
+       "x": 700,
+       "y": 970,
+       "w": 420,
+       "h": 695
+      },
+      "intent": "Sagar taking the photo"
+     }
+    ]
+   }
+  },
+  {
+   "start": 20.848,
+   "end": 28.705,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-second",
+     "text": "दुसरी नजर",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "door",
+     "path": "art/phone_door.png",
+     "x": 500,
+     "y": 460,
+     "w": 230,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 500,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 7.856,
+       "x": 500,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "His photo of the lift door's safety check"
+     },
+     "from": 0.7
+    },
+    {
+     "type": "image",
+     "id": "think",
+     "path": "art/thought.png",
+     "x": 90,
+     "y": 470,
+     "w": 380,
+     "keys": [
+      {
+       "t": 5.64,
+       "x": 90,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.856,
+       "x": 90,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Sagar thinks it is extra work"
+     },
+     "from": 5.64
+    },
+    {
+     "type": "text",
+     "id": "think-t",
+     "text": "जास्तीचं काम…",
+     "x": 125,
+     "y": 540,
+     "size": 46,
+     "bold": true,
+     "color": "#8c8273",
+     "keys": [
+      {
+       "t": 5.64,
+       "x": 125,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 7.856,
+       "x": 125,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "from": 5.64
+    },
+    {
+     "type": "image",
+     "id": "sagar-show",
+     "path": "art/sagar_show.png",
+     "x": 100,
+     "y": 900,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 100,
+       "y": 903
+      },
+      {
+       "t": 1.1,
+       "x": 100,
+       "y": 897
+      },
+      {
+       "t": 2.2,
+       "x": 100,
+       "y": 903
+      },
+      {
+       "t": 3.3,
+       "x": 100,
+       "y": 897
+      },
+      {
+       "t": 4.4,
+       "x": 100,
+       "y": 903
+      },
+      {
+       "t": 5.5,
+       "x": 100,
+       "y": 897
+      },
+      {
+       "t": 6.6,
+       "x": 100,
+       "y": 903
+      },
+      {
+       "t": 7.7,
+       "x": 100,
+       "y": 897
+      },
+      {
+       "t": 7.856,
+       "x": 100,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar shows the photo, a little reluctantly"
+     }
+    },
+    {
+     "type": "image",
+     "id": "tech2-look",
+     "path": "art/tech2_look.png",
+     "x": 700,
+     "y": 900,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 0.9,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 1.8,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 2.7,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 3.6,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 4.5,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 5.4,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 6.3,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 7.2,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 7.856,
+       "x": 700,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "A second technician looks at it"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Sagar on the left holds out the door photo to a second technician on the right; his thought bubble says it is extra work.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-second"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "photo",
+      "role": "information",
+      "layer_ids": [
+       "door",
+       "think",
+       "think-t"
+      ],
+      "region": {
+       "x": 80,
+       "y": 450,
+       "w": 700,
+       "h": 440
+      },
+      "intent": "The door photo and Sagar's thought"
+     },
+     {
+      "id": "pair",
+      "role": "actor",
+      "layer_ids": [
+       "sagar-show",
+       "tech2-look"
+      ],
+      "region": {
+       "x": 100,
+       "y": 890,
+       "w": 1020,
+       "h": 775
+      },
+      "intent": "Sagar showing the photo to the second technician"
+     }
+    ]
+   }
+  },
+  {
+   "start": 28.705,
+   "end": 33.466,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-error",
+     "text": "छोटी चूक",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "door2",
+     "path": "art/phone_door.png",
+     "x": 380,
+     "y": 440,
+     "w": 300,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 380,
+       "y": 442
+      },
+      {
+       "t": 1.4,
+       "x": 380,
+       "y": 438
+      },
+      {
+       "t": 2.8,
+       "x": 380,
+       "y": 442
+      },
+      {
+       "t": 4.2,
+       "x": 380,
+       "y": 438
+      },
+      {
+       "t": 4.761,
+       "x": 380,
+       "y": 440
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The door photo, enlarged"
+     }
+    },
+    {
+     "type": "image",
+     "id": "ring",
+     "path": "art/ring.png",
+     "x": 560,
+     "y": 610,
+     "w": 140,
+     "keys": [
+      {
+       "t": 1.76,
+       "x": 560,
+       "y": 610,
+       "alpha": 1
+      },
+      {
+       "t": 4.761,
+       "x": 560,
+       "y": 604,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The small mistake by the door lock"
+     },
+     "from": 1.76
+    },
+    {
+     "type": "text",
+     "id": "fix-t",
+     "text": "आत्ताच दुरुस्त",
+     "x": 380,
+     "y": 1000,
+     "size": 60,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 3.09,
+       "x": 380,
+       "y": 1000,
+       "alpha": 1
+      },
+      {
+       "t": 4.761,
+       "x": 380,
+       "y": 994,
+       "alpha": 1
+      }
+     ],
+     "from": 3.09
+    },
+    {
+     "type": "image",
+     "id": "tech2-point",
+     "path": "art/tech2_point.png",
+     "x": 730,
+     "y": 960,
+     "w": 360,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 735,
+       "y": 960
+      },
+      {
+       "t": 0.9,
+       "x": 725,
+       "y": 960
+      },
+      {
+       "t": 1.8,
+       "x": 735,
+       "y": 960
+      },
+      {
+       "t": 2.7,
+       "x": 725,
+       "y": 960
+      },
+      {
+       "t": 3.6,
+       "x": 735,
+       "y": 960
+      },
+      {
+       "t": 4.5,
+       "x": 725,
+       "y": 960
+      },
+      {
+       "t": 4.761,
+       "x": 730,
+       "y": 960
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The second technician points out the mistake"
+     }
+    },
+    {
+     "type": "image",
+     "id": "sagar-look",
+     "path": "art/sagar_smile.png",
+     "x": 110,
+     "y": 1000,
+     "w": 340,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 110,
+       "y": 1003
+      },
+      {
+       "t": 0.9,
+       "x": 110,
+       "y": 997
+      },
+      {
+       "t": 1.8,
+       "x": 110,
+       "y": 1003
+      },
+      {
+       "t": 2.7,
+       "x": 110,
+       "y": 997
+      },
+      {
+       "t": 3.6,
+       "x": 110,
+       "y": 1003
+      },
+      {
+       "t": 4.5,
+       "x": 110,
+       "y": 997
+      },
+      {
+       "t": 4.761,
+       "x": 110,
+       "y": 1000
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar sees it too"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The enlarged door photo with the mistake circled; the second technician points at it; Sagar on the left.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-error"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "photo",
+      "role": "information",
+      "layer_ids": [
+       "door2",
+       "ring",
+       "fix-t"
+      ],
+      "region": {
+       "x": 370,
+       "y": 420,
+       "w": 380,
+       "h": 680
+      },
+      "intent": "The circled mistake and 'fix it now'"
+     },
+     {
+      "id": "people",
+      "role": "actor",
+      "layer_ids": [
+       "tech2-point",
+       "sagar-look"
+      ],
+      "region": {
+       "x": 100,
+       "y": 950,
+       "w": 1020,
+       "h": 715
+      },
+      "intent": "The two technicians at the photo"
+     }
+    ]
+   }
+  },
+  {
+   "start": 33.466,
+   "end": 39.455,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-learn",
+     "text": "सागरला समजतं",
+     "x": 110,
+     "y": 230,
+     "size": 100,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "card",
+     "path": "art/card_wide.png",
+     "x": 180,
+     "y": 460,
+     "w": 880,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 180,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 5.988,
+       "x": 180,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "What a second look really is"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "l1",
+     "text": "दुसऱ्याची नजर",
+     "x": 230,
+     "y": 500,
+     "size": 56,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 230,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 5.988,
+       "x": 230,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "from": 0.7
+    },
+    {
+     "type": "text",
+     "id": "l2",
+     "text": "अविश्वास नाही",
+     "x": 600,
+     "y": 500,
+     "size": 52,
+     "bold": true,
+     "color": "#8c8273",
+     "keys": [
+      {
+       "t": 2.13,
+       "x": 600,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 5.988,
+       "x": 600,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "from": 2.13
+    },
+    {
+     "type": "text",
+     "id": "l3",
+     "text": "सुरक्षिततेची दुसरी संधी",
+     "x": 230,
+     "y": 640,
+     "size": 64,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 780,
+     "keys": [
+      {
+       "t": 3.38,
+       "x": 230,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 5.988,
+       "x": 230,
+       "y": 634,
+       "alpha": 1
+      }
+     ],
+     "from": 3.38
+    },
+    {
+     "type": "image",
+     "id": "sagar-smile",
+     "path": "art/sagar_smile.png",
+     "x": 110,
+     "y": 900,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 114,
+       "y": 900
+      },
+      {
+       "t": 1.1,
+       "x": 106,
+       "y": 900
+      },
+      {
+       "t": 2.2,
+       "x": 114,
+       "y": 900
+      },
+      {
+       "t": 3.3,
+       "x": 106,
+       "y": 900
+      },
+      {
+       "t": 4.4,
+       "x": 114,
+       "y": 900
+      },
+      {
+       "t": 5.5,
+       "x": 106,
+       "y": 900
+      },
+      {
+       "t": 5.988,
+       "x": 110,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar smiles: he gets it"
+     }
+    },
+    {
+     "type": "image",
+     "id": "tech2-smile",
+     "path": "art/tech2_smile.png",
+     "x": 700,
+     "y": 900,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 0.9,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 1.8,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 2.7,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 3.6,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 4.5,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 5.4,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 5.988,
+       "x": 700,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "The second technician smiles back"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Both technicians smiling below a card that fills with Sagar's realisation.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-learn"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "words",
+      "role": "information",
+      "layer_ids": [
+       "card",
+       "l1",
+       "l2",
+       "l3"
+      ],
+      "region": {
+       "x": 170,
+       "y": 440,
+       "w": 950,
+       "h": 420
+      },
+      "intent": "A second look is a second chance at safety, not distrust"
+     },
+     {
+      "id": "pair",
+      "role": "actor",
+      "layer_ids": [
+       "sagar-smile",
+       "tech2-smile"
+      ],
+      "region": {
+       "x": 100,
+       "y": 890,
+       "w": 1020,
+       "h": 775
+      },
+      "intent": "Sagar and the second technician, both smiling"
+     }
+    ]
+   }
+  },
+  {
+   "start": 39.455,
+   "end": 47.909,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-stop",
+     "text": "कारणासह थांबा",
+     "x": 110,
+     "y": 230,
+     "size": 104,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "rain",
+     "path": "art/rain.png",
+     "x": 100,
+     "y": 470,
+     "w": 300,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 100,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 100,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Rain"
+     },
+     "from": 0.7
+    },
+    {
+     "type": "image",
+     "id": "short",
+     "path": "art/crate_short.png",
+     "x": 430,
+     "y": 500,
+     "w": 280,
+     "keys": [
+      {
+       "t": 1.73,
+       "x": 430,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 430,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A delivery short of a part"
+     },
+     "from": 1.73
+    },
+    {
+     "type": "image",
+     "id": "stamp",
+     "path": "art/stamp_ring.png",
+     "x": 790,
+     "y": 470,
+     "w": 230,
+     "keys": [
+      {
+       "t": 4.31,
+       "x": 790,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 790,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The stop request is approved"
+     },
+     "from": 4.31
+    },
+    {
+     "type": "text",
+     "id": "stamp-t",
+     "text": "मंजूर",
+     "x": 845,
+     "y": 555,
+     "size": 54,
+     "bold": true,
+     "color": "#5f7a3a",
+     "keys": [
+      {
+       "t": 4.31,
+       "x": 845,
+       "y": 555,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 845,
+       "y": 549,
+       "alpha": 1
+      }
+     ],
+     "from": 4.31
+    },
+    {
+     "type": "text",
+     "id": "req-t",
+     "text": "थांबण्याची विनंती — कारणासह",
+     "x": 110,
+     "y": 820,
+     "size": 52,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 900,
+     "keys": [
+      {
+       "t": 3.51,
+       "x": 110,
+       "y": 820,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 110,
+       "y": 814,
+       "alpha": 1
+      }
+     ],
+     "from": 3.51
+    },
+    {
+     "type": "text",
+     "id": "blame-t",
+     "text": "दोष त्याच्यावर नाही",
+     "x": 110,
+     "y": 950,
+     "size": 60,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 900,
+     "keys": [
+      {
+       "t": 6.01,
+       "x": 110,
+       "y": 950,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 110,
+       "y": 944,
+       "alpha": 1
+      }
+     ],
+     "from": 6.01
+    },
+    {
+     "type": "image",
+     "id": "sagar-stop",
+     "path": "art/sagar_stop.png",
+     "x": 700,
+     "y": 1020,
+     "w": 360,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 704,
+       "y": 1020
+      },
+      {
+       "t": 1.0,
+       "x": 696,
+       "y": 1020
+      },
+      {
+       "t": 2.0,
+       "x": 704,
+       "y": 1020
+      },
+      {
+       "t": 3.0,
+       "x": 696,
+       "y": 1020
+      },
+      {
+       "t": 4.0,
+       "x": 704,
+       "y": 1020
+      },
+      {
+       "t": 5.0,
+       "x": 696,
+       "y": 1020
+      },
+      {
+       "t": 6.0,
+       "x": 704,
+       "y": 1020
+      },
+      {
+       "t": 7.0,
+       "x": 696,
+       "y": 1020
+      },
+      {
+       "t": 8.0,
+       "x": 704,
+       "y": 1020
+      },
+      {
+       "t": 8.454,
+       "x": 700,
+       "y": 1020
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar raises his hand to stop work, with the reason recorded"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Rain and a short crate at the top, the approved stop request beside them; the two lines below; Sagar at the lower right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-stop"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "reasons",
+      "role": "information",
+      "layer_ids": [
+       "rain",
+       "short",
+       "stamp",
+       "stamp-t",
+       "req-t",
+       "blame-t"
+      ],
+      "region": {
+       "x": 90,
+       "y": 450,
+       "w": 1030,
+       "h": 590
+      },
+      "intent": "Why work stops, that it is approved, and that he is not blamed"
+     },
+     {
+      "id": "sagar",
+      "role": "actor",
+      "layer_ids": [
+       "sagar-stop"
+      ],
+      "region": {
+       "x": 680,
+       "y": 1010,
+       "w": 440,
+       "h": 655
+      },
+      "intent": "Sagar asking to stop work"
+     }
+    ]
+   }
+  },
+  {
+   "start": 47.909,
+   "end": 53.892,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-truth",
+     "text": "सागरला उमगलेलं",
+     "x": 110,
+     "y": 230,
+     "size": 96,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "summary",
+     "path": "art/card_summary.png",
+     "x": 90,
+     "y": 470,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 90,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 5.983,
+       "x": 90,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "What he asks for, line by line"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "tr-1",
+     "text": "स्पष्ट पायऱ्या",
+     "x": 140,
+     "y": 610,
+     "size": 60,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 560,
+     "keys": [
+      {
+       "t": 0.75,
+       "x": 140,
+       "y": 610,
+       "alpha": 1
+      },
+      {
+       "t": 5.983,
+       "x": 140,
+       "y": 604,
+       "alpha": 1
+      }
+     ],
+     "from": 0.75
+    },
+    {
+     "type": "text",
+     "id": "tr-2",
+     "text": "सुरक्षितता",
+     "x": 140,
+     "y": 770,
+     "size": 60,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 560,
+     "keys": [
+      {
+       "t": 2.27,
+       "x": 140,
+       "y": 770,
+       "alpha": 1
+      },
+      {
+       "t": 5.983,
+       "x": 140,
+       "y": 764,
+       "alpha": 1
+      }
+     ],
+     "from": 2.27
+    },
+    {
+     "type": "text",
+     "id": "tr-3",
+     "text": "मेहनतीचा हिशेब",
+     "x": 140,
+     "y": 930,
+     "size": 60,
+     "bold": true,
+     "color": "#4f6d8a",
+     "w": 560,
+     "keys": [
+      {
+       "t": 3.25,
+       "x": 140,
+       "y": 930,
+       "alpha": 1
+      },
+      {
+       "t": 5.983,
+       "x": 140,
+       "y": 924,
+       "alpha": 1
+      }
+     ],
+     "from": 3.25
+    },
+    {
+     "type": "image",
+     "id": "sagar-end",
+     "path": "art/sagar_smile.png",
+     "x": 750,
+     "y": 920,
+     "w": 370,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 1.2,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 2.4,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 3.6,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 4.8,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 5.983,
+       "x": 750,
+       "y": 920
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar, steady and sure"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The summary card on the left, written line by line; Sagar on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-truth"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "truth",
+      "role": "information",
+      "layer_ids": [
+       "summary",
+       "tr-1",
+       "tr-2",
+       "tr-3"
+      ],
+      "region": {
+       "x": 90,
+       "y": 460,
+       "w": 660,
+       "h": 790
+      },
+      "intent": "Clear steps, safety and an account of his work"
+     },
+     {
+      "id": "smile",
+      "role": "actor",
+      "layer_ids": [
+       "sagar-end"
+      ],
+      "region": {
+       "x": 740,
+       "y": 910,
+       "w": 380,
+       "h": 755
+      },
+      "intent": "Sagar stands calmly beside his summary"
+     }
+    ]
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "time": 0.3,
+   "kind": "chime",
+   "gain": 0.05
+  },
+  {
+   "time": 10.91,
+   "kind": "tap",
+   "gain": 0.05
+  },
+  {
+   "time": 19.35,
+   "kind": "tap",
+   "gain": 0.06
+  },
+  {
+   "time": 30.06,
+   "kind": "paper",
+   "gain": 0.05
+  },
+  {
+   "time": 43.36,
+   "kind": "chime",
+   "gain": 0.04
+  }
+ ],
+ "ambience": [
+  {
+   "path": "amb_site.wav",
+   "start": 0,
+   "end": 53.892,
+   "gain": 0.045,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music.wav",
+  "gain": 0.08
+ },
+ "portrait": {
+  "safe_area": {
+   "left": 0.06,
+   "right": 0.12,
+   "top": 0.08,
+   "bottom": 0.18
+  }
+ },
+ "reference_review": {
+  "author_id": "claude-code",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "Claude Code cloud container, CPU only, no image-generation tool",
+   "limitations": [
+    "Artwork drawn with a Python ink kit (b2ink.py), not an image model",
+    "Marathi narration from free edge-tts voices (marathi-voice skill); captions aligned per line, split at measured pauses",
+    "Music and ambience synthesised locally (original, no licence needed)"
+   ]
+  }
+ }
+}

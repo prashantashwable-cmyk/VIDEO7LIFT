@@ -1,0 +1,2624 @@
+{
+ "version": 1,
+ "style": "B2",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "font": "fonts/Kalam-Bold.ttf",
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0.3
+ },
+ "captions": [
+  {
+   "start": 0.15,
+   "end": 1.31,
+   "text": "विजय कदमकडे"
+  },
+  {
+   "start": 1.31,
+   "end": 2.68,
+   "text": "अनुभवी लोक आहेत,"
+  },
+  {
+   "start": 2.68,
+   "end": 4.03,
+   "text": "आणि स्वतःचा"
+  },
+  {
+   "start": 4.03,
+   "end": 5.042,
+   "text": "परवाना आहे."
+  },
+  {
+   "start": 5.342,
+   "end": 6.842,
+   "text": "पण छोट्या कंपनीचा"
+  },
+  {
+   "start": 6.842,
+   "end": 8.012,
+   "text": "प्रश्न तोच."
+  },
+  {
+   "start": 8.012,
+   "end": 10.262,
+   "text": "नवं काम कुठून मिळेल?"
+  },
+  {
+   "start": 10.262,
+   "end": 11.881,
+   "text": "बिल कुठे अडकलं?"
+  },
+  {
+   "start": 12.281,
+   "end": 14.351,
+   "text": "आता त्याला कामाची"
+  },
+  {
+   "start": 14.351,
+   "end": 14.951,
+   "text": "संधी दिसते."
+  },
+  {
+   "start": 14.951,
+   "end": 15.831,
+   "text": "भाग,"
+  },
+  {
+   "start": 15.831,
+   "end": 16.461,
+   "text": "मजले,"
+  },
+  {
+   "start": 16.461,
+   "end": 17.461,
+   "text": "सुरुवात,"
+  },
+  {
+   "start": 17.461,
+   "end": 18.476,
+   "text": "आणि मोबदला."
+  },
+  {
+   "start": 18.776,
+   "end": 20.146,
+   "text": "ग्राहकाचं नाव,"
+  },
+  {
+   "start": 20.146,
+   "end": 21.656,
+   "text": "पत्ता आणि फोन मात्र,"
+  },
+  {
+   "start": 21.656,
+   "end": 23.116,
+   "text": "काम मिळाल्यावरच"
+  },
+  {
+   "start": 23.116,
+   "end": 23.824,
+   "text": "दिसतात."
+  },
+  {
+   "start": 24.274,
+   "end": 25.994,
+   "text": "विजय पथक निवडतो."
+  },
+  {
+   "start": 25.994,
+   "end": 27.634,
+   "text": "सागर प्रमुख,"
+  },
+  {
+   "start": 27.634,
+   "end": 29.384,
+   "text": "सोबत दोन मदतनीस."
+  },
+  {
+   "start": 29.384,
+   "end": 31.284,
+   "text": "सगळ्यांची कागदपत्रं"
+  },
+  {
+   "start": 31.284,
+   "end": 32.434,
+   "text": "तपासलेली."
+  },
+  {
+   "start": 32.884,
+   "end": 34.284,
+   "text": "काम पूर्ण झालं,"
+  },
+  {
+   "start": 34.284,
+   "end": 36.564,
+   "text": "की कंपनीचा आठवड्याचा"
+  },
+  {
+   "start": 36.564,
+   "end": 37.754,
+   "text": "हिशेब तयार होतो."
+  },
+  {
+   "start": 37.754,
+   "end": 38.844,
+   "text": "विजय प्रत्येक"
+  },
+  {
+   "start": 38.844,
+   "end": 40.336,
+   "text": "नोंद तपासतो."
+  },
+  {
+   "start": 40.686,
+   "end": 41.616,
+   "text": "AIEC कंपनीला"
+  },
+  {
+   "start": 41.616,
+   "end": 43.016,
+   "text": "पैसे देते,"
+  },
+  {
+   "start": 43.016,
+   "end": 44.676,
+   "text": "आणि कंपनी आपल्या"
+  },
+  {
+   "start": 44.676,
+   "end": 45.952,
+   "text": "तंत्रज्ञांना."
+  },
+  {
+   "start": 46.402,
+   "end": 47.962,
+   "text": "आपली कंपनी आता फक्त"
+  },
+  {
+   "start": 47.962,
+   "end": 49.302,
+   "text": "काम मागत नाही."
+  },
+  {
+   "start": 49.302,
+   "end": 51.012,
+   "text": "पात्रता दाखवते,"
+  },
+  {
+   "start": 51.012,
+   "end": 52.392,
+   "text": "आणि केलेल्या कामाचा"
+  },
+  {
+   "start": 52.392,
+   "end": 53.609,
+   "text": "हिशेब राखते."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 5.092,
+   "layers": [
+    {
+     "type": "image",
+     "id": "office",
+     "path": "art/office_kadam.png",
+     "x": 0,
+     "y": 420,
+     "w": 1280
+    },
+    {
+     "type": "text",
+     "id": "h-kadam",
+     "text": "कदम लिफ्ट सर्व्हिसेस",
+     "x": 110,
+     "y": 230,
+     "size": 84,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "text",
+     "id": "h-kadam-sub",
+     "text": "सकाळ",
+     "x": 115,
+     "y": 380,
+     "size": 60,
+     "bold": false,
+     "color": "#7a4b2a",
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 115,
+       "y": 380,
+       "alpha": 1
+      }
+     ],
+     "from": 1.0
+    },
+    {
+     "type": "text",
+     "id": "lic-t",
+     "text": "परवाना",
+     "x": 830,
+     "y": 600,
+     "size": 60,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 4.43,
+       "x": 830,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 5.092,
+       "x": 830,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "from": 4.43
+    },
+    {
+     "type": "image",
+     "id": "team",
+     "path": "art/team3.png",
+     "x": 90,
+     "y": 1215,
+     "w": 520,
+     "keys": [
+      {
+       "t": 1.71,
+       "x": 90,
+       "y": 1215,
+       "alpha": 1
+      },
+      {
+       "t": 5.092,
+       "x": 90,
+       "y": 1209,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "His experienced technicians"
+     },
+     "from": 1.71
+    },
+    {
+     "type": "image",
+     "id": "vijay",
+     "path": "art/vijay_licence.png",
+     "x": 560,
+     "y": 960,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 565,
+       "y": 960
+      },
+      {
+       "t": 1.0,
+       "x": 555,
+       "y": 960
+      },
+      {
+       "t": 2.0,
+       "x": 565,
+       "y": 960
+      },
+      {
+       "t": 3.0,
+       "x": 555,
+       "y": 960
+      },
+      {
+       "t": 4.0,
+       "x": 565,
+       "y": 960
+      },
+      {
+       "t": 5.0,
+       "x": 555,
+       "y": 960
+      },
+      {
+       "t": 5.092,
+       "x": 560,
+       "y": 960
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Vijay points proudly at the company licence"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The office with the framed licence; Vijay points at it; his team stands at the lower left.",
+    "background_ids": [
+     "office"
+    ],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-kadam",
+       "h-kadam-sub"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "lic",
+      "role": "information",
+      "layer_ids": [
+       "lic-t"
+      ],
+      "region": {
+       "x": 800,
+       "y": 580,
+       "w": 320,
+       "h": 120
+      },
+      "intent": "The word licence written over the framed certificate on the wall"
+     },
+     {
+      "id": "people",
+      "role": "actor",
+      "layer_ids": [
+       "team",
+       "vijay"
+      ],
+      "region": {
+       "x": 100,
+       "y": 940,
+       "w": 1020,
+       "h": 725
+      },
+      "intent": "Vijay points at the licence while his experienced team waits at the counter"
+     }
+    ]
+   }
+  },
+  {
+   "start": 5.092,
+   "end": 12.031,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-q",
+     "text": "छोट्या कंपनीचा प्रश्न",
+     "x": 110,
+     "y": 230,
+     "size": 90,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "bq1",
+     "path": "art/bubble.png",
+     "x": 90,
+     "y": 500,
+     "w": 440,
+     "keys": [
+      {
+       "t": 3.32,
+       "x": 90,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 6.939,
+       "x": 90,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Where will the next job come from?"
+     },
+     "from": 3.32
+    },
+    {
+     "type": "text",
+     "id": "bq1-t",
+     "text": "नवं काम कुठून?",
+     "x": 130,
+     "y": 545,
+     "size": 52,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 3.32,
+       "x": 130,
+       "y": 545,
+       "alpha": 1
+      },
+      {
+       "t": 6.939,
+       "x": 130,
+       "y": 539,
+       "alpha": 1
+      }
+     ],
+     "from": 3.32
+    },
+    {
+     "type": "image",
+     "id": "bq2",
+     "path": "art/bubble_r.png",
+     "x": 640,
+     "y": 640,
+     "w": 440,
+     "keys": [
+      {
+       "t": 5.57,
+       "x": 640,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 6.939,
+       "x": 640,
+       "y": 634,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Where is the bill stuck?"
+     },
+     "from": 5.57
+    },
+    {
+     "type": "text",
+     "id": "bq2-t",
+     "text": "बिल कुठे अडकलं?",
+     "x": 680,
+     "y": 685,
+     "size": 52,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 5.57,
+       "x": 680,
+       "y": 685,
+       "alpha": 1
+      },
+      {
+       "t": 6.939,
+       "x": 680,
+       "y": 679,
+       "alpha": 1
+      }
+     ],
+     "from": 5.57
+    },
+    {
+     "type": "image",
+     "id": "vijay-think",
+     "path": "art/vijay_think.png",
+     "x": 430,
+     "y": 1000,
+     "w": 360,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 436,
+       "y": 1000
+      },
+      {
+       "t": 1.1,
+       "x": 424,
+       "y": 1000
+      },
+      {
+       "t": 2.2,
+       "x": 436,
+       "y": 1000
+      },
+      {
+       "t": 3.3,
+       "x": 424,
+       "y": 1000
+      },
+      {
+       "t": 4.4,
+       "x": 436,
+       "y": 1000
+      },
+      {
+       "t": 5.5,
+       "x": 424,
+       "y": 1000
+      },
+      {
+       "t": 6.6,
+       "x": 436,
+       "y": 1000
+      },
+      {
+       "t": 6.939,
+       "x": 430,
+       "y": 1000
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Vijay worries about work and payment"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Two question bubbles above; Vijay thinking below them.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-q"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "qs",
+      "role": "information",
+      "layer_ids": [
+       "bq1",
+       "bq1-t",
+       "bq2",
+       "bq2-t"
+      ],
+      "region": {
+       "x": 80,
+       "y": 480,
+       "w": 1040,
+       "h": 420
+      },
+      "intent": "Where the next job will come from, and where the bill is stuck"
+     },
+     {
+      "id": "thinker",
+      "role": "actor",
+      "layer_ids": [
+       "vijay-think"
+      ],
+      "region": {
+       "x": 410,
+       "y": 990,
+       "w": 400,
+       "h": 675
+      },
+      "intent": "Vijay with his hand on his head"
+     }
+    ]
+   }
+  },
+  {
+   "start": 12.031,
+   "end": 24.024,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-opp",
+     "text": "कामाची संधी",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "phone",
+     "path": "art/phone_opp.png",
+     "x": 120,
+     "y": 440,
+     "w": 440,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 120,
+       "y": 440,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 120,
+       "y": 434,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The job opportunity on Vijay's phone"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "ph-title",
+     "text": "कामाची संधी",
+     "x": 170,
+     "y": 490,
+     "size": 42,
+     "bold": true,
+     "color": "#ffffff",
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 170,
+       "y": 490,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 170,
+       "y": 484,
+       "alpha": 1
+      }
+     ],
+     "from": 0.8
+    },
+    {
+     "type": "text",
+     "id": "f0",
+     "text": "भाग",
+     "x": 180,
+     "y": 610,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 3.32,
+       "x": 180,
+       "y": 610,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 180,
+       "y": 604,
+       "alpha": 1
+      }
+     ],
+     "from": 3.32
+    },
+    {
+     "type": "image",
+     "id": "t0",
+     "path": "art/tick.png",
+     "x": 440,
+     "y": 600,
+     "w": 66,
+     "keys": [
+      {
+       "t": 3.72,
+       "x": 440,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 440,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "भाग is shown"
+     },
+     "from": 3.72
+    },
+    {
+     "type": "text",
+     "id": "f1",
+     "text": "मजले",
+     "x": 180,
+     "y": 695,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 4.2,
+       "x": 180,
+       "y": 695,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 180,
+       "y": 689,
+       "alpha": 1
+      }
+     ],
+     "from": 4.2
+    },
+    {
+     "type": "image",
+     "id": "t1",
+     "path": "art/tick.png",
+     "x": 440,
+     "y": 685,
+     "w": 66,
+     "keys": [
+      {
+       "t": 4.6,
+       "x": 440,
+       "y": 685,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 440,
+       "y": 679,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "मजले is shown"
+     },
+     "from": 4.6
+    },
+    {
+     "type": "text",
+     "id": "f2",
+     "text": "सुरुवात",
+     "x": 180,
+     "y": 780,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 4.83,
+       "x": 180,
+       "y": 780,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 180,
+       "y": 774,
+       "alpha": 1
+      }
+     ],
+     "from": 4.83
+    },
+    {
+     "type": "image",
+     "id": "t2",
+     "path": "art/tick.png",
+     "x": 440,
+     "y": 770,
+     "w": 66,
+     "keys": [
+      {
+       "t": 5.23,
+       "x": 440,
+       "y": 770,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 440,
+       "y": 764,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "सुरुवात is shown"
+     },
+     "from": 5.23
+    },
+    {
+     "type": "text",
+     "id": "f3",
+     "text": "मोबदला",
+     "x": 180,
+     "y": 865,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 5.83,
+       "x": 180,
+       "y": 865,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 180,
+       "y": 859,
+       "alpha": 1
+      }
+     ],
+     "from": 5.83
+    },
+    {
+     "type": "image",
+     "id": "t3",
+     "path": "art/tick.png",
+     "x": 440,
+     "y": 855,
+     "w": 66,
+     "keys": [
+      {
+       "t": 6.23,
+       "x": 440,
+       "y": 855,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 440,
+       "y": 849,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "मोबदला is shown"
+     },
+     "from": 6.23
+    },
+    {
+     "type": "text",
+     "id": "hidden-t",
+     "text": "ग्राहकाची माहिती",
+     "x": 170,
+     "y": 1000,
+     "size": 38,
+     "bold": true,
+     "color": "#4f6d8a",
+     "keys": [
+      {
+       "t": 7.145,
+       "x": 170,
+       "y": 1000,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 170,
+       "y": 994,
+       "alpha": 1
+      }
+     ],
+     "from": 7.145
+    },
+    {
+     "type": "image",
+     "id": "lock-c",
+     "path": "art/lock_closed.png",
+     "x": 450,
+     "y": 1040,
+     "w": 90,
+     "keys": [
+      {
+       "t": 7.145,
+       "x": 450,
+       "y": 1040,
+       "alpha": 1
+      },
+      {
+       "t": 10.225,
+       "x": 450,
+       "y": 1040,
+       "alpha": 1
+      },
+      {
+       "t": 10.625,
+       "x": 450,
+       "y": 1040,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Customer name, address and phone stay locked"
+     },
+     "from": 7.145
+    },
+    {
+     "type": "image",
+     "id": "lock-o",
+     "path": "art/lock_open.png",
+     "x": 450,
+     "y": 1040,
+     "w": 90,
+     "keys": [
+      {
+       "t": 10.625,
+       "x": 450,
+       "y": 1040,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 450,
+       "y": 1034,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "They open only once the job is his"
+     },
+     "from": 10.625
+    },
+    {
+     "type": "text",
+     "id": "unlock-t",
+     "text": "काम मिळाल्यावर",
+     "x": 660,
+     "y": 560,
+     "size": 50,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 440,
+     "keys": [
+      {
+       "t": 10.625,
+       "x": 660,
+       "y": 560,
+       "alpha": 1
+      },
+      {
+       "t": 11.993,
+       "x": 660,
+       "y": 554,
+       "alpha": 1
+      }
+     ],
+     "from": 10.625
+    },
+    {
+     "type": "image",
+     "id": "vijay-phone",
+     "path": "art/vijay_phone.png",
+     "x": 700,
+     "y": 900,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 0.8,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 1.6,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 2.4,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 3.2,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 4.0,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 4.8,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 5.6,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 6.4,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 7.2,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 8.0,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 8.8,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 9.6,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 10.4,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 11.2,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 11.993,
+       "x": 700,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Vijay reads the opportunity"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The opportunity screen on the left fills in field by field; the customer details stay locked until the job is his; Vijay reads on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-opp"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "screen",
+      "role": "information",
+      "layer_ids": [
+       "phone",
+       "ph-title",
+       "f0",
+       "t0",
+       "f1",
+       "t1",
+       "f2",
+       "t2",
+       "f3",
+       "t3",
+       "hidden-t",
+       "lock-c",
+       "lock-o"
+      ],
+      "region": {
+       "x": 100,
+       "y": 420,
+       "w": 500,
+       "h": 1000
+      },
+      "intent": "What he can see now and what stays locked"
+     },
+     {
+      "id": "unlock",
+      "role": "information",
+      "layer_ids": [
+       "unlock-t"
+      ],
+      "region": {
+       "x": 640,
+       "y": 540,
+       "w": 480,
+       "h": 120
+      },
+      "intent": "The customer details unlock only after the company gets the job"
+     },
+     {
+      "id": "reader",
+      "role": "actor",
+      "layer_ids": [
+       "vijay-phone"
+      ],
+      "region": {
+       "x": 680,
+       "y": 890,
+       "w": 440,
+       "h": 775
+      },
+      "intent": "Vijay stands reading the job opportunity on his phone"
+     }
+    ]
+   }
+  },
+  {
+   "start": 24.024,
+   "end": 32.634,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-team",
+     "text": "पथक",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "vijay-choose",
+     "path": "art/vijay_choose.png",
+     "x": 90,
+     "y": 940,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 94,
+       "y": 940
+      },
+      {
+       "t": 1.1,
+       "x": 86,
+       "y": 940
+      },
+      {
+       "t": 2.2,
+       "x": 94,
+       "y": 940
+      },
+      {
+       "t": 3.3,
+       "x": 86,
+       "y": 940
+      },
+      {
+       "t": 4.4,
+       "x": 94,
+       "y": 940
+      },
+      {
+       "t": 5.5,
+       "x": 86,
+       "y": 940
+      },
+      {
+       "t": 6.6,
+       "x": 94,
+       "y": 940
+      },
+      {
+       "t": 7.7,
+       "x": 86,
+       "y": 940
+      },
+      {
+       "t": 8.61,
+       "x": 90,
+       "y": 940
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Vijay picks his team"
+     }
+    },
+    {
+     "type": "image",
+     "id": "sagar",
+     "path": "art/sagar_lead.png",
+     "x": 460,
+     "y": 980,
+     "w": 300,
+     "keys": [
+      {
+       "t": 2.17,
+       "x": 460,
+       "y": 980,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 460,
+       "y": 974,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar, the team lead"
+     },
+     "from": 2.17
+    },
+    {
+     "type": "image",
+     "id": "badge",
+     "path": "art/badge.png",
+     "x": 560,
+     "y": 1010,
+     "w": 90,
+     "keys": [
+      {
+       "t": 2.67,
+       "x": 560,
+       "y": 1010,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 560,
+       "y": 1004,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "He leads the team"
+     },
+     "from": 2.67
+    },
+    {
+     "type": "text",
+     "id": "lead-t",
+     "text": "प्रमुख",
+     "x": 480,
+     "y": 930,
+     "size": 48,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 2.67,
+       "x": 480,
+       "y": 930,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 480,
+       "y": 924,
+       "alpha": 1
+      }
+     ],
+     "from": 2.67
+    },
+    {
+     "type": "image",
+     "id": "helper-a",
+     "path": "art/helper_a.png",
+     "x": 690,
+     "y": 1010,
+     "w": 260,
+     "keys": [
+      {
+       "t": 4.01,
+       "x": 690,
+       "y": 1010,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 690,
+       "y": 1004,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "First helper"
+     },
+     "from": 4.01
+    },
+    {
+     "type": "image",
+     "id": "helper-b",
+     "path": "art/helper_b.png",
+     "x": 860,
+     "y": 1010,
+     "w": 260,
+     "keys": [
+      {
+       "t": 4.31,
+       "x": 860,
+       "y": 1010,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 860,
+       "y": 1004,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Second helper"
+     },
+     "from": 4.31
+    },
+    {
+     "type": "text",
+     "id": "help-t",
+     "text": "मदतनीस",
+     "x": 760,
+     "y": 1040,
+     "size": 46,
+     "bold": true,
+     "color": "#4f6d8a",
+     "keys": [
+      {
+       "t": 4.31,
+       "x": 760,
+       "y": 1040,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 760,
+       "y": 1034,
+       "alpha": 1
+      }
+     ],
+     "from": 4.31
+    },
+    {
+     "type": "image",
+     "id": "doc1",
+     "path": "art/doc_ok.png",
+     "x": 120,
+     "y": 480,
+     "w": 120,
+     "keys": [
+      {
+       "t": 5.76,
+       "x": 120,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 120,
+       "y": 474,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Papers checked"
+     },
+     "from": 5.76
+    },
+    {
+     "type": "image",
+     "id": "doc2",
+     "path": "art/doc_ok.png",
+     "x": 250,
+     "y": 480,
+     "w": 120,
+     "keys": [
+      {
+       "t": 5.96,
+       "x": 250,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 250,
+       "y": 474,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Papers checked"
+     },
+     "from": 5.96
+    },
+    {
+     "type": "image",
+     "id": "doc3",
+     "path": "art/doc_ok.png",
+     "x": 380,
+     "y": 480,
+     "w": 120,
+     "keys": [
+      {
+       "t": 6.16,
+       "x": 380,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 380,
+       "y": 474,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Papers checked"
+     },
+     "from": 6.16
+    },
+    {
+     "type": "text",
+     "id": "docs-t",
+     "text": "कागदपत्रं तपासलेली",
+     "x": 530,
+     "y": 540,
+     "size": 50,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 560,
+     "keys": [
+      {
+       "t": 5.96,
+       "x": 530,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 8.61,
+       "x": 530,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "from": 5.96
+    }
+   ],
+   "portrait": {
+    "intent": "Checked papers along the top; Vijay on the left choosing Sagar as lead and two helpers beside him.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-team"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "docs",
+      "role": "information",
+      "layer_ids": [
+       "doc1",
+       "doc2",
+       "doc3",
+       "docs-t"
+      ],
+      "region": {
+       "x": 100,
+       "y": 460,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "Everyone's papers checked"
+     },
+     {
+      "id": "crew",
+      "role": "actor",
+      "layer_ids": [
+       "vijay-choose",
+       "sagar",
+       "badge",
+       "lead-t",
+       "helper-a",
+       "helper-b",
+       "help-t"
+      ],
+      "region": {
+       "x": 80,
+       "y": 740,
+       "w": 1040,
+       "h": 925
+      },
+      "intent": "Vijay, Sagar as lead and two helpers"
+     }
+    ]
+   }
+  },
+  {
+   "start": 32.634,
+   "end": 46.052,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-acc",
+     "text": "हिशेब",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "sheet",
+     "path": "art/card_summary.png",
+     "x": 90,
+     "y": 460,
+     "w": 560,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 90,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 90,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The company's weekly account"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "sheet-t",
+     "text": "आठवड्याचा हिशेब",
+     "x": 140,
+     "y": 520,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 480,
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 140,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 140,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "from": 0.8
+    },
+    {
+     "type": "text",
+     "id": "row0",
+     "text": "नोंद १",
+     "x": 150,
+     "y": 650,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 1.2,
+       "x": 150,
+       "y": 650,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 150,
+       "y": 644,
+       "alpha": 1
+      }
+     ],
+     "from": 1.2
+    },
+    {
+     "type": "image",
+     "id": "rt0",
+     "path": "art/tick.png",
+     "x": 480,
+     "y": 640,
+     "w": 66,
+     "keys": [
+      {
+       "t": 5.52,
+       "x": 480,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 480,
+       "y": 634,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Vijay checks each entry"
+     },
+     "from": 5.52
+    },
+    {
+     "type": "text",
+     "id": "row1",
+     "text": "नोंद २",
+     "x": 150,
+     "y": 760,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 1.45,
+       "x": 150,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 150,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "from": 1.45
+    },
+    {
+     "type": "image",
+     "id": "rt1",
+     "path": "art/tick.png",
+     "x": 480,
+     "y": 750,
+     "w": 66,
+     "keys": [
+      {
+       "t": 5.87,
+       "x": 480,
+       "y": 750,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 480,
+       "y": 744,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Vijay checks each entry"
+     },
+     "from": 5.87
+    },
+    {
+     "type": "text",
+     "id": "row2",
+     "text": "नोंद ३",
+     "x": 150,
+     "y": 870,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 1.7,
+       "x": 150,
+       "y": 870,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 150,
+       "y": 864,
+       "alpha": 1
+      }
+     ],
+     "from": 1.7
+    },
+    {
+     "type": "image",
+     "id": "rt2",
+     "path": "art/tick.png",
+     "x": 480,
+     "y": 860,
+     "w": 66,
+     "keys": [
+      {
+       "t": 6.22,
+       "x": 480,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 480,
+       "y": 854,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Vijay checks each entry"
+     },
+     "from": 6.22
+    },
+    {
+     "type": "image",
+     "id": "vijay-check",
+     "path": "art/vijay_check.png",
+     "x": 720,
+     "y": 480,
+     "w": 340,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 724,
+       "y": 480
+      },
+      {
+       "t": 1.0,
+       "x": 716,
+       "y": 480
+      },
+      {
+       "t": 2.0,
+       "x": 724,
+       "y": 480
+      },
+      {
+       "t": 3.0,
+       "x": 716,
+       "y": 480
+      },
+      {
+       "t": 4.0,
+       "x": 724,
+       "y": 480
+      },
+      {
+       "t": 5.0,
+       "x": 716,
+       "y": 480
+      },
+      {
+       "t": 6.0,
+       "x": 724,
+       "y": 480
+      },
+      {
+       "t": 7.0,
+       "x": 716,
+       "y": 480
+      },
+      {
+       "t": 8.0,
+       "x": 724,
+       "y": 480
+      },
+      {
+       "t": 9.0,
+       "x": 716,
+       "y": 480
+      },
+      {
+       "t": 10.0,
+       "x": 724,
+       "y": 480
+      },
+      {
+       "t": 11.0,
+       "x": 716,
+       "y": 480
+      },
+      {
+       "t": 12.0,
+       "x": 724,
+       "y": 480
+      },
+      {
+       "t": 13.0,
+       "x": 716,
+       "y": 480
+      },
+      {
+       "t": 13.418,
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Vijay goes through each entry"
+     }
+    },
+    {
+     "type": "image",
+     "id": "aiec",
+     "path": "art/icon_aiec.png",
+     "x": 100,
+     "y": 1200,
+     "w": 190,
+     "keys": [
+      {
+       "t": 8.452,
+       "x": 100,
+       "y": 1200,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 100,
+       "y": 1194,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "AIEC pays the company"
+     },
+     "from": 8.452
+    },
+    {
+     "type": "text",
+     "id": "aiec-t",
+     "text": "AIEC",
+     "x": 150,
+     "y": 1410,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 8.452,
+       "x": 150,
+       "y": 1410,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 150,
+       "y": 1404,
+       "alpha": 1
+      }
+     ],
+     "from": 8.452
+    },
+    {
+     "type": "image",
+     "id": "ar1",
+     "path": "art/arrow.png",
+     "x": 310,
+     "y": 1270,
+     "w": 110,
+     "keys": [
+      {
+       "t": 8.752,
+       "x": 310,
+       "y": 1270,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 310,
+       "y": 1264,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "money to the company"
+     },
+     "from": 8.752
+    },
+    {
+     "type": "image",
+     "id": "company",
+     "path": "art/icon_company.png",
+     "x": 450,
+     "y": 1200,
+     "w": 190,
+     "keys": [
+      {
+       "t": 8.952,
+       "x": 450,
+       "y": 1200,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 450,
+       "y": 1194,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The partner company"
+     },
+     "from": 8.952
+    },
+    {
+     "type": "text",
+     "id": "company-t",
+     "text": "कंपनी",
+     "x": 495,
+     "y": 1410,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 8.952,
+       "x": 495,
+       "y": 1410,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 495,
+       "y": 1404,
+       "alpha": 1
+      }
+     ],
+     "from": 8.952
+    },
+    {
+     "type": "image",
+     "id": "ar2",
+     "path": "art/arrow.png",
+     "x": 660,
+     "y": 1270,
+     "w": 110,
+     "keys": [
+      {
+       "t": 10.052,
+       "x": 660,
+       "y": 1270,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 660,
+       "y": 1264,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "money to the technicians"
+     },
+     "from": 10.052
+    },
+    {
+     "type": "image",
+     "id": "techs",
+     "path": "art/icon_techs.png",
+     "x": 800,
+     "y": 1200,
+     "w": 190,
+     "keys": [
+      {
+       "t": 10.252,
+       "x": 800,
+       "y": 1200,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 800,
+       "y": 1194,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The company pays its technicians"
+     },
+     "from": 10.252
+    },
+    {
+     "type": "text",
+     "id": "techs-t",
+     "text": "तंत्रज्ञ",
+     "x": 840,
+     "y": 1410,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 10.252,
+       "x": 840,
+       "y": 1410,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 840,
+       "y": 1404,
+       "alpha": 1
+      }
+     ],
+     "from": 10.252
+    },
+    {
+     "type": "image",
+     "id": "coin",
+     "path": "art/coin.png",
+     "x": 180,
+     "y": 1150,
+     "w": 70,
+     "keys": [
+      {
+       "t": 8.652,
+       "x": 180,
+       "y": 1150,
+       "alpha": 1
+      },
+      {
+       "t": 9.552,
+       "x": 520,
+       "y": 1150,
+       "alpha": 1
+      },
+      {
+       "t": 10.452,
+       "x": 870,
+       "y": 1150,
+       "alpha": 1
+      },
+      {
+       "t": 13.418,
+       "x": 870,
+       "y": 1150,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The payment travels AIEC to company to technicians"
+     },
+     "from": 8.652
+    }
+   ],
+   "portrait": {
+    "intent": "The weekly account on the left being ticked, Vijay checking on the right; below, the payment path from AIEC to the company to the technicians.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-acc"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "sheet",
+      "role": "information",
+      "layer_ids": [
+       "sheet",
+       "sheet-t",
+       "row0",
+       "rt0",
+       "row1",
+       "rt1",
+       "row2",
+       "rt2"
+      ],
+      "region": {
+       "x": 80,
+       "y": 440,
+       "w": 590,
+       "h": 690
+      },
+      "intent": "The weekly account, entry by entry"
+     },
+     {
+      "id": "checker",
+      "role": "actor",
+      "layer_ids": [
+       "vijay-check"
+      ],
+      "region": {
+       "x": 700,
+       "y": 470,
+       "w": 420,
+       "h": 600
+      },
+      "intent": "Vijay reads through the weekly account with the ledger in his hands"
+     },
+     {
+      "id": "flow",
+      "role": "information",
+      "layer_ids": [
+       "aiec",
+       "aiec-t",
+       "ar1",
+       "company",
+       "company-t",
+       "ar2",
+       "techs",
+       "techs-t",
+       "coin"
+      ],
+      "region": {
+       "x": 90,
+       "y": 1130,
+       "w": 1030,
+       "h": 535
+      },
+      "intent": "The payment travels from AIEC to the company and then to its technicians"
+     }
+    ]
+   }
+  },
+  {
+   "start": 46.052,
+   "end": 54.507,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-talk",
+     "text": "विजय सागरला म्हणतो",
+     "x": 110,
+     "y": 230,
+     "size": 90,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "card",
+     "path": "art/card_wide.png",
+     "x": 200,
+     "y": 460,
+     "w": 860,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 200,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 200,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "What the company stands for now"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "c1",
+     "text": "फक्त काम मागत नाही",
+     "x": 250,
+     "y": 510,
+     "size": 48,
+     "bold": true,
+     "color": "#8c8273",
+     "w": 760,
+     "keys": [
+      {
+       "t": 0.75,
+       "x": 250,
+       "y": 510,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 250,
+       "y": 504,
+       "alpha": 1
+      }
+     ],
+     "from": 0.75
+    },
+    {
+     "type": "text",
+     "id": "c2",
+     "text": "पात्रता",
+     "x": 260,
+     "y": 640,
+     "size": 64,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 3.65,
+       "x": 260,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 260,
+       "y": 634,
+       "alpha": 1
+      }
+     ],
+     "from": 3.65
+    },
+    {
+     "type": "text",
+     "id": "c3",
+     "text": "हिशेब",
+     "x": 700,
+     "y": 640,
+     "size": 64,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 5.36,
+       "x": 700,
+       "y": 640,
+       "alpha": 1
+      },
+      {
+       "t": 8.454,
+       "x": 700,
+       "y": 634,
+       "alpha": 1
+      }
+     ],
+     "from": 5.36
+    },
+    {
+     "type": "image",
+     "id": "vijay-talk",
+     "path": "art/vijay_talk.png",
+     "x": 110,
+     "y": 900,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 114,
+       "y": 900
+      },
+      {
+       "t": 1.1,
+       "x": 106,
+       "y": 900
+      },
+      {
+       "t": 2.2,
+       "x": 114,
+       "y": 900
+      },
+      {
+       "t": 3.3,
+       "x": 106,
+       "y": 900
+      },
+      {
+       "t": 4.4,
+       "x": 114,
+       "y": 900
+      },
+      {
+       "t": 5.5,
+       "x": 106,
+       "y": 900
+      },
+      {
+       "t": 6.6,
+       "x": 114,
+       "y": 900
+      },
+      {
+       "t": 7.7,
+       "x": 106,
+       "y": 900
+      },
+      {
+       "t": 8.454,
+       "x": 110,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Vijay tells Sagar what has changed"
+     }
+    },
+    {
+     "type": "image",
+     "id": "sagar-listen",
+     "path": "art/sagar_listen.png",
+     "x": 700,
+     "y": 900,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 0.9,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 1.8,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 2.7,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 3.6,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 4.5,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 5.4,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 6.3,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 7.2,
+       "x": 700,
+       "y": 903
+      },
+      {
+       "t": 8.1,
+       "x": 700,
+       "y": 897
+      },
+      {
+       "t": 8.454,
+       "x": 700,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar listens, smiling"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Vijay and Sagar face to face; the card above them fills in with his words.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-talk"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "words",
+      "role": "information",
+      "layer_ids": [
+       "card",
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "region": {
+       "x": 190,
+       "y": 440,
+       "w": 930,
+       "h": 420
+      },
+      "intent": "The card fills with what the company now stands for: qualification and keeping account"
+     },
+     {
+      "id": "pair",
+      "role": "actor",
+      "layer_ids": [
+       "vijay-talk",
+       "sagar-listen"
+      ],
+      "region": {
+       "x": 100,
+       "y": 890,
+       "w": 1020,
+       "h": 775
+      },
+      "intent": "Vijay explains to Sagar, who listens and smiles"
+     }
+    ]
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "time": 22.26,
+   "kind": "chime",
+   "gain": 0.04
+  },
+  {
+   "time": 26.29,
+   "kind": "tap",
+   "gain": 0.05
+  },
+  {
+   "time": 41.29,
+   "kind": "paper",
+   "gain": 0.05
+  },
+  {
+   "time": 49.3,
+   "kind": "chime",
+   "gain": 0.04
+  }
+ ],
+ "ambience": [
+  {
+   "path": "amb_office.wav",
+   "start": 0,
+   "end": 54.507,
+   "gain": 0.045,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music.wav",
+  "gain": 0.08
+ },
+ "portrait": {
+  "safe_area": {
+   "left": 0.06,
+   "right": 0.12,
+   "top": 0.08,
+   "bottom": 0.18
+  }
+ },
+ "reference_review": {
+  "author_id": "claude-code",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "Claude Code cloud container, CPU only, no image-generation tool",
+   "limitations": [
+    "Artwork drawn with a Python ink kit (b2ink.py), not an image model",
+    "Marathi narration from free edge-tts voices (marathi-voice skill); captions aligned per line, split at measured pauses",
+    "Music and ambience synthesised locally (original, no licence needed)"
+   ]
+  }
+ }
+}
