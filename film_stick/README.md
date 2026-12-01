@@ -92,3 +92,11 @@ harness, barricades, scaffold) and photo; the door check shown to a second techn
 finds a chore; the second look finds a small mistake; Sagar's realisation that a second look is a
 second chance at safety, not distrust; stopping work for a reason (rain, a short delivery) with no
 blame; his closing words.
+
+## Scene 13 — Rohit, administrator (49 s)
+
+`film_stick/s13/` (office background, ambience and score shared with scene 08). Five shots: four phones
+ring at once (customer, supplier, technician, accounts); one list with the most serious item on top
+and, for it, how long, with whom and the next reminder; a supplier delay handled by telling Vijay,
+getting a new date from Shekhar and giving Vinayak the reason; "paused, with reason" is never shown as
+"late"; his closing words.
