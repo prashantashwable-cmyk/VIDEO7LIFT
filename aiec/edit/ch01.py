@@ -4,14 +4,14 @@ call in low-key light; by day the dashboard shows fleet status, pending calls, A
 and payments, and the camera settles on his face."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import FPS, PROOF, PILOT, LIPSYNC, L, bp, derived, duration, card, chapter  # noqa: E402,F401
+from common import FPS, PROOF, PILOT, LIPSYNC, L, bp, derived, duration, card, chapter, desc  # noqa: E402,F401
 
 TOTAL_SECONDS = duration(1)          # 75.0
 OUT_NAME = "AIEC_CH01_SUPER_ADMIN_MD"
 TITLE = "AIEC Elevator OS — प्रकरण 1: Super Admin / MD"
 ABSORB = "C01_RAJESH_CU"
 EVENT = chapter(1)["event"]
-DASH = "दिवसाचे दृश्य: डॅशबोर्डवर fleet status, pending calls, AMC renewals, payments."
+DASH = desc(1, 1)
 
 SHOTS = [
     card(1, "C01_CARD"),

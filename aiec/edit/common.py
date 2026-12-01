@@ -38,6 +38,11 @@ def derived(who, text, basis, ch, gap=0.45):
     return L(who, text, gap, src="derived", ch=f"{ch:02d}", vo=True, basis=basis)
 
 
+def desc(ch, shot):
+    """A blueprint shot description, verbatim (the basis quoted for derived narration)."""
+    return chapter(ch)["shots"][shot]["desc"]
+
+
 def chapter(ch):
     return CHAPTERS[[c["ch"] for c in CHAPTERS].index(ch)]
 

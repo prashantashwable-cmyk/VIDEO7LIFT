@@ -4,14 +4,14 @@ basement with no network, scans the site QR, takes photo proof; when the network
 offline queue syncs and his phone shows the task completed."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import FPS, PROOF, PILOT, bp, derived, duration, card  # noqa: E402,F401
+from common import FPS, PROOF, PILOT, bp, derived, duration, card, desc  # noqa: E402,F401
 
 TOTAL_SECONDS = duration(3)          # 75.0
 OUT_NAME = "AIEC_CH03_FIELD_TECHNICIAN"
 TITLE = "AIEC Elevator OS — प्रकरण 3: Field Technician"
 ABSORB = "C03_RECORD"
-PIT = "संतोष बेसमेंटमध्ये लिफ्ट तपासत आहे. नेटवर्क नाही. तो साइट QR स्कॅन करतो, फोटो पुरावा घेतो."
-SYNC = "नेटवर्क परत आल्यावर offline queue sync होते. मोबाईल स्क्रीनवर task completed."
+PIT = desc(3, 0)
+SYNC = desc(3, 1)
 
 SHOTS = [
     card(3, "C03_CARD"),

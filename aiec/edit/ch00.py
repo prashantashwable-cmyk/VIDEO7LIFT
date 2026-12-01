@@ -3,13 +3,13 @@
 notebook entries, ringing phones, messages, the stuck lift, an upset society; AIEC on black."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import FPS, PROOF, PILOT, bp, derived, duration  # noqa: E402,F401
+from common import FPS, PROOF, PILOT, bp, derived, duration, desc  # noqa: E402,F401
 
 TOTAL_SECONDS = duration(0)          # 60.0
 OUT_NAME = "AIEC_CH00_PRASTAVANA"
 TITLE = "AIEC Elevator OS — प्रकरण 0: प्रस्तावना"
 ABSORB = "C00_LOGO"
-MONTAGE = "रात्रीचे पुणे शहर… जलद कट्स — वहीतील नोंदी, वाजणारा फोन, WhatsApp मेसेजेस, बंद लिफ्ट, त्रस्त सोसायटी."
+MONTAGE = desc(0, 1)
 
 SHOTS = [
     {"id": "C00_CITY", "kind": "reuse", "frames_dir": PROOF + "P01_CITY_NIGHT", "lead": 0.6,

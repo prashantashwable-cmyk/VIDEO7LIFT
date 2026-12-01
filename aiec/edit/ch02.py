@@ -4,15 +4,15 @@ notebook in one hand, mobile in the other (split-screen chaos); then breakdown t
 timer and technician assignment on one screen."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import FPS, PROOF, PILOT, bp, derived, duration, card, chapter  # noqa: E402,F401
+from common import FPS, PROOF, PILOT, bp, derived, duration, card, chapter, desc  # noqa: E402,F401
 
 TOTAL_SECONDS = duration(2)          # 75.0
 OUT_NAME = "AIEC_CH02_SERVICE_MANAGER"
 TITLE = "AIEC Elevator OS — प्रकरण 2: Service Manager"
 ABSORB = "C02_SCREENS"
-CHAOS = "विक्रम अनेक फोन कॉल्स घेतो; एका हातात वही, दुसऱ्या हातात मोबाईल. Split-screen chaos."
+CHAOS = desc(2, 0)
 EVENT = chapter(2)["event"]
-DASH = "Service dashboard वर breakdown tickets, SLA timer आणि technician assignment."
+DASH = desc(2, 1)
 
 SHOTS = [
     card(2, "C02_CARD"),
