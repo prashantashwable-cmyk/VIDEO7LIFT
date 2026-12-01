@@ -55,3 +55,13 @@ money showing up, and Kavita's closing words.
   angle leans toward −x.
 - `preview` renders at most 60 s, so the pauses between lines were tightened to keep the scene
   (and Kavita's last line, ending at 59.4 s) inside one render.
+
+## Scene 09 — Nilesh, quality inspector (56 s)
+
+`film_stick/s09/` (helpers reused from scenes 06 and 08). Eight shots: Nilesh arrives at the bare shaft;
+what he is really thinking about (the people who will ride it, the cost of one wrong measurement); the
+four measurements drawn on a shaft section (width, depth, pit, headroom); approve or send back with the
+reason; the earthing fault and "stop the work"; Sagar upset, Nilesh showing the photo and explaining;
+the repair photo and the checklist row turning from no to yes; his closing words. New kit extras:
+`helmet_white` / `helmet_orange` and `vest` (hi-vis). Music: tanpura and a slow line on Bhairav, a
+morning raga.

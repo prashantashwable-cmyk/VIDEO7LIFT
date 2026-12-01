@@ -1,0 +1,2780 @@
+{
+ "version": 1,
+ "style": "B2",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "font": "fonts/Kalam-Bold.ttf",
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0.3
+ },
+ "captions": [
+  {
+   "start": 0.15,
+   "end": 1.31,
+   "text": "निलेश साइटवर"
+  },
+  {
+   "start": 1.31,
+   "end": 2.4,
+   "text": "पाऊल ठेवतो,"
+  },
+  {
+   "start": 2.4,
+   "end": 4.07,
+   "text": "तेव्हा तो फक्त भिंती"
+  },
+  {
+   "start": 4.07,
+   "end": 5.659,
+   "text": "आणि मापं पाहत नाही."
+  },
+  {
+   "start": 5.959,
+   "end": 7.589,
+   "text": "रोज किती लोक इथून"
+  },
+  {
+   "start": 7.589,
+   "end": 8.809,
+   "text": "प्रवास करतील?"
+  },
+  {
+   "start": 8.809,
+   "end": 10.619,
+   "text": "एक माप चुकलं,"
+  },
+  {
+   "start": 10.619,
+   "end": 12.146,
+   "text": "तर पुढे काय होईल?"
+  },
+  {
+   "start": 12.546,
+   "end": 13.206,
+   "text": "रुंदी,"
+  },
+  {
+   "start": 13.206,
+   "end": 13.906,
+   "text": "खोली,"
+  },
+  {
+   "start": 13.906,
+   "end": 14.636,
+   "text": "खड्डा,"
+  },
+  {
+   "start": 14.636,
+   "end": 15.796,
+   "text": "वरची जागा."
+  },
+  {
+   "start": 15.796,
+   "end": 17.166,
+   "text": "प्रत्येक माप"
+  },
+  {
+   "start": 17.166,
+   "end": 18.16,
+   "text": "तो तपासतो."
+  },
+  {
+   "start": 18.46,
+   "end": 20.09,
+   "text": "सगळं योग्य असेल,"
+  },
+  {
+   "start": 20.09,
+   "end": 21.9,
+   "text": "तर पुढचं पाऊल मंजूर."
+  },
+  {
+   "start": 21.9,
+   "end": 23.56,
+   "text": "अपूर्ण असेल,"
+  },
+  {
+   "start": 23.56,
+   "end": 25.105,
+   "text": "तर कारणासह परत."
+  },
+  {
+   "start": 25.555,
+   "end": 26.835,
+   "text": "एका तपासणीत,"
+  },
+  {
+   "start": 26.835,
+   "end": 28.735,
+   "text": "विद्युत सुरक्षेच्या जोडणीत"
+  },
+  {
+   "start": 28.735,
+   "end": 30.435,
+   "text": "त्याला त्रुटी दिसते."
+  },
+  {
+   "start": 30.435,
+   "end": 32.014,
+   "text": "तो काम थांबवतो."
+  },
+  {
+   "start": 32.364,
+   "end": 33.254,
+   "text": "पण आज काम पूर्ण"
+  },
+  {
+   "start": 33.254,
+   "end": 34.499,
+   "text": "करायचं होतं!"
+  },
+  {
+   "start": 34.799,
+   "end": 37.149,
+   "text": "ही गोष्ट उद्या कुणाच्या"
+  },
+  {
+   "start": 37.149,
+   "end": 38.549,
+   "text": "जीवाशी खेळू शकते."
+  },
+  {
+   "start": 38.549,
+   "end": 40.219,
+   "text": "आज दुरुस्त करू,"
+  },
+  {
+   "start": 40.219,
+   "end": 41.516,
+   "text": "मग पुढे जाऊ."
+  },
+  {
+   "start": 41.966,
+   "end": 43.756,
+   "text": "दुरुस्तीचा फोटो येतो."
+  },
+  {
+   "start": 43.756,
+   "end": 46.036,
+   "text": "निलेश पुन्हा तपासतो,"
+  },
+  {
+   "start": 46.036,
+   "end": 47.812,
+   "text": "आणि नोंद पूर्ण होते."
+  },
+  {
+   "start": 48.262,
+   "end": 49.092,
+   "text": "माझं काम हो"
+  },
+  {
+   "start": 49.092,
+   "end": 50.372,
+   "text": "म्हणणं नाही."
+  },
+  {
+   "start": 50.372,
+   "end": 52.382,
+   "text": "योग्य ते योग्य,"
+  },
+  {
+   "start": 52.382,
+   "end": 53.512,
+   "text": "आणि अपूर्ण ते"
+  },
+  {
+   "start": 53.512,
+   "end": 55.27,
+   "text": "अपूर्ण सांगणं आहे."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 5.709,
+   "layers": [
+    {
+     "type": "image",
+     "id": "site",
+     "path": "art/site_room.png",
+     "x": 0,
+     "y": 420,
+     "w": 1280
+    },
+    {
+     "type": "text",
+     "id": "h-site",
+     "text": "लिफ्टची जागा",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "text",
+     "id": "h-site-sub",
+     "text": "सकाळ",
+     "x": 115,
+     "y": 380,
+     "size": 60,
+     "bold": false,
+     "color": "#7a4b2a",
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 115,
+       "y": 380,
+       "alpha": 1
+      }
+     ],
+     "from": 1.0
+    },
+    {
+     "type": "image",
+     "id": "nilesh-walk",
+     "path": "art/nilesh_walk.png",
+     "x": 760,
+     "y": 960,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 760,
+       "y": 960
+      },
+      {
+       "t": 3.996,
+       "x": 620,
+       "y": 960
+      },
+      {
+       "t": 5.709,
+       "x": 612,
+       "y": 960
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Nilesh walks up to the lift shaft with his clipboard"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The bare shaft fills the frame; Nilesh walks in from the right and stops in front of it.",
+    "background_ids": [
+     "site"
+    ],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-site",
+       "h-site-sub"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "arrive",
+      "role": "actor",
+      "layer_ids": [
+       "nilesh-walk"
+      ],
+      "region": {
+       "x": 600,
+       "y": 940,
+       "w": 520,
+       "h": 725
+      },
+      "intent": "Nilesh's walk to the shaft and his stop beside it"
+     }
+    ]
+   }
+  },
+  {
+   "start": 5.709,
+   "end": 12.296,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-think",
+     "text": "तो विचार करतो",
+     "x": 110,
+     "y": 230,
+     "size": 100,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "people",
+     "path": "art/lift_people.png",
+     "x": 120,
+     "y": 500,
+     "w": 420,
+     "keys": [
+      {
+       "t": 0.65,
+       "x": 120,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 6.587,
+       "x": 120,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A lift car full of the people who will ride it every day"
+     },
+     "from": 0.65
+    },
+    {
+     "type": "text",
+     "id": "people-t",
+     "text": "रोज किती लोक?",
+     "x": 130,
+     "y": 950,
+     "size": 58,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.65,
+       "x": 130,
+       "y": 950,
+       "alpha": 1
+      },
+      {
+       "t": 6.587,
+       "x": 130,
+       "y": 944,
+       "alpha": 1
+      }
+     ],
+     "from": 0.65
+    },
+    {
+     "type": "image",
+     "id": "warn",
+     "path": "art/warn.png",
+     "x": 700,
+     "y": 520,
+     "w": 300,
+     "keys": [
+      {
+       "t": 3.5,
+       "x": 700,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 6.587,
+       "x": 700,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "One wrong measurement becomes a danger"
+     },
+     "from": 3.5
+    },
+    {
+     "type": "text",
+     "id": "warn-t",
+     "text": "एक माप चुकलं तर?",
+     "x": 640,
+     "y": 830,
+     "size": 54,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 470,
+     "keys": [
+      {
+       "t": 3.5,
+       "x": 640,
+       "y": 830,
+       "alpha": 1
+      },
+      {
+       "t": 6.587,
+       "x": 640,
+       "y": 824,
+       "alpha": 1
+      }
+     ],
+     "from": 3.5
+    },
+    {
+     "type": "image",
+     "id": "nilesh-think",
+     "path": "art/nilesh_think.png",
+     "x": 420,
+     "y": 1060,
+     "w": 340,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 426,
+       "y": 1060
+      },
+      {
+       "t": 1.1,
+       "x": 414,
+       "y": 1060
+      },
+      {
+       "t": 2.2,
+       "x": 426,
+       "y": 1060
+      },
+      {
+       "t": 3.3,
+       "x": 414,
+       "y": 1060
+      },
+      {
+       "t": 4.4,
+       "x": 426,
+       "y": 1060
+      },
+      {
+       "t": 5.5,
+       "x": 414,
+       "y": 1060
+      },
+      {
+       "t": 6.587,
+       "x": 420,
+       "y": 1060
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Nilesh thinks it through"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "His two questions side by side, each with its picture; Nilesh thinking below them.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-think"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "questions",
+      "role": "information",
+      "layer_ids": [
+       "people",
+       "people-t",
+       "warn",
+       "warn-t"
+      ],
+      "region": {
+       "x": 110,
+       "y": 470,
+       "w": 1010,
+       "h": 580
+      },
+      "intent": "The people who will ride it and the cost of a wrong measurement"
+     },
+     {
+      "id": "thinker",
+      "role": "actor",
+      "layer_ids": [
+       "nilesh-think"
+      ],
+      "region": {
+       "x": 400,
+       "y": 1050,
+       "w": 380,
+       "h": 615
+      },
+      "intent": "Nilesh with his hand on his helmet, thinking"
+     }
+    ]
+   }
+  },
+  {
+   "start": 12.296,
+   "end": 18.21,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-measure",
+     "text": "प्रत्येक माप",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "shaft",
+     "path": "art/shaft.png",
+     "x": 380,
+     "y": 400,
+     "w": 520,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 380,
+       "y": 403
+      },
+      {
+       "t": 1.4,
+       "x": 380,
+       "y": 397
+      },
+      {
+       "t": 2.8,
+       "x": 380,
+       "y": 403
+      },
+      {
+       "t": 4.2,
+       "x": 380,
+       "y": 397
+      },
+      {
+       "t": 5.6,
+       "x": 380,
+       "y": 403
+      },
+      {
+       "t": 5.914,
+       "x": 380,
+       "y": 400
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The lift shaft in section: headroom on top, the pit below the floor"
+     }
+    },
+    {
+     "type": "image",
+     "id": "dim-w",
+     "path": "art/dim_h.png",
+     "x": 475,
+     "y": 885,
+     "w": 329,
+     "keys": [
+      {
+       "t": 0.65,
+       "x": 475,
+       "y": 885,
+       "alpha": 1
+      },
+      {
+       "t": 5.914,
+       "x": 475,
+       "y": 879,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Width across the shaft"
+     },
+     "from": 0.65
+    },
+    {
+     "type": "text",
+     "id": "lab-w",
+     "text": "रुंदी",
+     "x": 585,
+     "y": 925,
+     "size": 50,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 0.65,
+       "x": 585,
+       "y": 925,
+       "alpha": 1
+      },
+      {
+       "t": 5.914,
+       "x": 585,
+       "y": 919,
+       "alpha": 1
+      }
+     ],
+     "from": 0.65
+    },
+    {
+     "type": "image",
+     "id": "dim-d",
+     "path": "art/dim_d.png",
+     "x": 475,
+     "y": 1085,
+     "w": 130,
+     "keys": [
+      {
+       "t": 1.31,
+       "x": 475,
+       "y": 1085,
+       "alpha": 1
+      },
+      {
+       "t": 5.914,
+       "x": 475,
+       "y": 1079,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Depth into the shaft"
+     },
+     "from": 1.31
+    },
+    {
+     "type": "text",
+     "id": "lab-d",
+     "text": "खोली",
+     "x": 595,
+     "y": 1115,
+     "size": 50,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 1.31,
+       "x": 595,
+       "y": 1115,
+       "alpha": 1
+      },
+      {
+       "t": 5.914,
+       "x": 595,
+       "y": 1109,
+       "alpha": 1
+      }
+     ],
+     "from": 1.31
+    },
+    {
+     "type": "image",
+     "id": "dim-p",
+     "path": "art/dim_v.png",
+     "x": 865,
+     "y": 1206,
+     "w": 24,
+     "keys": [
+      {
+       "t": 2.01,
+       "x": 865,
+       "y": 1206,
+       "alpha": 1
+      },
+      {
+       "t": 5.914,
+       "x": 865,
+       "y": 1200,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Pit depth below the floor"
+     },
+     "from": 2.01
+    },
+    {
+     "type": "text",
+     "id": "lab-p",
+     "text": "खड्डा",
+     "x": 715,
+     "y": 1246,
+     "size": 50,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 2.01,
+       "x": 715,
+       "y": 1246,
+       "alpha": 1
+      },
+      {
+       "t": 5.914,
+       "x": 715,
+       "y": 1240,
+       "alpha": 1
+      }
+     ],
+     "from": 2.01
+    },
+    {
+     "type": "image",
+     "id": "dim-h",
+     "path": "art/dim_v.png",
+     "x": 865,
+     "y": 526,
+     "w": 28,
+     "keys": [
+      {
+       "t": 2.74,
+       "x": 865,
+       "y": 526,
+       "alpha": 1
+      },
+      {
+       "t": 5.914,
+       "x": 865,
+       "y": 520,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Headroom above the top floor"
+     },
+     "from": 2.74
+    },
+    {
+     "type": "text",
+     "id": "lab-h",
+     "text": "वरची जागा",
+     "x": 625,
+     "y": 576,
+     "size": 46,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 2.74,
+       "x": 625,
+       "y": 576,
+       "alpha": 1
+      },
+      {
+       "t": 5.914,
+       "x": 625,
+       "y": 570,
+       "alpha": 1
+      }
+     ],
+     "from": 2.74
+    },
+    {
+     "type": "image",
+     "id": "nilesh-tape",
+     "path": "art/nilesh_tape.png",
+     "x": 100,
+     "y": 1190,
+     "w": 280,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 105,
+       "y": 1190
+      },
+      {
+       "t": 0.9,
+       "x": 95,
+       "y": 1190
+      },
+      {
+       "t": 1.8,
+       "x": 105,
+       "y": 1190
+      },
+      {
+       "t": 2.7,
+       "x": 95,
+       "y": 1190
+      },
+      {
+       "t": 3.6,
+       "x": 105,
+       "y": 1190
+      },
+      {
+       "t": 4.5,
+       "x": 95,
+       "y": 1190
+      },
+      {
+       "t": 5.4,
+       "x": 105,
+       "y": 1190
+      },
+      {
+       "t": 5.914,
+       "x": 100,
+       "y": 1190
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Nilesh measures with his tape"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The shaft diagram in the centre, each measurement drawn on it as it is named; Nilesh with his tape at the bottom left.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-measure"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "diagram",
+      "role": "information",
+      "layer_ids": [
+       "shaft",
+       "dim-w",
+       "lab-w",
+       "dim-d",
+       "lab-d",
+       "dim-p",
+       "lab-p",
+       "dim-h",
+       "lab-h"
+      ],
+      "region": {
+       "x": 330,
+       "y": 380,
+       "w": 790,
+       "h": 1000
+      },
+      "intent": "The four measurements on the shaft"
+     },
+     {
+      "id": "measurer",
+      "role": "actor",
+      "layer_ids": [
+       "nilesh-tape"
+      ],
+      "region": {
+       "x": 90,
+       "y": 1180,
+       "w": 420,
+       "h": 485
+      },
+      "intent": "Nilesh pulling out his tape measure"
+     }
+    ]
+   }
+  },
+  {
+   "start": 18.21,
+   "end": 25.305,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-decide",
+     "text": "निर्णय",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "card-ok",
+     "path": "art/card_wide.png",
+     "x": 100,
+     "y": 500,
+     "w": 480,
+     "keys": [
+      {
+       "t": 1.68,
+       "x": 100,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 7.094,
+       "x": 100,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Everything right: the next step is approved"
+     },
+     "from": 1.68
+    },
+    {
+     "type": "text",
+     "id": "ok-t",
+     "text": "पुढचं पाऊल मंजूर",
+     "x": 140,
+     "y": 550,
+     "size": 48,
+     "bold": true,
+     "color": "#5f7a3a",
+     "w": 400,
+     "keys": [
+      {
+       "t": 1.68,
+       "x": 140,
+       "y": 550,
+       "alpha": 1
+      },
+      {
+       "t": 7.094,
+       "x": 140,
+       "y": 544,
+       "alpha": 1
+      }
+     ],
+     "from": 1.68
+    },
+    {
+     "type": "image",
+     "id": "tick-ok",
+     "path": "art/tick.png",
+     "x": 450,
+     "y": 610,
+     "w": 90,
+     "keys": [
+      {
+       "t": 2.18,
+       "x": 450,
+       "y": 610,
+       "alpha": 1
+      },
+      {
+       "t": 7.094,
+       "x": 450,
+       "y": 604,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Approved"
+     },
+     "from": 2.18
+    },
+    {
+     "type": "image",
+     "id": "card-back",
+     "path": "art/card_wide.png",
+     "x": 640,
+     "y": 500,
+     "w": 480,
+     "keys": [
+      {
+       "t": 4.09,
+       "x": 640,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 7.094,
+       "x": 640,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Something incomplete: sent back with the reason"
+     },
+     "from": 4.09
+    },
+    {
+     "type": "text",
+     "id": "back-t",
+     "text": "कारणासह परत",
+     "x": 680,
+     "y": 550,
+     "size": 48,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 400,
+     "keys": [
+      {
+       "t": 4.09,
+       "x": 680,
+       "y": 550,
+       "alpha": 1
+      },
+      {
+       "t": 7.094,
+       "x": 680,
+       "y": 544,
+       "alpha": 1
+      }
+     ],
+     "from": 4.09
+    },
+    {
+     "type": "image",
+     "id": "arrow-back",
+     "path": "art/back_arrow.png",
+     "x": 960,
+     "y": 590,
+     "w": 110,
+     "keys": [
+      {
+       "t": 4.59,
+       "x": 960,
+       "y": 590,
+       "alpha": 1
+      },
+      {
+       "t": 7.094,
+       "x": 960,
+       "y": 584,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Returned"
+     },
+     "from": 4.59
+    },
+    {
+     "type": "image",
+     "id": "nilesh-clip",
+     "path": "art/nilesh_clip.png",
+     "x": 440,
+     "y": 1000,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 440,
+       "y": 1004
+      },
+      {
+       "t": 0.6,
+       "x": 440,
+       "y": 996
+      },
+      {
+       "t": 1.2,
+       "x": 440,
+       "y": 1004
+      },
+      {
+       "t": 1.8,
+       "x": 440,
+       "y": 996
+      },
+      {
+       "t": 2.4,
+       "x": 440,
+       "y": 1004
+      },
+      {
+       "t": 3.0,
+       "x": 440,
+       "y": 996
+      },
+      {
+       "t": 3.6,
+       "x": 440,
+       "y": 1004
+      },
+      {
+       "t": 4.2,
+       "x": 440,
+       "y": 996
+      },
+      {
+       "t": 4.8,
+       "x": 440,
+       "y": 1004
+      },
+      {
+       "t": 5.4,
+       "x": 440,
+       "y": 996
+      },
+      {
+       "t": 6.0,
+       "x": 440,
+       "y": 1004
+      },
+      {
+       "t": 6.6,
+       "x": 440,
+       "y": 996
+      },
+      {
+       "t": 7.094,
+       "x": 440,
+       "y": 1000
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Nilesh writes his decision on the clipboard"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Two outcomes side by side, approve on the left and send back on the right; Nilesh writing below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-decide"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "outcomes",
+      "role": "information",
+      "layer_ids": [
+       "card-ok",
+       "ok-t",
+       "tick-ok",
+       "card-back",
+       "back-t",
+       "arrow-back"
+      ],
+      "region": {
+       "x": 90,
+       "y": 480,
+       "w": 1030,
+       "h": 300
+      },
+      "intent": "Approved, or returned with the reason"
+     },
+     {
+      "id": "writer",
+      "role": "actor",
+      "layer_ids": [
+       "nilesh-clip"
+      ],
+      "region": {
+       "x": 420,
+       "y": 980,
+       "w": 420,
+       "h": 685
+      },
+      "intent": "Nilesh writing on his clipboard"
+     }
+    ]
+   }
+  },
+  {
+   "start": 25.305,
+   "end": 32.064,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-fault",
+     "text": "त्रुटी",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "panel",
+     "path": "art/panel.png",
+     "x": 330,
+     "y": 460,
+     "w": 420,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 330,
+       "y": 462
+      },
+      {
+       "t": 1.5,
+       "x": 330,
+       "y": 458
+      },
+      {
+       "t": 3.0,
+       "x": 330,
+       "y": 462
+      },
+      {
+       "t": 4.5,
+       "x": 330,
+       "y": 458
+      },
+      {
+       "t": 6.0,
+       "x": 330,
+       "y": 462
+      },
+      {
+       "t": 6.759,
+       "x": 330,
+       "y": 460
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The electrical safety connection at the site"
+     }
+    },
+    {
+     "type": "image",
+     "id": "ring",
+     "path": "art/ring.png",
+     "x": 450,
+     "y": 740,
+     "w": 180,
+     "keys": [
+      {
+       "t": 3.73,
+       "x": 450,
+       "y": 740,
+       "alpha": 1
+      },
+      {
+       "t": 4.03,
+       "x": 444,
+       "y": 734,
+       "alpha": 1
+      },
+      {
+       "t": 6.759,
+       "x": 450,
+       "y": 740,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The fault in the earthing wire is circled"
+     },
+     "from": 3.73
+    },
+    {
+     "type": "text",
+     "id": "panel-t",
+     "text": "विद्युत सुरक्षा जोडणी",
+     "x": 250,
+     "y": 1050,
+     "size": 52,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 600,
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 250,
+       "y": 1050,
+       "alpha": 1
+      },
+      {
+       "t": 6.759,
+       "x": 250,
+       "y": 1044,
+       "alpha": 1
+      }
+     ],
+     "from": 0.8
+    },
+    {
+     "type": "image",
+     "id": "stop",
+     "path": "art/card_wide.png",
+     "x": 110,
+     "y": 1180,
+     "w": 560,
+     "keys": [
+      {
+       "t": 5.53,
+       "x": 110,
+       "y": 1180,
+       "alpha": 1
+      },
+      {
+       "t": 6.759,
+       "x": 110,
+       "y": 1174,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Work is stopped"
+     },
+     "from": 5.53
+    },
+    {
+     "type": "text",
+     "id": "stop-t",
+     "text": "काम थांबवा",
+     "x": 170,
+     "y": 1260,
+     "size": 76,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 5.53,
+       "x": 170,
+       "y": 1260,
+       "alpha": 1
+      },
+      {
+       "t": 6.759,
+       "x": 170,
+       "y": 1254,
+       "alpha": 1
+      }
+     ],
+     "from": 5.53
+    },
+    {
+     "type": "image",
+     "id": "nilesh-point",
+     "path": "art/nilesh_point.png",
+     "x": 760,
+     "y": 900,
+     "w": 330,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 765,
+       "y": 900
+      },
+      {
+       "t": 1.0,
+       "x": 755,
+       "y": 900
+      },
+      {
+       "t": 2.0,
+       "x": 765,
+       "y": 900
+      },
+      {
+       "t": 3.0,
+       "x": 755,
+       "y": 900
+      },
+      {
+       "t": 4.0,
+       "x": 765,
+       "y": 900
+      },
+      {
+       "t": 5.0,
+       "x": 755,
+       "y": 900
+      },
+      {
+       "t": 6.0,
+       "x": 765,
+       "y": 900
+      },
+      {
+       "t": 6.759,
+       "x": 760,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Nilesh points at the fault"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The panel with the circled fault on top; the stop card below it; Nilesh pointing from the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-fault"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "fault",
+      "role": "information",
+      "layer_ids": [
+       "panel",
+       "ring",
+       "panel-t",
+       "stop",
+       "stop-t"
+      ],
+      "region": {
+       "x": 100,
+       "y": 440,
+       "w": 760,
+       "h": 1220
+      },
+      "intent": "The fault and the instruction to stop"
+     },
+     {
+      "id": "pointer",
+      "role": "actor",
+      "layer_ids": [
+       "nilesh-point"
+      ],
+      "region": {
+       "x": 750,
+       "y": 890,
+       "w": 370,
+       "h": 775
+      },
+      "intent": "Nilesh pointing at the panel"
+     }
+    ]
+   }
+  },
+  {
+   "start": 32.064,
+   "end": 41.666,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-talk",
+     "text": "सागर आणि निलेश",
+     "x": 110,
+     "y": 230,
+     "size": 96,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "bubble",
+     "path": "art/bubble.png",
+     "x": 80,
+     "y": 470,
+     "w": 520,
+     "keys": [
+      {
+       "t": 0.5,
+       "x": 80,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 3.035,
+       "x": 80,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 3.435,
+       "x": 80,
+       "y": 470,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Sagar: 'but the work was to finish today!'"
+     },
+     "from": 0.5
+    },
+    {
+     "type": "text",
+     "id": "bubble-t",
+     "text": "आज काम पूर्ण करायचं होतं!",
+     "x": 120,
+     "y": 510,
+     "size": 44,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 440,
+     "keys": [
+      {
+       "t": 0.5,
+       "x": 120,
+       "y": 510,
+       "alpha": 1
+      },
+      {
+       "t": 3.035,
+       "x": 120,
+       "y": 510,
+       "alpha": 1
+      },
+      {
+       "t": 3.435,
+       "x": 120,
+       "y": 510,
+       "alpha": 0
+      }
+     ],
+     "from": 0.5
+    },
+    {
+     "type": "image",
+     "id": "card6",
+     "path": "art/card_summary.png",
+     "x": 620,
+     "y": 450,
+     "w": 500,
+     "keys": [
+      {
+       "t": 3.135,
+       "x": 620,
+       "y": 450,
+       "alpha": 1
+      },
+      {
+       "t": 9.601,
+       "x": 620,
+       "y": 444,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Nilesh's reason"
+     },
+     "from": 3.135
+    },
+    {
+     "type": "text",
+     "id": "card6-a",
+     "text": "उद्या कुणाच्या जीवाशी खेळू शकते",
+     "x": 665,
+     "y": 540,
+     "size": 46,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 410,
+     "keys": [
+      {
+       "t": 3.135,
+       "x": 665,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 9.601,
+       "x": 665,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "from": 3.135
+    },
+    {
+     "type": "text",
+     "id": "card6-b",
+     "text": "आज दुरुस्त करू, मग पुढे जाऊ",
+     "x": 665,
+     "y": 760,
+     "size": 46,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 410,
+     "keys": [
+      {
+       "t": 6.885,
+       "x": 665,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 9.601,
+       "x": 665,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "from": 6.885
+    },
+    {
+     "type": "image",
+     "id": "photo",
+     "path": "art/phone_fault.png",
+     "x": 430,
+     "y": 860,
+     "w": 160,
+     "keys": [
+      {
+       "t": 3.535,
+       "x": 430,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 9.601,
+       "x": 430,
+       "y": 854,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The photo of the fault on Nilesh's phone"
+     },
+     "from": 3.535
+    },
+    {
+     "type": "image",
+     "id": "sagar-annoyed",
+     "path": "art/sagar_annoyed.png",
+     "x": 110,
+     "y": 880,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 110,
+       "y": 880,
+       "alpha": 1
+      },
+      {
+       "t": 0.5,
+       "x": 120,
+       "y": 876
+      },
+      {
+       "t": 1.0,
+       "x": 108,
+       "y": 882
+      },
+      {
+       "t": 6.435,
+       "x": 112,
+       "y": 880,
+       "alpha": 1
+      },
+      {
+       "t": 6.785,
+       "x": 112,
+       "y": 880,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar, upset that the job is held up"
+     }
+    },
+    {
+     "type": "image",
+     "id": "sagar-ok",
+     "path": "art/sagar_ok.png",
+     "x": 112,
+     "y": 880,
+     "w": 400,
+     "keys": [
+      {
+       "t": 6.785,
+       "x": 112,
+       "y": 880,
+       "alpha": 1
+      },
+      {
+       "t": 9.601,
+       "x": 112,
+       "y": 876,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar sees the photo and agrees"
+     },
+     "from": 6.785
+    },
+    {
+     "type": "image",
+     "id": "nilesh-show",
+     "path": "art/nilesh_show.png",
+     "x": 700,
+     "y": 880,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 700,
+       "y": 883
+      },
+      {
+       "t": 1.2,
+       "x": 700,
+       "y": 877
+      },
+      {
+       "t": 2.4,
+       "x": 700,
+       "y": 883
+      },
+      {
+       "t": 3.6,
+       "x": 700,
+       "y": 877
+      },
+      {
+       "t": 4.8,
+       "x": 700,
+       "y": 883
+      },
+      {
+       "t": 6.0,
+       "x": 700,
+       "y": 877
+      },
+      {
+       "t": 7.2,
+       "x": 700,
+       "y": 883
+      },
+      {
+       "t": 8.4,
+       "x": 700,
+       "y": 877
+      },
+      {
+       "t": 9.6,
+       "x": 700,
+       "y": 883
+      },
+      {
+       "t": 9.601,
+       "x": 700,
+       "y": 880
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Nilesh shows him the photo"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Sagar on the left and Nilesh on the right, face to face; Sagar's bubble, then Nilesh's reason card and the photo between them.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-talk"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "words",
+      "role": "information",
+      "layer_ids": [
+       "bubble",
+       "bubble-t",
+       "card6",
+       "card6-a",
+       "card6-b",
+       "photo"
+      ],
+      "region": {
+       "x": 80,
+       "y": 430,
+       "w": 1040,
+       "h": 720
+      },
+      "intent": "What each of them says, and the photo"
+     },
+     {
+      "id": "pair",
+      "role": "actor",
+      "layer_ids": [
+       "sagar-annoyed",
+       "sagar-ok",
+       "nilesh-show"
+      ],
+      "region": {
+       "x": 100,
+       "y": 870,
+       "w": 1020,
+       "h": 795
+      },
+      "intent": "Sagar upset, then agreeing, while Nilesh explains with the photo"
+     }
+    ]
+   }
+  },
+  {
+   "start": 41.666,
+   "end": 47.912,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-recheck",
+     "text": "पुन्हा तपासणी",
+     "x": 110,
+     "y": 230,
+     "size": 100,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "checklist",
+     "path": "art/checklist.png",
+     "x": 100,
+     "y": 460,
+     "w": 760,
+     "keys": [
+      {
+       "t": 0.5,
+       "x": 100,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 100,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The inspection list: yes, no, not applicable"
+     },
+     "from": 0.5
+    },
+    {
+     "type": "text",
+     "id": "hdr0",
+     "text": "हो",
+     "x": 462,
+     "y": 540,
+     "size": 38,
+     "bold": true,
+     "color": "#4f6d8a",
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 462,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 462,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "from": 0.7
+    },
+    {
+     "type": "text",
+     "id": "hdr1",
+     "text": "नाही",
+     "x": 570,
+     "y": 540,
+     "size": 38,
+     "bold": true,
+     "color": "#4f6d8a",
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 570,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 570,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "from": 0.7
+    },
+    {
+     "type": "text",
+     "id": "hdr2",
+     "text": "लागू नाही",
+     "x": 685,
+     "y": 540,
+     "size": 38,
+     "bold": true,
+     "color": "#4f6d8a",
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 685,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 685,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "from": 0.7
+    },
+    {
+     "type": "text",
+     "id": "row0",
+     "text": "मापं",
+     "x": 140,
+     "y": 645,
+     "size": 44,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 310,
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 140,
+       "y": 645,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 140,
+       "y": 639,
+       "alpha": 1
+      }
+     ],
+     "from": 0.8
+    },
+    {
+     "type": "image",
+     "id": "tick0",
+     "path": "art/tick.png",
+     "x": 462,
+     "y": 632,
+     "w": 66,
+     "keys": [
+      {
+       "t": 1.2,
+       "x": 462,
+       "y": 632,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 462,
+       "y": 626,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "मापं: yes"
+     },
+     "from": 1.2
+    },
+    {
+     "type": "text",
+     "id": "row1",
+     "text": "खड्डा",
+     "x": 140,
+     "y": 765,
+     "size": 44,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 310,
+     "keys": [
+      {
+       "t": 0.95,
+       "x": 140,
+       "y": 765,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 140,
+       "y": 759,
+       "alpha": 1
+      }
+     ],
+     "from": 0.95
+    },
+    {
+     "type": "image",
+     "id": "tick1",
+     "path": "art/tick.png",
+     "x": 462,
+     "y": 752,
+     "w": 66,
+     "keys": [
+      {
+       "t": 1.35,
+       "x": 462,
+       "y": 752,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 462,
+       "y": 746,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "खड्डा: yes"
+     },
+     "from": 1.35
+    },
+    {
+     "type": "text",
+     "id": "row2",
+     "text": "विद्युत जोडणी",
+     "x": 140,
+     "y": 885,
+     "size": 44,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 310,
+     "keys": [
+      {
+       "t": 1.1,
+       "x": 140,
+       "y": 885,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 140,
+       "y": 879,
+       "alpha": 1
+      }
+     ],
+     "from": 1.1
+    },
+    {
+     "type": "text",
+     "id": "row3",
+     "text": "फोटो",
+     "x": 140,
+     "y": 1005,
+     "size": 44,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 310,
+     "keys": [
+      {
+       "t": 1.25,
+       "x": 140,
+       "y": 1005,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 140,
+       "y": 999,
+       "alpha": 1
+      }
+     ],
+     "from": 1.25
+    },
+    {
+     "type": "image",
+     "id": "tick3",
+     "path": "art/tick.png",
+     "x": 462,
+     "y": 992,
+     "w": 66,
+     "keys": [
+      {
+       "t": 1.65,
+       "x": 462,
+       "y": 992,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 462,
+       "y": 986,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "फोटो: yes"
+     },
+     "from": 1.65
+    },
+    {
+     "type": "image",
+     "id": "cross2",
+     "path": "art/cross.png",
+     "x": 572,
+     "y": 872,
+     "w": 62,
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 572,
+       "y": 872,
+       "alpha": 1
+      },
+      {
+       "t": 2.09,
+       "x": 572,
+       "y": 872,
+       "alpha": 1
+      },
+      {
+       "t": 2.49,
+       "x": 572,
+       "y": 872,
+       "alpha": 0
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Earthing: no, until it is repaired"
+     },
+     "from": 1.0
+    },
+    {
+     "type": "image",
+     "id": "tick2",
+     "path": "art/tick.png",
+     "x": 462,
+     "y": 872,
+     "w": 66,
+     "keys": [
+      {
+       "t": 2.79,
+       "x": 462,
+       "y": 872,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 462,
+       "y": 866,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Earthing: yes, after the repair"
+     },
+     "from": 2.79
+    },
+    {
+     "type": "image",
+     "id": "photo-fixed",
+     "path": "art/phone_fixed.png",
+     "x": 900,
+     "y": 520,
+     "w": 200,
+     "keys": [
+      {
+       "t": 0.5,
+       "x": 900,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 900,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The repair photo"
+     },
+     "from": 0.5
+    },
+    {
+     "type": "text",
+     "id": "done",
+     "text": "नोंद पूर्ण",
+     "x": 150,
+     "y": 1230,
+     "size": 60,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 4.77,
+       "x": 150,
+       "y": 1230,
+       "alpha": 1
+      },
+      {
+       "t": 6.246,
+       "x": 150,
+       "y": 1224,
+       "alpha": 1
+      }
+     ],
+     "from": 4.77
+    },
+    {
+     "type": "image",
+     "id": "nilesh-check",
+     "path": "art/nilesh_clip.png",
+     "x": 760,
+     "y": 1060,
+     "w": 330,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 760,
+       "y": 1064
+      },
+      {
+       "t": 0.6,
+       "x": 760,
+       "y": 1056
+      },
+      {
+       "t": 1.2,
+       "x": 760,
+       "y": 1064
+      },
+      {
+       "t": 1.8,
+       "x": 760,
+       "y": 1056
+      },
+      {
+       "t": 2.4,
+       "x": 760,
+       "y": 1064
+      },
+      {
+       "t": 3.0,
+       "x": 760,
+       "y": 1056
+      },
+      {
+       "t": 3.6,
+       "x": 760,
+       "y": 1064
+      },
+      {
+       "t": 4.2,
+       "x": 760,
+       "y": 1056
+      },
+      {
+       "t": 4.8,
+       "x": 760,
+       "y": 1064
+      },
+      {
+       "t": 5.4,
+       "x": 760,
+       "y": 1056
+      },
+      {
+       "t": 6.0,
+       "x": 760,
+       "y": 1064
+      },
+      {
+       "t": 6.246,
+       "x": 760,
+       "y": 1060
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Nilesh re-checks and signs off"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The checklist on the left with the earthing row turning from no to yes; the repair photo and Nilesh on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-recheck"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "list",
+      "role": "information",
+      "layer_ids": [
+       "checklist",
+       "hdr0",
+       "hdr1",
+       "hdr2",
+       "row0",
+       "tick0",
+       "row1",
+       "tick1",
+       "row2",
+       "row3",
+       "tick3",
+       "cross2",
+       "tick2",
+       "photo-fixed",
+       "done"
+      ],
+      "region": {
+       "x": 90,
+       "y": 440,
+       "w": 1030,
+       "h": 880
+      },
+      "intent": "The checklist, the repair photo and the completed record"
+     },
+     {
+      "id": "checker",
+      "role": "actor",
+      "layer_ids": [
+       "nilesh-check"
+      ],
+      "region": {
+       "x": 740,
+       "y": 1050,
+       "w": 380,
+       "h": 615
+      },
+      "intent": "Nilesh with his clipboard"
+     }
+    ]
+   }
+  },
+  {
+   "start": 47.912,
+   "end": 56.171,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-truth",
+     "text": "निलेशला उमगलेलं",
+     "x": 110,
+     "y": 230,
+     "size": 96,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "summary",
+     "path": "art/card_summary.png",
+     "x": 90,
+     "y": 470,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 90,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 8.259,
+       "x": 90,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "His rule, written line by line"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "tr-1",
+     "text": "फक्त हो म्हणणं — नाही",
+     "x": 140,
+     "y": 600,
+     "size": 52,
+     "bold": true,
+     "color": "#8c8273",
+     "w": 560,
+     "keys": [
+      {
+       "t": 0.75,
+       "x": 140,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 8.259,
+       "x": 140,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "from": 0.75
+    },
+    {
+     "type": "text",
+     "id": "tr-2",
+     "text": "योग्य ते योग्य",
+     "x": 140,
+     "y": 760,
+     "size": 62,
+     "bold": true,
+     "color": "#5f7a3a",
+     "w": 560,
+     "keys": [
+      {
+       "t": 2.86,
+       "x": 140,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 8.259,
+       "x": 140,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "from": 2.86
+    },
+    {
+     "type": "text",
+     "id": "tr-3",
+     "text": "अपूर्ण ते अपूर्ण",
+     "x": 140,
+     "y": 920,
+     "size": 62,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 560,
+     "keys": [
+      {
+       "t": 4.87,
+       "x": 140,
+       "y": 920,
+       "alpha": 1
+      },
+      {
+       "t": 8.259,
+       "x": 140,
+       "y": 914,
+       "alpha": 1
+      }
+     ],
+     "from": 4.87
+    },
+    {
+     "type": "image",
+     "id": "nilesh-smile",
+     "path": "art/nilesh_smile.png",
+     "x": 750,
+     "y": 920,
+     "w": 370,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 1.2,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 2.4,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 3.6,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 4.8,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 6.0,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 7.2,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 8.259,
+       "x": 750,
+       "y": 920
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Nilesh, at ease with the right call"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The summary card on the left, written line by line; Nilesh on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-truth"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "truth",
+      "role": "information",
+      "layer_ids": [
+       "summary",
+       "tr-1",
+       "tr-2",
+       "tr-3"
+      ],
+      "region": {
+       "x": 90,
+       "y": 460,
+       "w": 660,
+       "h": 790
+      },
+      "intent": "His three lines"
+     },
+     {
+      "id": "smile",
+      "role": "actor",
+      "layer_ids": [
+       "nilesh-smile"
+      ],
+      "region": {
+       "x": 740,
+       "y": 910,
+       "w": 380,
+       "h": 755
+      },
+      "intent": "Nilesh stands calmly beside his summary"
+     }
+    ]
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "time": 12.55,
+   "kind": "tap",
+   "gain": 0.05
+  },
+  {
+   "time": 13.91,
+   "kind": "tap",
+   "gain": 0.05
+  },
+  {
+   "time": 19.99,
+   "kind": "chime",
+   "gain": 0.04
+  },
+  {
+   "time": 21.9,
+   "kind": "paper",
+   "gain": 0.05
+  },
+  {
+   "time": 30.43,
+   "kind": "tap",
+   "gain": 0.07
+  },
+  {
+   "time": 44.06,
+   "kind": "chime",
+   "gain": 0.045
+  }
+ ],
+ "ambience": [
+  {
+   "path": "amb_site.wav",
+   "start": 0,
+   "end": 56.171,
+   "gain": 0.045,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music.wav",
+  "gain": 0.08
+ },
+ "portrait": {
+  "safe_area": {
+   "left": 0.06,
+   "right": 0.12,
+   "top": 0.08,
+   "bottom": 0.18
+  }
+ },
+ "reference_review": {
+  "author_id": "claude-code",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "Claude Code cloud container, CPU only, no image-generation tool",
+   "limitations": [
+    "Artwork drawn with a Python ink kit (b2ink.py), not an image model",
+    "Marathi narration from free edge-tts voices (marathi-voice skill); captions aligned per line, split at measured pauses",
+    "Music and ambience synthesised locally (original, no licence needed)"
+   ]
+  }
+ }
+}

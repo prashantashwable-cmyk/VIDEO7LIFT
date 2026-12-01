@@ -121,6 +121,18 @@ def stickman(d, hip, pose=None, scale=1.0, mood="calm", extras=()):
         dn = _pt(hip, p["torso"], 70 * k)           # hem below the hip
         poly(d, [(sh[0] - 24 * k * ux, sh[1] - 24 * k * uy), (sh[0] + 24 * k * ux, sh[1] + 24 * k * uy),
                  (dn[0] + 44 * k * ux, dn[1] + 44 * k * uy), (dn[0] - 44 * k * ux, dn[1] - 44 * k * uy)], col, 3.2 * k)
+    if any(e.startswith("vest") for e in extras):   # hi-vis safety vest with two reflective bands
+        sh = _pt(neck, 180 + p["torso"], -12 * k)
+        a = math.radians(p["torso"])
+        ux, uy = math.cos(a), -math.sin(a)
+        dn = _pt(hip, p["torso"], 6 * k)
+        pts4 = [(sh[0] - 30 * k * ux, sh[1] - 30 * k * uy), (sh[0] + 30 * k * ux, sh[1] + 30 * k * uy),
+                (dn[0] + 36 * k * ux, dn[1] + 36 * k * uy), (dn[0] - 36 * k * ux, dn[1] - 36 * k * uy)]
+        poly(d, pts4, (232, 120, 40), 3.2 * k)
+        for f in (0.45, 0.72):
+            l0 = (pts4[0][0] + (pts4[3][0] - pts4[0][0]) * f, pts4[0][1] + (pts4[3][1] - pts4[0][1]) * f)
+            r0 = (pts4[1][0] + (pts4[2][0] - pts4[1][0]) * f, pts4[1][1] + (pts4[2][1] - pts4[1][1]) * f)
+            line(d, [l0, r0], 6 * k, (236, 232, 210, 255), 0.4)
     if "tie" in extras:
         t0 = _pt(neck, 180 + p["torso"], -14 * k)
         poly(d, [(t0[0] - 7 * k, t0[1]), (t0[0] + 7 * k, t0[1]), (t0[0] + 10 * k, t0[1] + 70 * k),
@@ -166,6 +178,14 @@ def stickman(d, hip, pose=None, scale=1.0, mood="calm", extras=()):
         poly(d, [(cx - 44 * k, cy - 14 * k), (cx - 38 * k, cy - 36 * k), (cx, cy - 48 * k), (cx + 38 * k, cy - 36 * k),
                  (cx + 44 * k, cy - 14 * k)], PAL["slate"], 3 * k)
         line(d, [(cx + face * 20 * k, cy - 16 * k), (cx + face * 74 * k, cy - 10 * k)], 6 * k, (60, 70, 90, 255))
+    helmet = next((e for e in extras if e.startswith("helmet")), None)
+    if helmet:                              # hard hat: dome and brim
+        col = {"helmet_orange": (232, 120, 40), "helmet_white": (246, 242, 230)}.get(helmet, PAL["mustard"])
+        cx, cy = head_c
+        dome = [(cx + 46 * k * math.cos(math.radians(a)), cy - 14 * k - 40 * k * math.sin(math.radians(a))) for a in range(0, 181, 15)]
+        poly(d, dome, col, 3.4 * k)
+        line(d, [(cx - 58 * k, cy - 14 * k), (cx + 58 * k, cy - 14 * k)], 6 * k)
+        line(d, [(cx, cy - 54 * k), (cx, cy - 24 * k)], 3 * k)
     if "glasses" in extras:
         for dx in (-13, 13):
             circle(d, (ex + dx * k, head_c[1] - 6 * k), 10 * k, None, 2.4 * k, segs=18)
