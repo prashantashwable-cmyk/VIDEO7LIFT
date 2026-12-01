@@ -74,3 +74,12 @@ date; the packing list (machine, controller and governor serial numbers, challan
 finds a part missing at the site; Shekhar checks his record, owns the mistake and resends the part; the
 old argument crossed out and one shared record; his closing words. New kit extra: `beard`. Music:
 tanpura and a slow line on Lalit-like dawn notes.
+
+## Scene 11 — Vijay Kadam, licensed partner company (54 s)
+
+`film_stick/s11/`. Six shots: the licensed company and its experienced team; the small company's two
+questions (where is the next job, where is the bill stuck); the job opportunity on his phone (area,
+floors, start, payment shown; customer name, address and phone locked until the job is his); picking
+the team (Sagar as lead, two helpers, papers checked); the weekly account checked entry by entry and
+the payment path AIEC → company → technicians; Vijay's words to Sagar. Music: tanpura and a slow line on
+Bilawal.
