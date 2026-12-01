@@ -1,0 +1,66 @@
+{
+ "id": "C06_LINE_CU",
+ "character": "CHAR_MAHESH",
+ "duration": 8.833,
+ "yaw": -14,
+ "plate": "aiec/build/pilot/plates/warehouse.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.3,
+  "dist_end": 1.08,
+  "side": 0.12,
+  "look_drop": -0.12
+ },
+ "samples": 8,
+ "seed": 11,
+ "out_dir": "aiec/build/ch06/blend",
+ "lines": [
+  {
+   "wav": "aiec/build/voice/MAHESH_6ef571ee099a.wav",
+   "text": "प्रत्येक पार्ट कुठून आला, कुठे गेला आणि कोणत्या लिफ्टमध्ये वापरला — याचा हिशोब आता डिजिटल आहे.",
+   "tts": "प्रत्येक पार्ट कुठून आला, कुठे गेला आणि कोणत्या लिफ्टमध्ये वापरला — याचा हिशोब आता डिजिटल आहे.",
+   "start": 0.6
+  }
+ ],
+ "mirror_lights": false,
+ "lights": {
+  "key": 11.0,
+  "fill": 2.5,
+  "rim": 16.0,
+  "practical": 4.0
+ },
+ "light_colors": {
+  "key": [
+   0.92,
+   0.96,
+   1.0
+  ],
+  "fill": [
+   0.8,
+   0.82,
+   0.86
+  ],
+  "rim": [
+   0.85,
+   0.9,
+   1.0
+  ],
+  "practical": [
+   1.0,
+   0.75,
+   0.45
+  ]
+ },
+ "world": [
+  0.03,
+  0.03,
+  0.035
+ ],
+ "plate_strength": 1.0,
+ "exposure": -0.2,
+ "expr": {
+  "mouth-corner-puller": 0.12
+ }
+}

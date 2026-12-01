@@ -36,6 +36,14 @@ LOOKS = {  # plate -> lights, colours, world, exposure
                     "light_colors": {"key": WARM, "fill": [1.0, 0.9, 0.8], "rim": [1.0, 0.76, 0.52],
                                      "practical": [1.0, 0.7, 0.45]},
                     "world": [0.02, 0.018, 0.015], "plate_strength": 1.0, "exposure": -0.2},
+    "day_office": {"lights": {"key": 12.0, "fill": 3.5, "rim": 20.0, "practical": 3.0},  # daylight + tube light
+                   "light_colors": {"key": [1.0, 0.97, 0.92], "fill": [1.0, 0.88, 0.74], "rim": [0.94, 0.97, 1.0],
+                                    "practical": [1.0, 0.78, 0.5]},
+                   "world": [0.05, 0.05, 0.05], "plate_strength": 1.0, "exposure": -0.25},
+    "warehouse": {"lights": {"key": 11.0, "fill": 2.5, "rim": 16.0, "practical": 4.0},  # cool high-bay light
+                  "light_colors": {"key": [0.92, 0.96, 1.0], "fill": [0.8, 0.82, 0.86], "rim": [0.85, 0.9, 1.0],
+                                   "practical": [1.0, 0.75, 0.45]},
+                  "world": [0.03, 0.03, 0.035], "plate_strength": 1.0, "exposure": -0.2},
     "pit": {"lights": {"key": 7.0, "fill": 0.9, "rim": 12.0, "practical": 16.0},  # lift pit: work lamp + amber beacon
             "light_colors": {"key": [1.0, 0.8, 0.56], "fill": [0.7, 0.75, 0.85], "rim": [0.6, 0.72, 0.95],
                              "practical": [1.0, 0.45, 0.06]},

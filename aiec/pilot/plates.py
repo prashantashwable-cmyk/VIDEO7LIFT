@@ -96,9 +96,56 @@ def md_office():
     return base
 
 
+def site_office():  # project site cabin: drawings on the wall, window, tube light
+    img = grad((0.46, 0.45, 0.42), (0.26, 0.24, 0.21))
+    sh = [("rect", (620, 160, 1080, 900), (0.8, 0.85, 0.9))]  # window (daylight)
+    sh += [("rect", (60, 380, 520, 900), (0.55, 0.62, 0.72))]  # pinned drawing (blueprint blue)
+    sh += [("rect", (90 + 60 * k, 420, 96 + 60 * k, 860), (0.75, 0.8, 0.9)) for k in range(7)]
+    sh += [("rect", (40, 120, 560, 150), (1.0, 1.0, 0.95))]  # tube light
+    sh += [("ellipse", (180, 1150, 330, 1300), (0.9, 0.75, 0.1))]  # hard hat on the desk
+    sh += [("rect", (0, 1350, W, 1420), (0.18, 0.15, 0.12))]
+    return glow(img, sh, 13)
+
+
+def builder_office():  # warm wood, building model, window
+    img = grad((0.36, 0.28, 0.20), (0.18, 0.13, 0.09))
+    sh = [("rect", (0, 200, 470, 1100), (0.85, 0.82, 0.75))]  # window
+    sh += [("rect", (560, 640, 860, 1240), (0.55, 0.5, 0.42))]  # tower model
+    sh += [("rect", (585 + 50 * c, 680 + 70 * r, 615 + 50 * c, 720 + 70 * r), (0.95, 0.85, 0.55))
+           for r in range(7) for c in range(5)]
+    sh += [("ellipse", (880, 1060, 980, 1160), (1.0, 0.7, 0.35))]  # desk lamp
+    return glow(img, sh, 13)
+
+
+def warehouse():  # racks, cartons, high-bay lights
+    img = grad((0.20, 0.22, 0.25), (0.10, 0.10, 0.11))
+    sh = []
+    for x in (40, 380, 720):
+        sh.append(("rect", (x, 300, x + 300, 1500), (0.06, 0.07, 0.09)))  # rack frame
+        for r in range(5):
+            for c in range(3):
+                col = (0.45, 0.33, 0.2) if (r + c) % 2 else (0.5, 0.4, 0.25)
+                sh.append(("rect", (x + 10 + c * 95, 330 + r * 230, x + 90 + c * 95, 500 + r * 230), col))
+    sh += [("ellipse", (140 + 330 * k, 90, 260 + 330 * k, 150), (1.0, 1.0, 0.95)) for k in range(3)]  # high bays
+    return glow(img, sh, 12)
+
+
+def accounts_office():  # file shelves, window, desk monitor
+    img = grad((0.40, 0.40, 0.42), (0.22, 0.22, 0.24))
+    sh = [("rect", (640, 180, 1080, 950), (0.8, 0.85, 0.92))]  # window
+    for r in range(4):
+        for k in range(9):
+            col = [(0.6, 0.15, 0.12), (0.15, 0.25, 0.55), (0.75, 0.6, 0.15)][(r + k) % 3]
+            sh.append(("rect", (40 + k * 60, 300 + r * 230, 90 + k * 60, 500 + r * 230), col))  # binders
+    sh += [("rect", (300, 1180, 620, 1380), (0.3, 0.6, 0.85))]  # monitor
+    return glow(img, sh, 13)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("helpdesk", helpdesk), ("service", service), ("md_office", md_office)):
+    for name, fn in (("helpdesk", helpdesk), ("service", service), ("md_office", md_office),
+                     ("site_office", site_office), ("builder_office", builder_office),
+                     ("warehouse", warehouse), ("accounts_office", accounts_office)):
         fn().save(os.path.join(OUT, name + ".png"))
         print("plate", name)
 

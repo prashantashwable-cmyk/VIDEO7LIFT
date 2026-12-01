@@ -70,6 +70,7 @@ SPECS = {
     "CHAR_AMIT": _s(
         id="CHAR_AMIT", gender=1.0, age_years=34, height_m=1.73, muscle=0.66, weight=0.42,
         skin_tone=0.84, hair="short01", hair_color=BLACK_HAIR, eyebrows="eyebrow007",
+        props=["helmet"],
         clothes=[("clothes", "male_casualsuit05"), ("clothes", "shoes03")],
         details={"head/head-triangular.target.gz": 0.45, "head/head-scale-horiz-decr.target.gz": 0.25,
                  "mouth/mouth-scale-horiz-incr.target.gz": 0.3, "eyebrows/eyebrows-angle-up.target.gz": 0.3}),
@@ -137,7 +138,7 @@ ALL_SPECS = {**SPECS, **SUPPORT}
 
 PROPS_TODO = {  # bible items the CC0 system pack has no garment for and props.py does not build yet
     "CHAR_SANTOSH": ["tool bag"],
-    "CHAR_AMIT": ["safety helmet (props.helmet can be reused)", "reflective vest"],
+    "CHAR_AMIT": ["reflective vest"],
     "CHAR_ASHOK": ["safety helmet (props.helmet can be reused)"],
     "CHAR_SNEHA": ["saree (bible: saree or formal dress; formal dress used)"],
     "CHAR_DESHMUKH": ["white kurta (cream shirt + trousers used)"],

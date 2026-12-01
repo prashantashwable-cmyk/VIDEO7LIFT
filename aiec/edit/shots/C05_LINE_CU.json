@@ -1,0 +1,66 @@
+{
+ "id": "C05_LINE_CU",
+ "character": "CHAR_ROHAN",
+ "duration": 8.0,
+ "yaw": 14,
+ "plate": "aiec/build/pilot/plates/builder_office.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.3,
+  "dist_end": 1.08,
+  "side": -0.12,
+  "look_drop": -0.12
+ },
+ "samples": 8,
+ "seed": 11,
+ "out_dir": "aiec/build/ch05/blend",
+ "lines": [
+  {
+   "wav": "aiec/build/voice/ROHAN_70d628a5746c.wav",
+   "text": "आता लीड हरवत नाही. प्रत्येक ग्राहकाला पुढची कृती आणि फॉलोअप वेळ ठरलेली आहे.",
+   "tts": "आता लीड हरवत नाही. प्रत्येक ग्राहकाला पुढची कृती आणि फॉलोअप वेळ ठरलेली आहे.",
+   "start": 0.6
+  }
+ ],
+ "mirror_lights": true,
+ "lights": {
+  "key": 12.0,
+  "fill": 3.5,
+  "rim": 20.0,
+  "practical": 3.0
+ },
+ "light_colors": {
+  "key": [
+   1.0,
+   0.97,
+   0.92
+  ],
+  "fill": [
+   1.0,
+   0.88,
+   0.74
+  ],
+  "rim": [
+   0.94,
+   0.97,
+   1.0
+  ],
+  "practical": [
+   1.0,
+   0.78,
+   0.5
+  ]
+ },
+ "world": [
+  0.05,
+  0.05,
+  0.05
+ ],
+ "plate_strength": 1.0,
+ "exposure": -0.25,
+ "expr": {
+  "mouth-corner-puller": 0.12
+ }
+}
