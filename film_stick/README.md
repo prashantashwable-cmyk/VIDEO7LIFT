@@ -83,3 +83,12 @@ floors, start, payment shown; customer name, address and phone locked until the 
 the team (Sagar as lead, two helpers, papers checked); the weekly account checked entry by entry and
 the payment path AIEC → company → technicians; Vijay's words to Sagar. Music: tanpura and a slow line on
 Bilawal.
+
+## Scene 12 — Sagar, technician (54 s)
+
+`film_stick/s12/` (site background, ambience and morning score shared with scene 09). Eight shots: the
+morning whistle; today's step on his phone and attendance on arrival; the safety check (helmet,
+harness, barricades, scaffold) and photo; the door check shown to a second technician, which Sagar
+finds a chore; the second look finds a small mistake; Sagar's realisation that a second look is a
+second chance at safety, not distrust; stopping work for a reason (rain, a short delivery) with no
+blame; his closing words.
