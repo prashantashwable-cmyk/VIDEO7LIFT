@@ -12,7 +12,9 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 WHO = {"NARRATOR_M": "निवेदक", "NARRATOR_F": "निवेदिका", "RAJESH": "राजेश सर", "POOJA_PHONE": "पूजा (फोनवर)",
-       "POOJA": "पूजा", "VIKRAM": "विक्रम", "SANTOSH": "संतोष", "DESHMUKH": "देशमुख काका"}
+       "POOJA": "पूजा", "VIKRAM": "विक्रम", "SANTOSH": "संतोष", "DESHMUKH": "देशमुख काका", "AMIT": "अमित",
+       "ROHAN": "रोहन", "MAHESH": "महेश", "SNEHA": "स्नेहा", "ASHOK": "अशोक", "SUNIL": "सुनील", "KAVITA": "कविता",
+       "CUSTOMER": "ग्राहक"}
 
 
 def mmss(t):
@@ -20,7 +22,8 @@ def mmss(t):
 
 
 def main():
-    seqs = sys.argv[1:] or ["ch00", "ch01", "ch02", "ch03"]
+    seqs = sys.argv[1:] or sorted(d for d in os.listdir(os.path.join(ROOT, "aiec", "build"))
+                                  if d.startswith("ch") and os.path.exists(os.path.join(ROOT, "aiec", "build", d, "timeline.json")))
     out = ["# Script review — lines in the built chapters", "",
            "`blueprint` = verbatim from the blueprint · `derived` = narration made from a blueprint description "
            "(quoted; **needs approval**) · `proof` = written for the 60 s proof (**needs approval**).", ""]
