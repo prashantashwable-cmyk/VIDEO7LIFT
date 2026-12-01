@@ -1,0 +1,52 @@
+{
+ "id": "C08_POOJA_AFTER",
+ "character": "CHAR_POOJA",
+ "duration": 6.0,
+ "yaw": 16,
+ "plate": "aiec/build/pilot/plates/helpdesk.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.25,
+  "dist_end": 1.08,
+  "side": -0.12,
+  "look_drop": -0.1
+ },
+ "samples": 8,
+ "seed": 15,
+ "out_dir": "aiec/build/ch08/blend",
+ "lines": [],
+ "mirror_lights": true,
+ "lights": {
+  "key": 9.0,
+  "fill": 1.6,
+  "rim": 18.0,
+  "practical": 6.0
+ },
+ "light_colors": {
+  "key": [
+   0.74,
+   0.86,
+   1.0
+  ],
+  "rim": [
+   0.55,
+   0.7,
+   1.0
+  ],
+  "practical": [
+   1.0,
+   0.66,
+   0.36
+  ]
+ },
+ "plate_strength": 0.9,
+ "expr": {
+  "mouth-corner-puller": 0.2
+ },
+ "look": {
+  "pitch": 1.0,
+  "yaw": 4.0
+ }
+}

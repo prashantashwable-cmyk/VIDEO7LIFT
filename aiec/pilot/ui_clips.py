@@ -118,11 +118,31 @@ def montage(s, out):
     assert k == s["frames"], (s["id"], k, s["frames"])
 
 
+def grid(s, out):
+    """Parallel cuts: four sources in a 2x2 split screen. tiles: [[src, start_frame], ...] (frames
+    folders or "ui:<state>"), each panel 540x960 with a thin gutter."""
+    n = s["frames"]
+    tiles = []
+    for src, first in s["tiles"]:
+        if src.startswith("ui:"):
+            im = load(os.path.join(B, "ui", src[3:] + ".png"))
+            tiles.append(lambda i, im=im: im)
+        else:
+            fs = frames_of(src)
+            tiles.append(lambda i, fs=fs, first=first: load(fs[min(len(fs) - 1, first - 1 + i)]))
+    for k in range(n):
+        canvas = Image.new("RGB", (W, H), (8, 12, 22))
+        for j, tile in enumerate(tiles):
+            im = tile(k).resize((W // 2 - 6, H // 2 - 6), Image.LANCZOS)
+            canvas.paste(im, ((j % 2) * (W // 2) + 3, (j // 2) * (H // 2) + 3))
+        write(out, k, canvas)
+
+
 def main():
     tl = json.load(open(os.path.join(B, "timeline.json"), encoding="utf-8"))
     only = sys.argv[1:]
     for s in tl["shots"]:
-        if s["kind"] not in ("ui", "montage") or (only and s["id"] not in only):
+        if s["kind"] not in ("ui", "montage", "grid") or (only and s["id"] not in only):
             continue
         out = os.path.join(B, "frames", s["id"])
         os.makedirs(out, exist_ok=True)
@@ -130,6 +150,8 @@ def main():
             os.remove(os.path.join(out, f))
         if s["kind"] == "montage":
             montage(s, out)
+        elif s["kind"] == "grid":
+            grid(s, out)
         elif s.get("ui") == "rewind":
             rewind(s, tl, out)
         elif s.get("ui") == "finale":

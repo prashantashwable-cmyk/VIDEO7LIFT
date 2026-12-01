@@ -44,7 +44,7 @@ const SIGNS = [['board', 1600, 700], ['plaque', 600, 260], ['notice1', 800, 1100
   for (const s of tl.shots) {
     const pages = s.ui_pages || {};
     for (const [st] of (s.states || [])) states.set(st, pages[st] || [st, null]);
-    for (const [src] of (s.segments || [])) if (src.startsWith('ui:')) states.set(src.slice(3), pages[src.slice(3)] || [src.slice(3), null]);
+    for (const [src] of [...(s.segments || []), ...(s.tiles || [])]) if (src.startsWith('ui:')) states.set(src.slice(3), pages[src.slice(3)] || [src.slice(3), null]);
   }
   for (const [st, [pg, data]] of states) await shot(pg, path.join(B, 'ui', st + '.png'), data);
 

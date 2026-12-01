@@ -44,6 +44,10 @@ LOOKS = {  # plate -> lights, colours, world, exposure
                   "light_colors": {"key": [0.92, 0.96, 1.0], "fill": [0.8, 0.82, 0.86], "rim": [0.85, 0.9, 1.0],
                                    "practical": [1.0, 0.75, 0.45]},
                   "world": [0.03, 0.03, 0.035], "plate_strength": 1.0, "exposure": -0.2},
+    "machine_room": {"lights": {"key": 10.0, "fill": 2.0, "rim": 15.0, "practical": 5.0},  # tube light + panel LEDs
+                     "light_colors": {"key": [0.95, 0.98, 1.0], "fill": [0.75, 0.8, 0.85], "rim": [0.8, 0.9, 1.0],
+                                      "practical": [0.4, 1.0, 0.55]},
+                     "world": [0.03, 0.035, 0.035], "plate_strength": 1.0, "exposure": -0.2},
     "pit": {"lights": {"key": 7.0, "fill": 0.9, "rim": 12.0, "practical": 16.0},  # lift pit: work lamp + amber beacon
             "light_colors": {"key": [1.0, 0.8, 0.56], "fill": [0.7, 0.75, 0.85], "rim": [0.6, 0.72, 0.95],
                              "practical": [1.0, 0.45, 0.06]},

@@ -1,0 +1,65 @@
+{
+ "id": "C09_BEFORE_CU",
+ "character": "CHAR_ASHOK",
+ "duration": 7.458,
+ "yaw": -14,
+ "plate": "aiec/build/pilot/plates/machine_room.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.35,
+  "dist_end": 1.2,
+  "side": 0.12,
+  "look_drop": -0.13
+ },
+ "samples": 8,
+ "seed": 13,
+ "out_dir": "aiec/build/ch09/blend",
+ "lines": [],
+ "mirror_lights": false,
+ "lights": {
+  "key": 10.0,
+  "fill": 2.0,
+  "rim": 15.0,
+  "practical": 5.0
+ },
+ "light_colors": {
+  "key": [
+   0.95,
+   0.98,
+   1.0
+  ],
+  "fill": [
+   0.75,
+   0.8,
+   0.85
+  ],
+  "rim": [
+   0.8,
+   0.9,
+   1.0
+  ],
+  "practical": [
+   0.4,
+   1.0,
+   0.55
+  ]
+ },
+ "world": [
+  0.03,
+  0.035,
+  0.035
+ ],
+ "plate_strength": 1.0,
+ "exposure": -0.2,
+ "expr": {
+  "eyebrows-left-inner-up": 0.3,
+  "eyebrows-right-inner-up": 0.3,
+  "mouth-depression": 0.12
+ },
+ "look": {
+  "pitch": 13.0,
+  "yaw": -4.0
+ }
+}

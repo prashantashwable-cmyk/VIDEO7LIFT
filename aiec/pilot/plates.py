@@ -141,11 +141,23 @@ def accounts_office():  # file shelves, window, desk monitor
     return glow(img, sh, 13)
 
 
+def machine_room():  # lift machine room: green traction machine, governor, controller panel LEDs
+    img = grad((0.24, 0.26, 0.27), (0.12, 0.12, 0.12))
+    sh = [("rect", (80, 820, 560, 1300), (0.12, 0.3, 0.18))]  # machine body
+    sh += [("ellipse", (180, 640, 460, 920), (0.25, 0.27, 0.3))]  # sheave
+    sh += [("ellipse", (640, 760, 820, 940), (0.65, 0.55, 0.12))]  # governor (yellow)
+    sh += [("rect", (860, 420, 1060, 1300), (0.2, 0.22, 0.25))]  # controller cabinet
+    sh += [("ellipse", (900 + 40 * (k % 3), 520 + 50 * (k // 3), 920 + 40 * (k % 3), 540 + 50 * (k // 3)),
+            (0.2, 1.0, 0.4) if k % 4 else (1.0, 0.3, 0.2)) for k in range(12)]
+    sh += [("rect", (60, 120, 1020, 160), (1.0, 1.0, 0.95))]  # tube light
+    return glow(img, sh, 12)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, fn in (("helpdesk", helpdesk), ("service", service), ("md_office", md_office),
                      ("site_office", site_office), ("builder_office", builder_office),
-                     ("warehouse", warehouse), ("accounts_office", accounts_office)):
+                     ("warehouse", warehouse), ("accounts_office", accounts_office), ("machine_room", machine_room)):
         fn().save(os.path.join(OUT, name + ".png"))
         print("plate", name)
 
