@@ -1,0 +1,3148 @@
+{
+ "version": 1,
+ "style": "B2",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "font": "fonts/Kalam-Bold.ttf",
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0.3
+ },
+ "captions": [
+  {
+   "start": 0.15,
+   "end": 2.01,
+   "text": "शेखरच्या गोदामात"
+  },
+  {
+   "start": 2.01,
+   "end": 3.18,
+   "text": "पहाटेपासून"
+  },
+  {
+   "start": 3.18,
+   "end": 3.93,
+   "text": "हालचाल असते."
+  },
+  {
+   "start": 3.93,
+   "end": 4.9,
+   "text": "तपासणी,"
+  },
+  {
+   "start": 4.9,
+   "end": 5.75,
+   "text": "शिक्के,"
+  },
+  {
+   "start": 5.75,
+   "end": 6.512,
+   "text": "मोजणी."
+  },
+  {
+   "start": 6.812,
+   "end": 8.372,
+   "text": "एक चुकीचा क्रमांक,"
+  },
+  {
+   "start": 8.372,
+   "end": 9.592,
+   "text": "एक कमी भाग,"
+  },
+  {
+   "start": 9.592,
+   "end": 10.872,
+   "text": "म्हणजे अनेकांचं"
+  },
+  {
+   "start": 10.872,
+   "end": 11.792,
+   "text": "काम थांबतं."
+  },
+  {
+   "start": 12.192,
+   "end": 13.542,
+   "text": "आता त्याला ऑर्डर"
+  },
+  {
+   "start": 13.542,
+   "end": 14.592,
+   "text": "स्पष्ट दिसते."
+  },
+  {
+   "start": 14.592,
+   "end": 16.112,
+   "text": "किती वस्तू,"
+  },
+  {
+   "start": 16.112,
+   "end": 17.092,
+   "text": "आणि कोणत्या"
+  },
+  {
+   "start": 17.092,
+   "end": 18.077,
+   "text": "तारखेपर्यंत."
+  },
+  {
+   "start": 18.377,
+   "end": 20.037,
+   "text": "तो ऑर्डर स्वीकारतो,"
+  },
+  {
+   "start": 20.037,
+   "end": 21.287,
+   "text": "आणि पाठवणीची"
+  },
+  {
+   "start": 21.287,
+   "end": 22.235,
+   "text": "तारीख देतो."
+  },
+  {
+   "start": 22.635,
+   "end": 24.435,
+   "text": "पाठवण्यापूर्वी मशीन,"
+  },
+  {
+   "start": 24.435,
+   "end": 25.335,
+   "text": "कंट्रोलर,"
+  },
+  {
+   "start": 25.335,
+   "end": 27.335,
+   "text": "गव्हर्नरचे क्रमांक,"
+  },
+  {
+   "start": 27.335,
+   "end": 28.665,
+   "text": "चलन आणि शिक्का,"
+  },
+  {
+   "start": 28.665,
+   "end": 29.945,
+   "text": "सगळं नोंदवतो."
+  },
+  {
+   "start": 29.945,
+   "end": 31.22,
+   "text": "फोटो घेतो."
+  },
+  {
+   "start": 31.67,
+   "end": 33.24,
+   "text": "साइटवर सागर"
+  },
+  {
+   "start": 33.24,
+   "end": 34.02,
+   "text": "मोजणी करतो."
+  },
+  {
+   "start": 34.02,
+   "end": 35.94,
+   "text": "एका पेटीत एक"
+  },
+  {
+   "start": 35.94,
+   "end": 37.05,
+   "text": "भाग कमी आहे."
+  },
+  {
+   "start": 37.05,
+   "end": 38.969,
+   "text": "फोटोसह नोंद होते."
+  },
+  {
+   "start": 39.319,
+   "end": 40.279,
+   "text": "चूक आमच्या"
+  },
+  {
+   "start": 40.279,
+   "end": 41.259,
+   "text": "बाजूने झाली."
+  },
+  {
+   "start": 41.259,
+   "end": 43.575,
+   "text": "भाग आज पुन्हा पाठवतो."
+  },
+  {
+   "start": 43.975,
+   "end": 45.925,
+   "text": "आता फोनवर वाद नाही."
+  },
+  {
+   "start": 45.925,
+   "end": 48.057,
+   "text": "दोघांकडे एकच नोंद."
+  },
+  {
+   "start": 48.507,
+   "end": 50.427,
+   "text": "माझी जबाबदारी योग्य"
+  },
+  {
+   "start": 50.427,
+   "end": 51.407,
+   "text": "माल पाठवण्याची."
+  },
+  {
+   "start": 51.407,
+   "end": 53.347,
+   "text": "तुमची जबाबदारी योग्य"
+  },
+  {
+   "start": 53.347,
+   "end": 54.66,
+   "text": "माहिती देण्याची."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "end": 6.562,
+   "layers": [
+    {
+     "type": "image",
+     "id": "warehouse",
+     "path": "art/warehouse_room.png",
+     "x": 0,
+     "y": 420,
+     "w": 1280
+    },
+    {
+     "type": "text",
+     "id": "h-wh",
+     "text": "गोदाम",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "text",
+     "id": "h-wh-sub",
+     "text": "पहाट",
+     "x": 115,
+     "y": 380,
+     "size": 60,
+     "bold": false,
+     "color": "#7a4b2a",
+     "keys": [
+      {
+       "t": 1.0,
+       "x": 115,
+       "y": 380,
+       "alpha": 1
+      }
+     ],
+     "from": 1.0
+    },
+    {
+     "type": "image",
+     "id": "table",
+     "path": "art/table.png",
+     "x": 180,
+     "y": 1372,
+     "w": 360
+    },
+    {
+     "type": "image",
+     "id": "box",
+     "path": "art/box_closed.png",
+     "x": 210,
+     "y": 1180,
+     "w": 300
+    },
+    {
+     "type": "image",
+     "id": "tick-box",
+     "path": "art/tick.png",
+     "x": 420,
+     "y": 1120,
+     "w": 90,
+     "keys": [
+      {
+       "t": 4.33,
+       "x": 420,
+       "y": 1120,
+       "alpha": 1
+      },
+      {
+       "t": 6.562,
+       "x": 420,
+       "y": 1114,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The box has been checked"
+     },
+     "from": 4.33
+    },
+    {
+     "type": "image",
+     "id": "mark",
+     "path": "art/stamp_mark.png",
+     "x": 260,
+     "y": 1290,
+     "w": 150,
+     "keys": [
+      {
+       "t": 5.45,
+       "x": 260,
+       "y": 1290,
+       "alpha": 1
+      },
+      {
+       "t": 6.562,
+       "x": 260,
+       "y": 1284,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The box gets its stamp"
+     },
+     "from": 5.45
+    },
+    {
+     "type": "image",
+     "id": "shekhar",
+     "path": "art/shekhar_stamp.png",
+     "x": 480,
+     "y": 940,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 480,
+       "y": 930
+      },
+      {
+       "t": 0.6,
+       "x": 486,
+       "y": 925
+      },
+      {
+       "t": 1.2,
+       "x": 480,
+       "y": 930
+      },
+      {
+       "t": 1.8,
+       "x": 486,
+       "y": 925
+      },
+      {
+       "t": 2.4,
+       "x": 480,
+       "y": 930
+      },
+      {
+       "t": 3.0,
+       "x": 486,
+       "y": 925
+      },
+      {
+       "t": 3.6,
+       "x": 480,
+       "y": 930
+      },
+      {
+       "t": 4.2,
+       "x": 486,
+       "y": 925
+      },
+      {
+       "t": 4.7,
+       "x": 480,
+       "y": 930
+      },
+      {
+       "t": 5.0,
+       "x": 480,
+       "y": 948
+      },
+      {
+       "t": 5.4,
+       "x": 480,
+       "y": 936
+      },
+      {
+       "t": 6.1,
+       "x": 486,
+       "y": 930
+      },
+      {
+       "t": 6.562,
+       "x": 480,
+       "y": 936
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Shekhar stamps the checked box"
+     }
+    },
+    {
+     "type": "image",
+     "id": "count-card",
+     "path": "art/card_wide.png",
+     "x": 740,
+     "y": 1230,
+     "w": 360,
+     "keys": [
+      {
+       "t": 6.15,
+       "x": 740,
+       "y": 1230,
+       "alpha": 1
+      },
+      {
+       "t": 6.562,
+       "x": 740,
+       "y": 1224,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The count is noted"
+     },
+     "from": 6.15
+    },
+    {
+     "type": "text",
+     "id": "count",
+     "text": "मोजणी : १ २ ३",
+     "x": 775,
+     "y": 1275,
+     "size": 46,
+     "bold": true,
+     "color": "#4f6d8a",
+     "keys": [
+      {
+       "t": 6.15,
+       "x": 775,
+       "y": 1275,
+       "alpha": 1
+      },
+      {
+       "t": 6.562,
+       "x": 775,
+       "y": 1269,
+       "alpha": 1
+      }
+     ],
+     "from": 6.15
+    }
+   ],
+   "portrait": {
+    "intent": "The warehouse at dawn; Shekhar stamps a box at the front while the count is noted.",
+    "background_ids": [
+     "warehouse",
+     "table",
+     "box"
+    ],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-wh",
+       "h-wh-sub"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "work",
+      "role": "actor",
+      "layer_ids": [
+       "tick-box",
+       "mark",
+       "shekhar",
+       "count-card",
+       "count"
+      ],
+      "region": {
+       "x": 200,
+       "y": 920,
+       "w": 920,
+       "h": 745
+      },
+      "intent": "Checking, stamping and counting one box"
+     }
+    ]
+   }
+  },
+  {
+   "start": 6.562,
+   "end": 11.942,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-err",
+     "text": "एक चूक",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "tag",
+     "path": "art/tag.png",
+     "x": 120,
+     "y": 560,
+     "w": 260,
+     "keys": [
+      {
+       "t": 0.65,
+       "x": 120,
+       "y": 560,
+       "alpha": 1
+      },
+      {
+       "t": 5.38,
+       "x": 120,
+       "y": 554,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A wrong serial number"
+     },
+     "from": 0.65
+    },
+    {
+     "type": "image",
+     "id": "tag-x",
+     "path": "art/cross.png",
+     "x": 300,
+     "y": 540,
+     "w": 80,
+     "keys": [
+      {
+       "t": 1.05,
+       "x": 300,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 5.38,
+       "x": 300,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "It is wrong"
+     },
+     "from": 1.05
+    },
+    {
+     "type": "image",
+     "id": "short",
+     "path": "art/box_short.png",
+     "x": 430,
+     "y": 500,
+     "w": 300,
+     "keys": [
+      {
+       "t": 2.21,
+       "x": 430,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 5.38,
+       "x": 430,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A part short in the crate"
+     },
+     "from": 2.21
+    },
+    {
+     "type": "image",
+     "id": "arrow",
+     "path": "art/arrow.png",
+     "x": 740,
+     "y": 600,
+     "w": 90,
+     "keys": [
+      {
+       "t": 3.43,
+       "x": 740,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 5.38,
+       "x": 740,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "and so"
+     },
+     "from": 3.43
+    },
+    {
+     "type": "image",
+     "id": "idle",
+     "path": "art/idle_workers.png",
+     "x": 830,
+     "y": 500,
+     "w": 290,
+     "keys": [
+      {
+       "t": 3.73,
+       "x": 830,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 5.38,
+       "x": 830,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "People at the site are left waiting"
+     },
+     "from": 3.73
+    },
+    {
+     "type": "text",
+     "id": "stop-t",
+     "text": "अनेकांचं काम थांबतं",
+     "x": 160,
+     "y": 860,
+     "size": 64,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 900,
+     "keys": [
+      {
+       "t": 4.41,
+       "x": 160,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 5.38,
+       "x": 160,
+       "y": 854,
+       "alpha": 1
+      }
+     ],
+     "from": 4.41
+    },
+    {
+     "type": "image",
+     "id": "shekhar-worry",
+     "path": "art/shekhar_worry.png",
+     "x": 440,
+     "y": 1040,
+     "w": 360,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 446,
+       "y": 1040
+      },
+      {
+       "t": 1.1,
+       "x": 434,
+       "y": 1040
+      },
+      {
+       "t": 2.2,
+       "x": 446,
+       "y": 1040
+      },
+      {
+       "t": 3.3,
+       "x": 434,
+       "y": 1040
+      },
+      {
+       "t": 4.4,
+       "x": 446,
+       "y": 1040
+      },
+      {
+       "t": 5.38,
+       "x": 440,
+       "y": 1040
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Shekhar knows what one slip costs"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "A wrong tag and a short crate lead to workers left waiting; Shekhar, worried, below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-err"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "chain",
+      "role": "information",
+      "layer_ids": [
+       "tag",
+       "tag-x",
+       "short",
+       "arrow",
+       "idle",
+       "stop-t"
+      ],
+      "region": {
+       "x": 100,
+       "y": 470,
+       "w": 1020,
+       "h": 500
+      },
+      "intent": "Wrong number, missing part, everyone waiting"
+     },
+     {
+      "id": "worry",
+      "role": "actor",
+      "layer_ids": [
+       "shekhar-worry"
+      ],
+      "region": {
+       "x": 420,
+       "y": 1030,
+       "w": 400,
+       "h": 635
+      },
+      "intent": "Shekhar with his hand on his head"
+     }
+    ]
+   }
+  },
+  {
+   "start": 11.942,
+   "end": 22.385,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-order",
+     "text": "ऑर्डर",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "phone",
+     "path": "art/phone_order.png",
+     "x": 120,
+     "y": 450,
+     "w": 440,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 120,
+       "y": 450,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 120,
+       "y": 444,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Shekhar's own order, on his phone"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "ph-title",
+     "text": "AIEC ऑर्डर",
+     "x": 170,
+     "y": 490,
+     "size": 46,
+     "bold": true,
+     "color": "#ffffff",
+     "keys": [
+      {
+       "t": 0.8,
+       "x": 170,
+       "y": 490,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 170,
+       "y": 484,
+       "alpha": 1
+      }
+     ],
+     "from": 0.8
+    },
+    {
+     "type": "text",
+     "id": "f-qty",
+     "text": "किती वस्तू?",
+     "x": 180,
+     "y": 700,
+     "size": 48,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 3.05,
+       "x": 180,
+       "y": 700,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 180,
+       "y": 694,
+       "alpha": 1
+      }
+     ],
+     "from": 3.05
+    },
+    {
+     "type": "image",
+     "id": "t-qty",
+     "path": "art/tick.png",
+     "x": 450,
+     "y": 686,
+     "w": 70,
+     "keys": [
+      {
+       "t": 3.55,
+       "x": 450,
+       "y": 686,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 450,
+       "y": 680,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Quantity is clear"
+     },
+     "from": 3.55
+    },
+    {
+     "type": "text",
+     "id": "f-date",
+     "text": "कधीपर्यंत?",
+     "x": 180,
+     "y": 830,
+     "size": 48,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 4.57,
+       "x": 180,
+       "y": 830,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 180,
+       "y": 824,
+       "alpha": 1
+      }
+     ],
+     "from": 4.57
+    },
+    {
+     "type": "image",
+     "id": "t-date",
+     "path": "art/tick.png",
+     "x": 450,
+     "y": 816,
+     "w": 70,
+     "keys": [
+      {
+       "t": 5.07,
+       "x": 450,
+       "y": 816,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 450,
+       "y": 810,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Deadline is clear"
+     },
+     "from": 5.07
+    },
+    {
+     "type": "image",
+     "id": "chip-ok",
+     "path": "art/chip_ok.png",
+     "x": 170,
+     "y": 1010,
+     "w": 170,
+     "keys": [
+      {
+       "t": 6.235,
+       "x": 170,
+       "y": 1010,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 170,
+       "y": 1004,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Accept"
+     },
+     "from": 6.235
+    },
+    {
+     "type": "text",
+     "id": "chip-ok-t",
+     "text": "स्वीकार",
+     "x": 200,
+     "y": 1025,
+     "size": 44,
+     "bold": true,
+     "color": "#5f7a3a",
+     "keys": [
+      {
+       "t": 6.235,
+       "x": 200,
+       "y": 1025,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 200,
+       "y": 1019,
+       "alpha": 1
+      }
+     ],
+     "from": 6.235
+    },
+    {
+     "type": "image",
+     "id": "chip-no",
+     "path": "art/chip_no.png",
+     "x": 360,
+     "y": 1010,
+     "w": 170,
+     "keys": [
+      {
+       "t": 6.235,
+       "x": 360,
+       "y": 1010,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 360,
+       "y": 1004,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Or decline, with a reason"
+     },
+     "from": 6.235
+    },
+    {
+     "type": "text",
+     "id": "chip-no-t",
+     "text": "नकार",
+     "x": 405,
+     "y": 1025,
+     "size": 44,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 6.235,
+       "x": 405,
+       "y": 1025,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 405,
+       "y": 1019,
+       "alpha": 1
+      }
+     ],
+     "from": 6.235
+    },
+    {
+     "type": "image",
+     "id": "t-acc",
+     "path": "art/tick.png",
+     "x": 290,
+     "y": 1090,
+     "w": 80,
+     "keys": [
+      {
+       "t": 7.035,
+       "x": 290,
+       "y": 1090,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 290,
+       "y": 1084,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "He accepts"
+     },
+     "from": 7.035
+    },
+    {
+     "type": "image",
+     "id": "cal",
+     "path": "art/calendar.png",
+     "x": 700,
+     "y": 500,
+     "w": 260,
+     "keys": [
+      {
+       "t": 8.495,
+       "x": 700,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 700,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The dispatch date he commits to"
+     },
+     "from": 8.495
+    },
+    {
+     "type": "text",
+     "id": "cal-t",
+     "text": "पाठवणीची तारीख",
+     "x": 660,
+     "y": 790,
+     "size": 46,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 440,
+     "keys": [
+      {
+       "t": 8.495,
+       "x": 660,
+       "y": 790,
+       "alpha": 1
+      },
+      {
+       "t": 10.443,
+       "x": 660,
+       "y": 784,
+       "alpha": 1
+      }
+     ],
+     "from": 8.495
+    },
+    {
+     "type": "image",
+     "id": "shekhar-order",
+     "path": "art/shekhar_order.png",
+     "x": 720,
+     "y": 960,
+     "w": 380,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 720,
+       "y": 963
+      },
+      {
+       "t": 0.8,
+       "x": 720,
+       "y": 957
+      },
+      {
+       "t": 1.6,
+       "x": 720,
+       "y": 963
+      },
+      {
+       "t": 2.4,
+       "x": 720,
+       "y": 957
+      },
+      {
+       "t": 3.2,
+       "x": 720,
+       "y": 963
+      },
+      {
+       "t": 4.0,
+       "x": 720,
+       "y": 957
+      },
+      {
+       "t": 4.8,
+       "x": 720,
+       "y": 963
+      },
+      {
+       "t": 5.6,
+       "x": 720,
+       "y": 957
+      },
+      {
+       "t": 6.4,
+       "x": 720,
+       "y": 963
+      },
+      {
+       "t": 7.2,
+       "x": 720,
+       "y": 957
+      },
+      {
+       "t": 8.0,
+       "x": 720,
+       "y": 963
+      },
+      {
+       "t": 8.8,
+       "x": 720,
+       "y": 957
+      },
+      {
+       "t": 9.6,
+       "x": 720,
+       "y": 963
+      },
+      {
+       "t": 10.4,
+       "x": 720,
+       "y": 957
+      },
+      {
+       "t": 10.443,
+       "x": 720,
+       "y": 960
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Shekhar reads the order on his phone"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The order screen on the left fills in as it is read; the dispatch date and Shekhar on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-order"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "order",
+      "role": "information",
+      "layer_ids": [
+       "phone",
+       "ph-title",
+       "f-qty",
+       "t-qty",
+       "f-date",
+       "t-date",
+       "chip-ok",
+       "chip-ok-t",
+       "chip-no",
+       "chip-no-t",
+       "t-acc"
+      ],
+      "region": {
+       "x": 100,
+       "y": 430,
+       "w": 500,
+       "h": 1000
+      },
+      "intent": "How many, by when, and his accept"
+     },
+     {
+      "id": "date",
+      "role": "information",
+      "layer_ids": [
+       "cal",
+       "cal-t"
+      ],
+      "region": {
+       "x": 640,
+       "y": 480,
+       "w": 480,
+       "h": 400
+      },
+      "intent": "The dispatch date"
+     },
+     {
+      "id": "reader",
+      "role": "actor",
+      "layer_ids": [
+       "shekhar-order"
+      ],
+      "region": {
+       "x": 700,
+       "y": 950,
+       "w": 420,
+       "h": 715
+      },
+      "intent": "Shekhar holding his phone"
+     }
+    ]
+   }
+  },
+  {
+   "start": 22.385,
+   "end": 31.42,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-pack",
+     "text": "पॅकिंग यादी",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "part0",
+     "path": "art/part_machine.png",
+     "x": 110,
+     "y": 480,
+     "w": 170,
+     "keys": [
+      {
+       "t": 0.65,
+       "x": 110,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 110,
+       "y": 474,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The मशीन goes in"
+     },
+     "from": 0.65
+    },
+    {
+     "type": "text",
+     "id": "part0-t",
+     "text": "मशीन",
+     "x": 300,
+     "y": 520,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.65,
+       "x": 300,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 300,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "from": 0.65
+    },
+    {
+     "type": "image",
+     "id": "tag0",
+     "path": "art/tag.png",
+     "x": 480,
+     "y": 520,
+     "w": 130,
+     "keys": [
+      {
+       "t": 1.05,
+       "x": 480,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 480,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Its serial number is noted"
+     },
+     "from": 1.05
+    },
+    {
+     "type": "image",
+     "id": "part1",
+     "path": "art/part_controller.png",
+     "x": 110,
+     "y": 680,
+     "w": 170,
+     "keys": [
+      {
+       "t": 1.45,
+       "x": 110,
+       "y": 680,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 110,
+       "y": 674,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The कंट्रोलर goes in"
+     },
+     "from": 1.45
+    },
+    {
+     "type": "text",
+     "id": "part1-t",
+     "text": "कंट्रोलर",
+     "x": 300,
+     "y": 720,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 1.45,
+       "x": 300,
+       "y": 720,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 300,
+       "y": 714,
+       "alpha": 1
+      }
+     ],
+     "from": 1.45
+    },
+    {
+     "type": "image",
+     "id": "tag1",
+     "path": "art/tag.png",
+     "x": 480,
+     "y": 720,
+     "w": 130,
+     "keys": [
+      {
+       "t": 1.85,
+       "x": 480,
+       "y": 720,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 480,
+       "y": 714,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Its serial number is noted"
+     },
+     "from": 1.85
+    },
+    {
+     "type": "image",
+     "id": "part2",
+     "path": "art/part_governor.png",
+     "x": 110,
+     "y": 880,
+     "w": 170,
+     "keys": [
+      {
+       "t": 2.25,
+       "x": 110,
+       "y": 880,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 110,
+       "y": 874,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The गव्हर्नर goes in"
+     },
+     "from": 2.25
+    },
+    {
+     "type": "text",
+     "id": "part2-t",
+     "text": "गव्हर्नर",
+     "x": 300,
+     "y": 920,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 2.25,
+       "x": 300,
+       "y": 920,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 300,
+       "y": 914,
+       "alpha": 1
+      }
+     ],
+     "from": 2.25
+    },
+    {
+     "type": "image",
+     "id": "tag2",
+     "path": "art/tag.png",
+     "x": 480,
+     "y": 920,
+     "w": 130,
+     "keys": [
+      {
+       "t": 2.65,
+       "x": 480,
+       "y": 920,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 480,
+       "y": 914,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Its serial number is noted"
+     },
+     "from": 2.65
+    },
+    {
+     "type": "text",
+     "id": "chal",
+     "text": "चलन",
+     "x": 720,
+     "y": 500,
+     "size": 54,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 5.35,
+       "x": 720,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 720,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "from": 5.35
+    },
+    {
+     "type": "image",
+     "id": "t-chal",
+     "path": "art/tick.png",
+     "x": 900,
+     "y": 480,
+     "w": 80,
+     "keys": [
+      {
+       "t": 5.75,
+       "x": 900,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 900,
+       "y": 474,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Challan noted"
+     },
+     "from": 5.75
+    },
+    {
+     "type": "text",
+     "id": "seal",
+     "text": "शिक्का",
+     "x": 720,
+     "y": 630,
+     "size": 54,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 5.35,
+       "x": 720,
+       "y": 630,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 720,
+       "y": 624,
+       "alpha": 1
+      }
+     ],
+     "from": 5.35
+    },
+    {
+     "type": "image",
+     "id": "t-seal",
+     "path": "art/tick.png",
+     "x": 900,
+     "y": 610,
+     "w": 80,
+     "keys": [
+      {
+       "t": 5.75,
+       "x": 900,
+       "y": 610,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 900,
+       "y": 604,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Seal noted"
+     },
+     "from": 5.75
+    },
+    {
+     "type": "image",
+     "id": "camera",
+     "path": "art/camera.png",
+     "x": 760,
+     "y": 760,
+     "w": 220,
+     "keys": [
+      {
+       "t": 7.76,
+       "x": 760,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 9.035,
+       "x": 760,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "A photo before dispatch"
+     },
+     "from": 7.76
+    },
+    {
+     "type": "image",
+     "id": "shekhar-photo",
+     "path": "art/shekhar_photo.png",
+     "x": 700,
+     "y": 1055,
+     "w": 360,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 704,
+       "y": 1055
+      },
+      {
+       "t": 1.0,
+       "x": 696,
+       "y": 1055
+      },
+      {
+       "t": 2.0,
+       "x": 704,
+       "y": 1055
+      },
+      {
+       "t": 3.0,
+       "x": 696,
+       "y": 1055
+      },
+      {
+       "t": 4.0,
+       "x": 704,
+       "y": 1055
+      },
+      {
+       "t": 5.0,
+       "x": 696,
+       "y": 1055
+      },
+      {
+       "t": 6.0,
+       "x": 704,
+       "y": 1055
+      },
+      {
+       "t": 7.0,
+       "x": 696,
+       "y": 1055
+      },
+      {
+       "t": 8.0,
+       "x": 704,
+       "y": 1055
+      },
+      {
+       "t": 9.0,
+       "x": 696,
+       "y": 1055
+      },
+      {
+       "t": 9.035,
+       "x": 700,
+       "y": 1055
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Shekhar photographs the packed crate"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The three parts with their serial tags on the left; challan, seal and the photo on the right; Shekhar below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-pack"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "list",
+      "role": "information",
+      "layer_ids": [
+       "part0",
+       "part0-t",
+       "tag0",
+       "part1",
+       "part1-t",
+       "tag1",
+       "part2",
+       "part2-t",
+       "tag2"
+      ],
+      "region": {
+       "x": 100,
+       "y": 460,
+       "w": 540,
+       "h": 620
+      },
+      "intent": "Machine, controller and governor, each with its number"
+     },
+     {
+      "id": "docs",
+      "role": "information",
+      "layer_ids": [
+       "chal",
+       "t-chal",
+       "seal",
+       "t-seal",
+       "camera"
+      ],
+      "region": {
+       "x": 700,
+       "y": 470,
+       "w": 420,
+       "h": 520
+      },
+      "intent": "Challan, seal and photo"
+     },
+     {
+      "id": "photographer",
+      "role": "actor",
+      "layer_ids": [
+       "shekhar-photo"
+      ],
+      "region": {
+       "x": 680,
+       "y": 1045,
+       "w": 440,
+       "h": 620
+      },
+      "intent": "Shekhar taking the photo"
+     }
+    ]
+   }
+  },
+  {
+   "start": 31.42,
+   "end": 39.019,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-site",
+     "text": "साइटवर",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "crate",
+     "path": "art/box_short.png",
+     "x": 330,
+     "y": 520,
+     "w": 480,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 330,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 7.598,
+       "x": 330,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The crate as it arrived"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "image",
+     "id": "ring",
+     "path": "art/ring.png",
+     "x": 620,
+     "y": 580,
+     "w": 170,
+     "keys": [
+      {
+       "t": 3.6,
+       "x": 620,
+       "y": 580,
+       "alpha": 1
+      },
+      {
+       "t": 7.598,
+       "x": 620,
+       "y": 574,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "One slot is empty"
+     },
+     "from": 3.6
+    },
+    {
+     "type": "text",
+     "id": "miss-t",
+     "text": "एक भाग कमी",
+     "x": 360,
+     "y": 930,
+     "size": 62,
+     "bold": true,
+     "color": "#b5523b",
+     "keys": [
+      {
+       "t": 3.6,
+       "x": 360,
+       "y": 930,
+       "alpha": 1
+      },
+      {
+       "t": 7.598,
+       "x": 360,
+       "y": 924,
+       "alpha": 1
+      }
+     ],
+     "from": 3.6
+    },
+    {
+     "type": "image",
+     "id": "photo",
+     "path": "art/phone_crate.png",
+     "x": 880,
+     "y": 520,
+     "w": 200,
+     "keys": [
+      {
+       "t": 6.03,
+       "x": 880,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 7.598,
+       "x": 880,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The shortage is recorded with a photo"
+     },
+     "from": 6.03
+    },
+    {
+     "type": "image",
+     "id": "sagar",
+     "path": "art/sagar_count.png",
+     "x": 120,
+     "y": 1000,
+     "w": 360,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 125,
+       "y": 1000
+      },
+      {
+       "t": 0.9,
+       "x": 115,
+       "y": 1000
+      },
+      {
+       "t": 1.8,
+       "x": 125,
+       "y": 1000
+      },
+      {
+       "t": 2.7,
+       "x": 115,
+       "y": 1000
+      },
+      {
+       "t": 3.6,
+       "x": 125,
+       "y": 1000
+      },
+      {
+       "t": 4.5,
+       "x": 115,
+       "y": 1000
+      },
+      {
+       "t": 5.4,
+       "x": 125,
+       "y": 1000
+      },
+      {
+       "t": 6.3,
+       "x": 115,
+       "y": 1000
+      },
+      {
+       "t": 7.2,
+       "x": 125,
+       "y": 1000
+      },
+      {
+       "t": 7.598,
+       "x": 120,
+       "y": 1000
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Sagar counts what came in the crate"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The crate in the middle with its empty slot circled; the photo on the right; Sagar counting at the lower left.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-site"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "short",
+      "role": "information",
+      "layer_ids": [
+       "crate",
+       "ring",
+       "miss-t",
+       "photo"
+      ],
+      "region": {
+       "x": 320,
+       "y": 500,
+       "w": 800,
+       "h": 530
+      },
+      "intent": "The missing part, circled and photographed"
+     },
+     {
+      "id": "counter",
+      "role": "actor",
+      "layer_ids": [
+       "sagar"
+      ],
+      "region": {
+       "x": 100,
+       "y": 990,
+       "w": 420,
+       "h": 675
+      },
+      "intent": "Sagar counting"
+     }
+    ]
+   }
+  },
+  {
+   "start": 39.019,
+   "end": 43.675,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-resend",
+     "text": "चूक आमची",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "card",
+     "path": "art/card_summary.png",
+     "x": 620,
+     "y": 460,
+     "w": 480,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 620,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 4.655,
+       "x": 620,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "His warehouse record"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "card-t",
+     "text": "गोदामाची नोंद तपासली",
+     "x": 665,
+     "y": 560,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 665,
+       "y": 560,
+       "alpha": 1
+      },
+      {
+       "t": 4.655,
+       "x": 665,
+       "y": 554,
+       "alpha": 1
+      }
+     ],
+     "from": 0.7
+    },
+    {
+     "type": "text",
+     "id": "card-t2",
+     "text": "चूक आमच्या बाजूने",
+     "x": 665,
+     "y": 760,
+     "size": 50,
+     "bold": true,
+     "color": "#b5523b",
+     "w": 400,
+     "keys": [
+      {
+       "t": 1.3,
+       "x": 665,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 4.655,
+       "x": 665,
+       "y": 754,
+       "alpha": 1
+      }
+     ],
+     "from": 1.3
+    },
+    {
+     "type": "image",
+     "id": "van",
+     "path": "art/van.png",
+     "x": 520,
+     "y": 1150,
+     "w": 340,
+     "keys": [
+      {
+       "t": 2.64,
+       "x": 540,
+       "y": 1150,
+       "alpha": 1
+      },
+      {
+       "t": 4.655,
+       "x": 760,
+       "y": 1150,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The missing part goes out the same day"
+     },
+     "from": 2.64
+    },
+    {
+     "type": "text",
+     "id": "van-t",
+     "text": "भाग पुन्हा रवाना",
+     "x": 560,
+     "y": 1400,
+     "size": 52,
+     "bold": true,
+     "color": "#3f807e",
+     "keys": [
+      {
+       "t": 3.14,
+       "x": 560,
+       "y": 1400,
+       "alpha": 1
+      },
+      {
+       "t": 4.655,
+       "x": 560,
+       "y": 1394,
+       "alpha": 1
+      }
+     ],
+     "from": 3.14
+    },
+    {
+     "type": "image",
+     "id": "shekhar-phone",
+     "path": "art/shekhar_phone.png",
+     "x": 130,
+     "y": 900,
+     "w": 400,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 130,
+       "y": 903
+      },
+      {
+       "t": 1.2,
+       "x": 130,
+       "y": 897
+      },
+      {
+       "t": 2.4,
+       "x": 130,
+       "y": 903
+      },
+      {
+       "t": 3.6,
+       "x": 130,
+       "y": 897
+      },
+      {
+       "t": 4.655,
+       "x": 130,
+       "y": 900
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Shekhar on the phone with his records"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "Shekhar on the phone at the left; his record on the right; the van leaves with the part.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-resend"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "record",
+      "role": "information",
+      "layer_ids": [
+       "card",
+       "card-t",
+       "card-t2",
+       "van",
+       "van-t"
+      ],
+      "region": {
+       "x": 520,
+       "y": 460,
+       "w": 600,
+       "h": 1020
+      },
+      "intent": "His record and the resend"
+     },
+     {
+      "id": "caller",
+      "role": "actor",
+      "layer_ids": [
+       "shekhar-phone"
+      ],
+      "region": {
+       "x": 110,
+       "y": 890,
+       "w": 420,
+       "h": 775
+      },
+      "intent": "Shekhar on the phone"
+     }
+    ]
+   }
+  },
+  {
+   "start": 43.675,
+   "end": 48.157,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-one",
+     "text": "एकच नोंद",
+     "x": 110,
+     "y": 230,
+     "size": 110,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "b1",
+     "path": "art/bubble.png",
+     "x": 90,
+     "y": 460,
+     "w": 420,
+     "keys": [
+      {
+       "t": 0.5,
+       "x": 90,
+       "y": 460,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 90,
+       "y": 454,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The old argument: 'I sent it'"
+     },
+     "from": 0.5
+    },
+    {
+     "type": "text",
+     "id": "b1-t",
+     "text": "मी दिला होता!",
+     "x": 130,
+     "y": 500,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.5,
+       "x": 130,
+       "y": 500,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 130,
+       "y": 494,
+       "alpha": 1
+      }
+     ],
+     "from": 0.5
+    },
+    {
+     "type": "image",
+     "id": "b2",
+     "path": "art/bubble_r.png",
+     "x": 640,
+     "y": 520,
+     "w": 420,
+     "keys": [
+      {
+       "t": 0.9,
+       "x": 640,
+       "y": 520,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 640,
+       "y": 514,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The old argument: 'you didn't count it'"
+     },
+     "from": 0.9
+    },
+    {
+     "type": "text",
+     "id": "b2-t",
+     "text": "तुम्ही मोजला नाही!",
+     "x": 680,
+     "y": 560,
+     "size": 46,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.9,
+       "x": 680,
+       "y": 560,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 680,
+       "y": 554,
+       "alpha": 1
+      }
+     ],
+     "from": 0.9
+    },
+    {
+     "type": "image",
+     "id": "x1",
+     "path": "art/cross.png",
+     "x": 240,
+     "y": 480,
+     "w": 110,
+     "keys": [
+      {
+       "t": 0.7,
+       "x": 240,
+       "y": 480,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 240,
+       "y": 474,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "No more of that"
+     },
+     "from": 0.7
+    },
+    {
+     "type": "image",
+     "id": "x2",
+     "path": "art/cross.png",
+     "x": 800,
+     "y": 540,
+     "w": 110,
+     "keys": [
+      {
+       "t": 0.9,
+       "x": 800,
+       "y": 540,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 800,
+       "y": 534,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "No more of that"
+     },
+     "from": 0.9
+    },
+    {
+     "type": "image",
+     "id": "rec",
+     "path": "art/card_summary.png",
+     "x": 260,
+     "y": 800,
+     "w": 600,
+     "keys": [
+      {
+       "t": 2.45,
+       "x": 260,
+       "y": 800,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 260,
+       "y": 794,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "One record both sides can see"
+     },
+     "from": 2.45
+    },
+    {
+     "type": "text",
+     "id": "r0",
+     "text": "माल आला",
+     "x": 320,
+     "y": 900,
+     "size": 48,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 380,
+     "keys": [
+      {
+       "t": 2.65,
+       "x": 320,
+       "y": 900,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 320,
+       "y": 894,
+       "alpha": 1
+      }
+     ],
+     "from": 2.65
+    },
+    {
+     "type": "image",
+     "id": "rt0",
+     "path": "art/tick.png",
+     "x": 740,
+     "y": 890,
+     "w": 70,
+     "keys": [
+      {
+       "t": 2.95,
+       "x": 740,
+       "y": 890,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 740,
+       "y": 884,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "माल आला: on record"
+     },
+     "from": 2.95
+    },
+    {
+     "type": "text",
+     "id": "r1",
+     "text": "कोणी मोजला",
+     "x": 320,
+     "y": 1010,
+     "size": 48,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 380,
+     "keys": [
+      {
+       "t": 3.0,
+       "x": 320,
+       "y": 1010,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 320,
+       "y": 1004,
+       "alpha": 1
+      }
+     ],
+     "from": 3.0
+    },
+    {
+     "type": "image",
+     "id": "rt1",
+     "path": "art/tick.png",
+     "x": 740,
+     "y": 1000,
+     "w": 70,
+     "keys": [
+      {
+       "t": 3.3,
+       "x": 740,
+       "y": 1000,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 740,
+       "y": 994,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "कोणी मोजला: on record"
+     },
+     "from": 3.3
+    },
+    {
+     "type": "text",
+     "id": "r2",
+     "text": "काय कमी",
+     "x": 320,
+     "y": 1120,
+     "size": 48,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 380,
+     "keys": [
+      {
+       "t": 3.35,
+       "x": 320,
+       "y": 1120,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 320,
+       "y": 1114,
+       "alpha": 1
+      }
+     ],
+     "from": 3.35
+    },
+    {
+     "type": "image",
+     "id": "rt2",
+     "path": "art/tick.png",
+     "x": 740,
+     "y": 1110,
+     "w": 70,
+     "keys": [
+      {
+       "t": 3.65,
+       "x": 740,
+       "y": 1110,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 740,
+       "y": 1104,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "काय कमी: on record"
+     },
+     "from": 3.65
+    },
+    {
+     "type": "text",
+     "id": "r3",
+     "text": "भरपाई कधी",
+     "x": 320,
+     "y": 1230,
+     "size": 48,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 380,
+     "keys": [
+      {
+       "t": 3.7,
+       "x": 320,
+       "y": 1230,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 320,
+       "y": 1224,
+       "alpha": 1
+      }
+     ],
+     "from": 3.7
+    },
+    {
+     "type": "image",
+     "id": "rt3",
+     "path": "art/tick.png",
+     "x": 740,
+     "y": 1220,
+     "w": 70,
+     "keys": [
+      {
+       "t": 4.0,
+       "x": 740,
+       "y": 1220,
+       "alpha": 1
+      },
+      {
+       "t": 4.481,
+       "x": 740,
+       "y": 1214,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "भरपाई कधी: on record"
+     },
+     "from": 4.0
+    }
+   ],
+   "portrait": {
+    "intent": "The two old accusations crossed out on top; the shared record fills in below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-one"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "old",
+      "role": "information",
+      "layer_ids": [
+       "b1",
+       "b1-t",
+       "b2",
+       "b2-t",
+       "x1",
+       "x2"
+      ],
+      "region": {
+       "x": 80,
+       "y": 440,
+       "w": 1040,
+       "h": 320
+      },
+      "intent": "The argument that no longer happens"
+     },
+     {
+      "id": "record",
+      "role": "information",
+      "layer_ids": [
+       "rec",
+       "r0",
+       "rt0",
+       "r1",
+       "rt1",
+       "r2",
+       "rt2",
+       "r3",
+       "rt3"
+      ],
+      "region": {
+       "x": 250,
+       "y": 790,
+       "w": 620,
+       "h": 875
+      },
+      "intent": "Arrived, counted, short, made good"
+     }
+    ]
+   }
+  },
+  {
+   "start": 48.157,
+   "end": 55.557,
+   "layers": [
+    {
+     "type": "text",
+     "id": "h-truth",
+     "text": "शेखरला उमगलेलं",
+     "x": 110,
+     "y": 230,
+     "size": 96,
+     "bold": true,
+     "color": "#2b2620",
+     "keys": [
+      {
+       "t": 0.4,
+       "x": 110,
+       "y": 230,
+       "alpha": 1
+      }
+     ],
+     "from": 0.4
+    },
+    {
+     "type": "image",
+     "id": "summary",
+     "path": "art/card_summary.png",
+     "x": 90,
+     "y": 470,
+     "w": 640,
+     "keys": [
+      {
+       "t": 0.6,
+       "x": 90,
+       "y": 470,
+       "alpha": 1
+      },
+      {
+       "t": 7.4,
+       "x": 90,
+       "y": 464,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "Two responsibilities, side by side"
+     },
+     "from": 0.6
+    },
+    {
+     "type": "text",
+     "id": "tr-1",
+     "text": "माझी जबाबदारी —",
+     "x": 140,
+     "y": 600,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 560,
+     "keys": [
+      {
+       "t": 0.75,
+       "x": 140,
+       "y": 600,
+       "alpha": 1
+      },
+      {
+       "t": 7.4,
+       "x": 140,
+       "y": 594,
+       "alpha": 1
+      }
+     ],
+     "from": 0.75
+    },
+    {
+     "type": "text",
+     "id": "tr-2",
+     "text": "योग्य माल",
+     "x": 160,
+     "y": 690,
+     "size": 64,
+     "bold": true,
+     "color": "#3f807e",
+     "w": 540,
+     "keys": [
+      {
+       "t": 1.35,
+       "x": 160,
+       "y": 690,
+       "alpha": 1
+      },
+      {
+       "t": 7.4,
+       "x": 160,
+       "y": 684,
+       "alpha": 1
+      }
+     ],
+     "from": 1.35
+    },
+    {
+     "type": "text",
+     "id": "tr-3",
+     "text": "तुमची जबाबदारी —",
+     "x": 140,
+     "y": 860,
+     "size": 50,
+     "bold": true,
+     "color": "#2b2620",
+     "w": 560,
+     "keys": [
+      {
+       "t": 3.65,
+       "x": 140,
+       "y": 860,
+       "alpha": 1
+      },
+      {
+       "t": 7.4,
+       "x": 140,
+       "y": 854,
+       "alpha": 1
+      }
+     ],
+     "from": 3.65
+    },
+    {
+     "type": "text",
+     "id": "tr-4",
+     "text": "योग्य माहिती",
+     "x": 160,
+     "y": 950,
+     "size": 64,
+     "bold": true,
+     "color": "#4f6d8a",
+     "w": 540,
+     "keys": [
+      {
+       "t": 4.25,
+       "x": 160,
+       "y": 950,
+       "alpha": 1
+      },
+      {
+       "t": 7.4,
+       "x": 160,
+       "y": 944,
+       "alpha": 1
+      }
+     ],
+     "from": 4.25
+    },
+    {
+     "type": "image",
+     "id": "shekhar-smile",
+     "path": "art/shekhar_smile.png",
+     "x": 750,
+     "y": 920,
+     "w": 370,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 1.2,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 2.4,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 3.6,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 4.8,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 6.0,
+       "x": 750,
+       "y": 916
+      },
+      {
+       "t": 7.2,
+       "x": 750,
+       "y": 924
+      },
+      {
+       "t": 7.4,
+       "x": 750,
+       "y": 920
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Shekhar, clear about who owes what"
+     }
+    }
+   ],
+   "portrait": {
+    "intent": "The summary card on the left, written line by line; Shekhar on the right.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "heading",
+      "role": "information",
+      "layer_ids": [
+       "h-truth"
+      ],
+      "region": {
+       "x": 100,
+       "y": 200,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "The handwritten scene heading, read first, inside the top safe margin"
+     },
+     {
+      "id": "truth",
+      "role": "information",
+      "layer_ids": [
+       "summary",
+       "tr-1",
+       "tr-2",
+       "tr-3",
+       "tr-4"
+      ],
+      "region": {
+       "x": 90,
+       "y": 460,
+       "w": 660,
+       "h": 790
+      },
+      "intent": "His two lines"
+     },
+     {
+      "id": "smile",
+      "role": "actor",
+      "layer_ids": [
+       "shekhar-smile"
+      ],
+      "region": {
+       "x": 740,
+       "y": 910,
+       "w": 380,
+       "h": 755
+      },
+      "intent": "Shekhar stands calmly beside his summary"
+     }
+    ]
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "time": 5.0,
+   "kind": "tap",
+   "gain": 0.07
+  },
+  {
+   "time": 18.58,
+   "kind": "chime",
+   "gain": 0.04
+  },
+  {
+   "time": 29.95,
+   "kind": "tap",
+   "gain": 0.06
+  },
+  {
+   "time": 34.62,
+   "kind": "paper",
+   "gain": 0.05
+  },
+  {
+   "time": 45.92,
+   "kind": "chime",
+   "gain": 0.045
+  }
+ ],
+ "ambience": [
+  {
+   "path": "amb_warehouse.wav",
+   "start": 0,
+   "end": 55.557,
+   "gain": 0.045,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8
+  }
+ ],
+ "music": {
+  "path": "music.wav",
+  "gain": 0.08
+ },
+ "portrait": {
+  "safe_area": {
+   "left": 0.06,
+   "right": 0.12,
+   "top": 0.08,
+   "bottom": 0.18
+  }
+ },
+ "reference_review": {
+  "author_id": "claude-code",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "Claude Code cloud container, CPU only, no image-generation tool",
+   "limitations": [
+    "Artwork drawn with a Python ink kit (b2ink.py), not an image model",
+    "Marathi narration from free edge-tts voices (marathi-voice skill); captions aligned per line, split at measured pauses",
+    "Music and ambience synthesised locally (original, no licence needed)"
+   ]
+  }
+ }
+}

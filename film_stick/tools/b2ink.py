@@ -190,6 +190,10 @@ def stickman(d, hip, pose=None, scale=1.0, mood="calm", extras=()):
         for dx in (-13, 13):
             circle(d, (ex + dx * k, head_c[1] - 6 * k), 10 * k, None, 2.4 * k, segs=18)
         line(d, [(ex - 3 * k, head_c[1] - 7 * k), (ex + 3 * k, head_c[1] - 7 * k)], 2.2 * k)
+    if "beard" in extras:                   # a short dark beard along the jaw
+        cx, cy = head_c
+        jaw = [(cx + 42 * k * math.cos(math.radians(a)), cy + 42 * k * math.sin(math.radians(a))) for a in range(10, 171, 16)]
+        poly(d, jaw + [(cx - 26 * k, cy + 22 * k), (cx + 26 * k, cy + 22 * k)][::-1], (60, 50, 44), 2.6 * k)
     if "moustache" in extras:
         line(d, [(ex - 13 * k, head_c[1] + 10 * k), (ex, head_c[1] + 6 * k), (ex + 13 * k, head_c[1] + 10 * k)], 4.4 * k)
     dot(d, (ex - 13 * k, head_c[1] - 6 * k), 3.6 * k)

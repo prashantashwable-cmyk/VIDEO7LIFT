@@ -65,3 +65,12 @@ reason; the earthing fault and "stop the work"; Sagar upset, Nilesh showing the 
 the repair photo and the checklist row turning from no to yes; his closing words. New kit extras:
 `helmet_white` / `helmet_orange` and `vest` (hi-vis). Music: tanpura and a slow line on Bhairav, a
 morning raga.
+
+## Scene 10 — Shekhar, supplier (56 s)
+
+`film_stick/s10/`. Eight shots: dawn in the warehouse (check, stamp, count); one wrong number or
+missing part leaves people waiting; the order on his phone (how many, by when), accept and a dispatch
+date; the packing list (machine, controller and governor serial numbers, challan, seal, photo); Sagar
+finds a part missing at the site; Shekhar checks his record, owns the mistake and resends the part; the
+old argument crossed out and one shared record; his closing words. New kit extra: `beard`. Music:
+tanpura and a slow line on Lalit-like dawn notes.
