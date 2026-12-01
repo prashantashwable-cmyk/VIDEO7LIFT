@@ -14,7 +14,7 @@ Marathi UI textures, edge-tts (scratch voices) or AI4Bharat IndicF5 (local voice
 | **M2** | 60-सेकंदांचा Proof of Quality (राजेश सर, रात्री 2:00) | 🟡 रेंडर पूर्ण, QC 12/12 PASS — **मंजुरीच्या प्रतीक्षेत** (खालील मर्यादा पाहा) |
 | **M2b** | पात्र-संच (12 rigged पात्रे) + चेहरा / मराठी lip-sync test | 🟡 तयार — **मंजुरीच्या प्रतीक्षेत** ([पाहा](#पात्र-संच-आणि-मराठी-lip-sync-m2b)) |
 | **M3** | 3-मिनिटांचा pilot (एक संपूर्ण कथा) | 🟡 तयार — **मंजुरीच्या प्रतीक्षेत** ([पाहा](#3-मिनिटांचा-pilot-m3--एक-ब्रेकडाउन-सुरुवातीपासून-शेवटपर्यंत)) |
-| **M4** | सर्व प्रकरणे, प्रकरणानुसार (pilot पद्धतीने) | 🟡 **प्रकरण 0–3 तयार** (00:00–04:45, QC 12/12) · प्रकरण 4–7 रेंडर सुरू · 8–24 पुढे ([पाहा](#m4--प्रकरणानुसार-चित्रपट-प्रकरण-03-तयार)) |
+| **M4** | सर्व प्रकरणे, प्रकरणानुसार (pilot पद्धतीने) | 🟡 **प्रकरण 0–11 तयार** (00:00–13:00, QC 12/12) · प्रकरण 12–24 पुढे ([पाहा](#m4--प्रकरणानुसार-चित्रपट-प्रकरण-011-तयार)) |
 | M5–M6 | post, 30-min master | ⏳ M4 नंतर (`edit/join.py` ने प्रकरणे जोडून) |
 
 ### 60-second proof — काय सिद्ध होते, काय नाही
@@ -114,9 +114,11 @@ restartable batches मध्ये.
 - आवाज edge-tts scratch track; संगीत synthesized placeholder.
 - Screens वरील सर्व आकडे/वेळा डेमो डेटा; लिफ्ट-तांत्रिक तपशील (`TECH_REVIEW`) पात्र लिफ्ट इंजिनियरकडून तपासायचे.
 
-## M4 — प्रकरणानुसार चित्रपट (प्रकरण 0–3 तयार)
+## M4 — प्रकरणानुसार चित्रपट (प्रकरण 0–11 तयार)
 
 ![Chapters 0-3 contact sheet](edit/release/AIEC_CH00-CH03_contact_sheet.jpg)
+
+![Chapters 4-11 contact sheet](edit/release/AIEC_CH04-CH11_contact_sheet.jpg)
 
 Pilot ची पद्धत आता प्रत्येक प्रकरणासाठी: `aiec/edit/chNN.py` मध्ये प्रकरणाचे shots, आणि त्याच `aiec/pilot`
 tools ने `AIEC_SEQ=chNN` देऊन timeline → screens → 3D shots → render → mix → post → QC. प्रत्येक प्रकरण
@@ -133,8 +135,18 @@ blueprint च्या timecode इतकेच लांब (उदा. प्�
 - **निवेदन:** blueprint मधील ओळी जशाच्या तशा (`screenplay.py` मधून थेट, पुन्हा टाइप न करता). प्रत्येक
   प्रकरणात 1–3 ओळींचे निवेदन blueprint च्या **स्वतःच्या shot वर्णनावरून** बनवले — `src="derived"`, मूळ वर्णनासह
   [edit/REVIEW_LINES.md](edit/REVIEW_LINES.md) मध्ये — **मंजुरी हवी**. नवीन दावा नाही.
-- **प्रकरण 4–7 (अमित, रोहन, महेश, स्नेहा):** scripts, screens, आवाज, mix तयार; प्रत्येक पात्राचे 2 close-ups
-  (आधी / नंतर) रेंडर होत आहेत.
+- **प्रकरण 4–11 (04:45–13:00):** प्रत्येक प्रकरण QC 12/12; जोडलेली 13:00 reel QC **12/12 PASS**
+  ([edit/release/AIEC_CH00-CH11_QC.json](edit/release/AIEC_CH00-CH11_QC.json)) — 780.000 s, −14.4 LUFS, 44 subtitle
+  cues ([SRT](edit/release/AIEC_CH00-CH11_MARATHI.srt)).
+  - 4–7 अमित, रोहन, महेश, स्नेहा, 9 अशोक: प्रत्येकी "आधी" (तणावात, निवेदनाखाली) + blueprint ओळ lip-sync; जुनी
+    पद्धत (वही, रजिस्टर, फाईल्स, कागदी चेकलिस्ट) → module screens → payoff. अमित आणि अशोक हेल्मेटमध्ये (bible).
+  - 8 पूजा: pilot चे footage + हेल्पडेस्क रांग, ग्राहकाला SMS, आणि शेवटी शांत पूजा (bible: तणाव → आत्मविश्वास).
+  - 10 देशमुख काका आणि 11 कंपनीचा एक दिवस: **नवीन render शिवाय** — आधीचे footage, नवीन screens, आणि 2×2
+    split-screen ("parallel cuts").
+- **Render:** CPU वर प्रकरणानुसार लहान batches (≈12 s/frame, 540×960); 0–11 साठी नवीन 3D एकूण ≈ 3,900 frames.
+- **मर्यादा:** चेहरे game-quality; विक्रमचा "फोन कानाला" pose close-up मध्ये "डोक्यामागे हात" दिसतो (ठेवला);
+  अशोकच्या केसांवर machine-room panel चा हिरवा प्रकाश; बहुतेक प्रकरणांत एकच blueprint ओळ असल्याने screens
+  जास्त वेळ दिसतात — 42-page PDF मधील निवेदन मिळाल्यास हे भरून येईल.
 
 ## महत्त्वाचा निष्कर्ष: पटकथेत संवाद कमी आहे
 
@@ -173,7 +185,7 @@ aiec/
     LICENSES.md            license register for every character asset
   edit/                    the 30-minute film, chapter by chapter (Milestone M4)
     common.py              blueprint lines verbatim from screenplay.py, derived narration, chapter cards
-    ch00.py … ch07.py      one script per chapter (same shot kinds as the pilot), exact blueprint length
+    ch00.py … ch11.py      one script per chapter (same shot kinds as the pilot), exact blueprint length
     review_lines.py        REVIEW_LINES.md — every spoken line with its source, for script approval
     join.py                finished chapters -> one reel / the master, merged subtitles, QC
   pilot/                   3-minute pilot (Milestone M3); its tools build any sequence via AIEC_SEQ
