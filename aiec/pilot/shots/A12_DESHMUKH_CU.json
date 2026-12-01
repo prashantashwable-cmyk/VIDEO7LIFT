@@ -1,0 +1,63 @@
+{
+ "id": "A12_DESHMUKH_CU",
+ "character": "CHAR_DESHMUKH",
+ "duration": 8.375,
+ "yaw": 17,
+ "plate": "aiec/build/pilot/plates/lobby_board.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.28,
+  "dist_end": 1.06,
+  "side": -0.12,
+  "look_drop": -0.11
+ },
+ "samples": 8,
+ "seed": 15,
+ "out_dir": "aiec/build/pilot/blend",
+ "lines": [
+  {
+   "wav": "aiec/build/voice/DESHMUKH_529a5e0489ba.wav",
+   "text": "आता तक्रार कुठे गेली, कोण येणार आणि काय काम झालं — हे आम्हाला स्वतः पाहता येतं.",
+   "tts": "आता तक्रार कुठे गेली, कोण येणार आणि काय काम झालं — हे आम्हाला स्वतः पाहता येतं.",
+   "start": 0.5
+  }
+ ],
+ "mirror_lights": true,
+ "lights": {
+  "key": 10.0,
+  "fill": 2.6,
+  "rim": 14.0,
+  "practical": 5.0
+ },
+ "light_colors": {
+  "key": [
+   1.0,
+   0.8,
+   0.6
+  ],
+  "fill": [
+   1.0,
+   0.9,
+   0.8
+  ],
+  "rim": [
+   1.0,
+   0.76,
+   0.52
+  ],
+  "practical": [
+   1.0,
+   0.7,
+   0.45
+  ]
+ },
+ "world": [
+  0.02,
+  0.018,
+  0.015
+ ],
+ "plate_strength": 1.0,
+ "exposure": -0.2
+}

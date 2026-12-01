@@ -1,0 +1,63 @@
+{
+ "id": "A10_SANTOSH_CU",
+ "character": "CHAR_SANTOSH",
+ "duration": 8.875,
+ "yaw": -18,
+ "plate": "aiec/build/pilot/plates/lobby_doors.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.3,
+  "dist_end": 1.08,
+  "side": 0.12,
+  "look_drop": -0.13
+ },
+ "samples": 8,
+ "seed": 14,
+ "out_dir": "aiec/build/pilot/blend",
+ "lines": [
+  {
+   "wav": "aiec/build/voice/SANTOSH_6dde1d921ef4.wav",
+   "text": "आता मी केलेलं काम फक्त तोंडी सांगावं लागत नाही. फोटो, वेळ आणि साइटची नोंद माझ्याकडे आहे.",
+   "tts": "आता मी केलेलं काम फक्त तोंडी सांगावं लागत नाही. फोटो, वेळ आणि साइटची नोंद माझ्याकडे आहे.",
+   "start": 0.5
+  }
+ ],
+ "mirror_lights": false,
+ "lights": {
+  "key": 10.0,
+  "fill": 2.6,
+  "rim": 14.0,
+  "practical": 9.0
+ },
+ "light_colors": {
+  "key": [
+   1.0,
+   0.8,
+   0.6
+  ],
+  "fill": [
+   1.0,
+   0.9,
+   0.8
+  ],
+  "rim": [
+   1.0,
+   0.76,
+   0.52
+  ],
+  "practical": [
+   0.9,
+   0.95,
+   1.0
+  ]
+ },
+ "world": [
+  0.02,
+  0.018,
+  0.015
+ ],
+ "plate_strength": 1.0,
+ "exposure": -0.2
+}

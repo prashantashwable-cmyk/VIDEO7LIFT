@@ -1,0 +1,58 @@
+{
+ "id": "C02_VIKRAM_PHONE",
+ "character": "CHAR_VIKRAM",
+ "duration": 10.0,
+ "yaw": -15,
+ "plate": "aiec/build/pilot/plates/service.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 75,
+  "fstop": 2.0,
+  "dist_start": 1.3,
+  "dist_end": 1.12,
+  "side": 0.13,
+  "look_drop": -0.12
+ },
+ "samples": 8,
+ "seed": 16,
+ "out_dir": "aiec/build/ch02/blend",
+ "lines": [],
+ "mirror_lights": false,
+ "lights": {
+  "key": 10.0,
+  "fill": 1.4,
+  "rim": 20.0,
+  "practical": 5.0
+ },
+ "light_colors": {
+  "key": [
+   0.7,
+   0.84,
+   1.0
+  ],
+  "rim": [
+   0.5,
+   0.75,
+   1.0
+  ],
+  "practical": [
+   1.0,
+   0.42,
+   0.32
+  ]
+ },
+ "plate_strength": 0.9,
+ "pose": {
+  "phone": "ear",
+  "side": "r"
+ },
+ "expr": {
+  "eyebrows-left-inner-up": 0.35,
+  "eyebrows-right-inner-up": 0.35,
+  "mouth-depression": 0.12
+ },
+ "look": {
+  "pitch": 3.0,
+  "yaw": -6.0
+ }
+}

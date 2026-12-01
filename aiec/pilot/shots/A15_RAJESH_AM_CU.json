@@ -1,0 +1,69 @@
+{
+ "id": "A15_RAJESH_AM_CU",
+ "character": "CHAR_RAJESH",
+ "duration": 10.042,
+ "yaw": -10,
+ "plate": "aiec/build/pilot/plates/md_office.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.4,
+  "dist_end": 1.1,
+  "side": 0.1,
+  "look_drop": -0.11
+ },
+ "samples": 8,
+ "seed": 16,
+ "out_dir": "aiec/build/pilot/blend",
+ "lines": [
+  {
+   "wav": "aiec/build/voice/RAJESH_562c08e0e2d2.wav",
+   "text": "पूर्वी मी प्रत्येक फोनच्या घंटीला घाबरायचो.",
+   "tts": "पूर्वी मी प्रत्येक फोनच्या घंटीला घाबरायचो.",
+   "start": 0.6
+  },
+  {
+   "wav": "aiec/build/voice/RAJESH_5961ec18b29e.wav",
+   "text": "आज माझ्याकडे संपूर्ण व्यवसाय पाहण्याची एक डिजिटल व्यवस्था आहे.",
+   "tts": "आज माझ्याकडे संपूर्ण व्यवसाय पाहण्याची एक डिजिटल व्यवस्था आहे.",
+   "start": 4.332
+  }
+ ],
+ "mirror_lights": false,
+ "lights": {
+  "key": 15.0,
+  "fill": 4.0,
+  "rim": 30.0,
+  "practical": 3.0
+ },
+ "light_colors": {
+  "key": [
+   1.0,
+   0.96,
+   0.9
+  ],
+  "fill": [
+   1.0,
+   0.86,
+   0.7
+  ],
+  "rim": [
+   0.96,
+   0.98,
+   1.0
+  ],
+  "practical": [
+   1.0,
+   0.75,
+   0.5
+  ]
+ },
+ "world": [
+  0.05,
+  0.045,
+  0.04
+ ],
+ "plate_strength": 1.0,
+ "exposure": -0.3
+}

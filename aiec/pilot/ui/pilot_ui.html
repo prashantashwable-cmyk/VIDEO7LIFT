@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><link rel="stylesheet" href="../../proof/ui/ui.css">
+<style>
+/* ===== shared app chrome (1080x1920 portrait) ===== */
+.scr{width:1080px;height:1920px;background:radial-gradient(130% 80% at 20% 0%,#10284a 0%,#081329 55%,#050a16 100%);color:var(--ink)}
+.bar{height:150px;display:flex;align-items:center;gap:24px;padding:40px 54px 0;font:700 46px Mukta}
+.lg{width:78px;height:78px;border-radius:20px;background:linear-gradient(135deg,#19d3c5,#1a73e8);display:grid;place-items:center;flex:none}
+.lg i{width:30px;height:46px;border:6px solid #fff;border-radius:7px;display:block}
+.bar small{display:block;font:400 32px Mukta;color:var(--muted)}
+.demo{position:absolute;right:40px;bottom:40px;font:600 26px Mukta;color:#7f93b0;padding:8px 18px;border:2px solid #2a4266;border-radius:30px;background:rgba(5,10,22,.6)}
+.sec{margin:26px 48px 0;font:600 34px Mukta;color:var(--muted);letter-spacing:.5px}
+.cd{margin:18px 48px 0;padding:34px 38px;border-radius:34px;background:rgba(20,40,72,.72);border:2px solid #1d3d68}
+.cd.red{background:linear-gradient(135deg,rgba(80,16,26,.9),rgba(34,14,30,.9));border-color:#ff4d4f}
+.cd.ok{border-color:#2ecc71;background:linear-gradient(135deg,rgba(14,60,40,.85),rgba(10,30,30,.85))}
+.cd.amb{border-color:#ffb02e;background:linear-gradient(135deg,rgba(80,52,10,.85),rgba(40,26,8,.85))}
+.cd.sel{border-color:#19d3c5;box-shadow:0 0 0 4px rgba(25,211,197,.25)}
+.big{font:700 58px/1.2 Mukta}.mid{font:600 44px/1.3 Mukta}.sm{font:400 36px/1.4 Mukta;color:#b9c7dc}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px}
+.chip{padding:12px 28px;border-radius:40px;font:600 34px Mukta;background:rgba(255,255,255,.1)}
+.chip.r{background:#ff4d4f;color:#fff}.chip.g{background:rgba(46,204,113,.2);color:#5ef08a}.chip.t{background:rgba(25,211,197,.18);color:#4fe6da}
+.chip.a{background:rgba(255,176,46,.2);color:#ffc35a}
+.btnx{margin:34px 48px 0;height:130px;border-radius:65px;display:grid;place-items:center;font:700 50px Mukta;background:linear-gradient(90deg,#19d3c5,#1a73e8);color:#fff}
+.btnx.red{background:linear-gradient(90deg,#ff4d4f,#c2185b)}
+.step{display:flex;gap:30px;align-items:flex-start;padding:22px 0}
+.step .d{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 36px Mukta;background:#16345e;color:#8fa2bd}
+.step .d.g{background:#2ecc71;color:#06210f}.step .d.p{background:#ffb02e;color:#2b1a00}
+.step .tx{font:600 42px/1.25 Mukta}.step .tx span{display:block;font:400 32px Mukta;color:var(--muted)}
+.timer{font:700 120px/1 Mukta;letter-spacing:4px;color:#4fe6da;text-align:center;margin-top:10px}
+.prog{height:26px;border-radius:14px;background:#142b4c;overflow:hidden;margin-top:24px}.prog i{display:block;height:100%;border-radius:14px}
+.kp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin:24px 48px 0}
+.kp div{padding:24px 26px;border-radius:28px;background:rgba(20,40,72,.72);border:2px solid #1d3d68}
+.kp b{display:block;font:700 76px/1 Mukta}.kp span{font:400 30px Mukta;color:var(--muted)}
+.map{position:relative;height:620px;margin:18px 48px 0;border-radius:34px;overflow:hidden;border:2px solid #1d3d68;
+  background:linear-gradient(135deg,#0c2038,#0a1a2e)}
+.map .rd{position:absolute;background:#1b3658;border-radius:10px}
+.map .pin{position:absolute;width:56px;height:56px;border-radius:50%;transform:translate(-50%,-50%)}
+.map .site{background:#ff4d4f;box-shadow:0 0 0 14px rgba(255,77,79,.25),0 0 40px #ff4d4f}
+.map .tech{background:#19d3c5;box-shadow:0 0 0 14px rgba(25,211,197,.25),0 0 40px #19d3c5}
+.map .lbl{position:absolute;font:600 32px Mukta;padding:6px 16px;border-radius:16px;background:rgba(5,10,22,.75);transform:translate(-50%,-150%)}
+.map .route{position:absolute;inset:0}
+/* phone variant */
+.ph{background:radial-gradient(120% 70% at 30% 10%,#1d3557 0%,#0b1426 55%,#05080f 100%)}
+.st{display:flex;justify-content:space-between;padding:38px 64px 0;font:600 40px Mukta;color:#dfe7f3}
+.banner{margin:30px 48px 0;padding:26px 34px;border-radius:30px;font:700 42px Mukta;display:flex;gap:22px;align-items:center}
+.banner.off{background:#ffb02e;color:#2b1a00}.banner.on{background:#2ecc71;color:#06210f}
+.vf{position:relative;margin:26px 48px 0;height:900px;border-radius:40px;overflow:hidden;background:#000}
+.vf img{width:100%;height:100%;object-fit:cover;filter:brightness(.9)}
+.vf .fr{position:absolute;left:50%;top:50%;width:440px;height:440px;transform:translate(-50%,-50%);border-radius:30px;
+  box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+.vf .fr:before,.vf .fr:after{content:"";position:absolute;inset:0;border:10px solid #19d3c5;border-radius:30px;
+  clip-path:polygon(0 0,30% 0,30% 10px,10px 10px,10px 30%,0 30%,0 70%,10px 70%,10px calc(100% - 10px),30% calc(100% - 10px),30% 100%,70% 100%,70% calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) 70%,100% 70%,100% 30%,calc(100% - 10px) 30%,calc(100% - 10px) 10px,70% 10px,70% 0,100% 0,100% 100%,0 100%)}
+.qr{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%) rotate(-4deg);background:#fff;padding:20px;border-radius:12px}
+.qr div{width:100%;height:100%;display:grid;grid-template-columns:repeat(13,1fr)}
+.qr i{display:block}
+.vf .ok{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);padding:16px 36px;border-radius:40px;background:#2ecc71;color:#06210f;font:700 40px Mukta;white-space:nowrap}
+.thumb{width:300px;height:300px;border-radius:24px;overflow:hidden;flex:none;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb b{position:absolute;left:0;right:0;bottom:0;font:600 24px Mukta;padding:8px 12px;background:rgba(0,0,0,.65);color:#fff}
+.shutter{width:170px;height:170px;border-radius:50%;border:12px solid #fff;margin:36px auto 0;background:rgba(255,255,255,.25)}
+/* cards / overlays */
+.blk.page.on{display:flex}
+.blk{width:1080px;height:1920px;background:radial-gradient(90% 60% at 50% 50%,#16305a 0%,#0c1a33 60%,#0a1529 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.blk h1{font:600 74px/1.35 Mukta;color:#f1ead9;letter-spacing:1px}.blk h1 b{color:#19d3c5;font-weight:700}
+.blk .rule{width:300px;height:3px;background:linear-gradient(90deg,transparent,#ffb02e,transparent);margin-top:44px}
+.ov{width:1080px;height:1920px;background:transparent}
+.sub{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;text-wrap:balance}
+.sub span{font:600 52px/1.42 Mukta;color:#fbf7ee;text-shadow:0 0 3px #000,0 2px 6px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.65);-webkit-text-stroke:1.5px rgba(0,0,0,.55);paint-order:stroke fill}
+.sub .who{display:block;font:700 34px Mukta;color:#ffb02e;letter-spacing:1px;margin-bottom:6px;text-shadow:0 2px 6px #000}
+.loc{position:absolute;left:90px;top:300px;display:flex;align-items:center;gap:24px}
+.loc i{width:6px;height:86px;background:#ffb02e;display:block}
+.loc span{font:400 58px Mukta;color:#f1ead9;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.tag{position:absolute;left:0;right:0;text-align:center;font:600 74px/1.2 Mukta;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.tag b{color:#19d3c5}
+.fin{position:absolute;left:0;right:0;top:470px;display:flex;flex-direction:column;align-items:center}
+.fin .lg{width:200px;height:200px;border-radius:48px;box-shadow:0 0 90px rgba(25,211,197,.5)}
+.fin .lg i{width:78px;height:116px;border-width:14px;border-radius:14px}
+.fin h1{font:700 112px/1 Mukta;letter-spacing:4px;margin-top:54px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.fin h2{font:600 46px Mukta;letter-spacing:12px;color:#19d3c5;margin-top:24px}
+.close{position:absolute;left:80px;right:80px;bottom:300px;text-align:center;font:600 54px/1.4 Mukta;color:#f1ead9;text-shadow:0 3px 20px rgba(0,0,0,.8)}
+.close .rule{width:420px;height:3px;background:linear-gradient(90deg,transparent,#ffb02e,transparent);margin:0 auto 40px}
+/* ===== M4 chapters ===== */
+.chat{margin:24px 40px 0}.msg{max-width:78%;padding:22px 28px;border-radius:30px;margin-bottom:18px;font:500 38px/1.35 Mukta;background:#1f2c3b}
+.msg b{display:block;font:700 28px Mukta;color:#ffb02e;margin-bottom:4px}.msg.me{margin-left:auto;background:#1d5b45}
+.gate{display:flex;gap:18px;margin:24px 48px 0}
+.gate div{flex:1;border-radius:26px;padding:24px 16px;text-align:center;font:600 34px/1.25 Mukta;background:rgba(20,40,72,.72);border:2px solid #1d3d68}
+.gate div b{display:block;font:700 70px/1 Mukta;margin-bottom:10px}
+.lock{margin:30px 48px 0;padding:34px;border-radius:34px;text-align:center;background:rgba(80,16,26,.85);border:3px solid #ff4d4f}
+.lock b{display:block;font:700 92px/1 Mukta}.lock span{font:600 42px Mukta}
+.inv{margin:18px 48px 0;padding:40px;border-radius:30px;background:#f4f6fa;color:#1d2a3a}
+.inv h4{font:700 46px Mukta;color:#0b3d91}.inv .r{display:flex;justify-content:space-between;font:400 34px/1.9 Mukta;border-bottom:1px solid #d5dbe5}
+.inv .tot{display:flex;justify-content:space-between;font:700 42px Mukta;margin-top:18px}
+.bars{margin:18px 48px 0;padding:34px 38px;border-radius:34px;background:rgba(20,40,72,.72);border:2px solid #1d3d68}
+.bars .b{display:flex;align-items:flex-end;gap:26px;height:420px}.bars .b i{flex:1;border-radius:14px 14px 0 0;display:block}
+.bars .l{display:flex;gap:26px;margin-top:12px}.bars .l span{flex:1;text-align:center;font:400 28px Mukta;color:var(--muted)}
+.notif{margin:34px 56px 0;padding:34px 40px;border-radius:44px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.1)}
+.nh{display:flex;justify-content:space-between;font:600 36px Mukta;color:#c6d3e6}
+.nh b{color:#5ef08a;font-weight:700}.nh b.r{color:#ff6b6b}
+.nt{font:600 48px/1.25 Mukta;margin-top:10px}
+.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.tl{color:var(--teal)}
+.ring{position:relative;margin:10px auto 0}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{display:block;font:700 180px/1 Mukta}.ring .c span{font:400 42px Mukta;color:var(--muted)}
+.legend{display:flex;justify-content:center;gap:40px;font:400 36px Mukta;color:var(--muted);margin-top:18px}
+.legend i{display:inline-block;width:24px;height:24px;border-radius:50%;margin-right:10px;vertical-align:-2px}
+
+.chap.page.on,.logo.page.on{display:flex}
+.chap{width:1080px;height:1920px;background:radial-gradient(90% 60% at 50% 46%,#14305a 0%,#0b1932 60%,#09142a 100%);
+  flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px}
+.chap .n{font:600 46px Mukta;letter-spacing:6px;color:#ffb02e}
+.chap .t{font:700 104px/1.1 Mukta;margin-top:26px;color:#fff}
+.chap .rule{width:300px;height:3px;background:linear-gradient(90deg,transparent,#19d3c5,transparent);margin:46px 0}
+.chap .e{font:400 50px/1.45 Mukta;color:#c9d6e8;text-wrap:balance}
+.logo{width:1080px;height:1920px;background:radial-gradient(70% 45% at 50% 44%,#0f2445 0%,#081428 55%,#060e1d 100%);
+  flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo .lg{width:230px;height:230px;border-radius:56px;box-shadow:0 0 120px rgba(25,211,197,.55)}
+.logo .lg i{width:90px;height:134px;border-width:16px;border-radius:16px}
+.logo h1{font:700 118px/1 Mukta;letter-spacing:4px;margin-top:70px}
+.logo h3{font:400 44px/1.4 Mukta;color:#9fb2cc;margin-top:34px;letter-spacing:1px;padding:0 120px}
+.paper{width:1080px;height:1920px;background:repeating-linear-gradient(180deg,#f3eedf 0,#f3eedf 86px,#b9c8de 86px,#b9c8de 89px);
+  padding:200px 90px 0 150px;position:relative;color:#1d3a8a}
+.paper:before{content:"";position:absolute;left:118px;top:0;bottom:0;width:4px;background:#d98080}
+.paper .ttl{font:700 64px/89px Mukta;color:#8a1c1c;transform:rotate(-1deg)}
+.paper .ln{font:500 54px/89px Mukta;transform:rotate(-1.2deg);white-space:nowrap}
+.paper .ln s{color:#7a7a7a}.paper .ln b{color:#b3261e}
+.paper .q{position:absolute;right:90px;font:700 120px Mukta;color:#b3261e;transform:rotate(12deg)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:40px 40px 0}
+.call{border-radius:36px;padding:34px 30px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);text-align:center}
+.call .av{width:150px;height:150px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font:700 66px Mukta;
+  background:linear-gradient(135deg,#ff6b6b,#c2185b)}
+.call .nm{font:700 40px/1.2 Mukta;margin-top:22px}.call .sb{font:400 30px Mukta;color:#b9c7dc}
+.call .rg{display:inline-block;margin-top:18px;padding:8px 22px;border-radius:30px;background:#34c759;font:700 30px Mukta;color:#06210f}
+.badge{display:inline-block;min-width:64px;padding:4px 18px;border-radius:30px;background:#ff3b30;font:700 34px Mukta;text-align:center}
+.tk{display:grid;grid-template-columns:200px 1fr 170px;gap:16px;align-items:center;padding:22px 0;border-bottom:2px solid #1b3658}
+.tk:last-child{border:0}.tk .id{font:700 36px Mukta;color:#4fe6da}.tk .w{font:600 36px/1.25 Mukta}
+.tk .w span{display:block;font:400 28px Mukta;color:var(--muted)}.tk .tm{font:700 38px Mukta;text-align:right}
+.hl{outline:6px solid #ffb02e;outline-offset:6px;border-radius:30px}
+.callout{margin:28px 48px 0;padding:22px 30px;border-radius:24px;background:rgba(255,176,46,.14);border:2px solid #ffb02e;
+  font:600 40px/1.3 Mukta;color:#ffd27a}
+</style></head><body>
+
+<!-- ================= A01: rewind card ================= -->
+<div class="page blk" id="card_rewind"><h1>तीच रात्र.<br>आता <b>AIEC Elevator OS</b> सह.</h1><div class="rule"></div></div>
+
+<!-- ================= A04: helpdesk dispatch ================= -->
+<div class="page scr" id="dispatch_1">
+  <div class="bar"><div class="lg"><i></i></div><div>हेल्पडेस्क<small>पूजा · रात्रपाळी</small></div></div>
+  <div class="sec">येणारा कॉल · 02:01</div>
+  <div class="cd"><div class="row"><div><div class="big">देशमुख काका</div><div class="sm">सचिव · सनराईज सोसायटी, बाणेर</div></div>
+    <div class="chip g">● कॉल चालू</div></div>
+    <div class="chips"><span class="chip t">नोंदणीकृत ग्राहक ✓</span><span class="chip t">AMC सक्रिय ✓</span></div></div>
+  <div class="sec">तक्रार</div>
+  <div class="cd red"><div class="mid">लिफ्ट L-07 · विंग B</div>
+    <div class="chips"><span class="chip r">आपत्कालीन</span><span class="chip">प्रवासी आत अडकले: 2</span><span class="chip">तळमजल्याजवळ थांबली</span></div></div>
+  <div class="sec">ग्राहकाला सांगितलेली सूचना</div>
+  <div class="cd"><div class="sm">"कृपया शांत राहा. दरवाजा जबरदस्तीने उघडू नका. मदत येत आहे."</div></div>
+  <div class="btnx red">आपत्कालीन तिकीट तयार करा</div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr" id="dispatch_2">
+  <div class="bar"><div class="lg"><i></i></div><div>हेल्पडेस्क<small>पूजा · रात्रपाळी</small></div></div>
+  <div class="cd red"><div class="row"><div class="mid">#AIEC-0142 · आपत्कालीन</div><div class="chip r">नवीन</div></div>
+    <div class="sm">सनराईज सोसायटी, बाणेर · L-07 · प्रवासी अडकले: 2</div></div>
+  <div class="sec">जवळचे पात्र तंत्रज्ञ</div>
+  <div class="cd sel"><div class="row"><div class="big">संतोष</div><div class="chip t">शिफारस</div></div>
+    <div class="chips"><span class="chip">3.8 किमी</span><span class="chip g">आपत्कालीन प्रशिक्षण ✓</span><span class="chip g">उपलब्ध</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">अजय</div><div class="sm">6.1 किमी</div></div>
+    <div class="chips"><span class="chip g">प्रशिक्षण ✓</span><span class="chip a">दुसऱ्या कामावर</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">निखिल</div><div class="sm">9.4 किमी</div></div>
+    <div class="chips"><span class="chip a">आपत्कालीन प्रशिक्षण प्रलंबित</span></div></div>
+  <div class="btnx">संतोषला अलर्ट पाठवा</div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr" id="dispatch_3">
+  <div class="bar"><div class="lg"><i></i></div><div>हेल्पडेस्क<small>पूजा · रात्रपाळी</small></div></div>
+  <div class="cd red"><div class="row"><div class="mid">#AIEC-0142 · आपत्कालीन</div><div class="chip g">नियुक्त</div></div>
+    <div class="sm">सनराईज सोसायटी, बाणेर · L-07</div></div>
+  <div class="cd">
+    <div class="step"><div class="d g">✓</div><div class="tx">संतोषला अलर्ट पाठवला<span>02:02 · ॲपवर + SMS</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">देशमुख काकांना अपडेट पाठवला<span>तंत्रज्ञाचे नाव आणि अंदाजे वेळ</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">सर्व्हिस मॅनेजर विक्रम यांना कळवले<span>आपत्कालीन तिकीट · थेट डॅशबोर्डवर</span></div></div>
+  </div>
+  <div class="sec">SLA टायमर</div>
+  <div class="cd"><div class="timer">00:00:41</div><div class="prog"><i style="width:4%;background:#19d3c5"></i></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+
+<!-- ================= A05: Santosh gets the alert ================= -->
+<div class="page scr ph" id="tech_1">
+  <div class="st"><span>2:02</span><span>4G ▮▮▮ 61%</span></div>
+  <div style="text-align:center;font:300 240px/1 Mukta;margin-top:120px">2:02</div>
+  <div class="cd red" style="margin-top:120px"><div class="row"><div class="row" style="gap:20px"><div class="lg" style="width:64px;height:64px;border-radius:16px"><i style="width:24px;height:36px;border-width:5px"></i></div>
+    <div class="mid">AIEC · नवीन आपत्कालीन काम</div></div></div>
+    <div class="big" style="margin-top:20px">सनराईज सोसायटी, बाणेर</div>
+    <div class="sm">लिफ्ट L-07 · प्रवासी अडकले: 2 · 3.8 किमी</div>
+    <div class="row" style="margin-top:34px"><div class="btnx red" style="margin:0;flex:1;height:120px">नाकारा</div><div class="btnx" style="margin:0;flex:1.4;height:120px">स्वीकारा</div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr ph" id="tech_2">
+  <div class="st"><span>2:03</span><span>4G ▮▮▮ 61%</span></div>
+  <div class="banner on" style="margin-top:60px">✓ काम स्वीकारले · 02:03</div>
+  <div class="map" style="height:900px">
+    <div class="rd" style="left:80px;top:120px;width:40px;height:700px"></div><div class="rd" style="left:80px;top:760px;width:820px;height:40px"></div>
+    <div class="rd" style="left:500px;top:300px;width:40px;height:500px"></div><div class="rd" style="left:120px;top:300px;width:420px;height:40px"></div>
+    <div class="pin tech" style="left:100px;top:780px"></div><div class="lbl" style="left:100px;top:780px">तुम्ही</div>
+    <div class="pin site" style="left:520px;top:320px"></div><div class="lbl" style="left:520px;top:320px">सनराईज सोसायटी</div>
+  </div>
+  <div class="cd"><div class="row"><div class="big">अंदाजे 14 मि</div><div class="chip t">नेव्हिगेशन सुरू</div></div>
+    <div class="sm">ग्राहक आणि हेल्पडेस्कला तुमचे स्थान दिसत आहे</div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+
+<!-- ================= A07: Vikram's service dashboard ================= -->
+<div class="page scr" id="sla_1">
+  <div class="bar"><div class="lg"><i></i></div><div>सर्व्हिस डॅशबोर्ड<small>विक्रम · सर्व्हिस मॅनेजर</small></div></div>
+  <div class="kp"><div><b>7</b><span>खुली तिकिटे</span></div><div><b class="bad">1</b><span>आपत्कालीन</span></div><div><b class="ok">0</b><span>SLA धोका</span></div></div>
+  <div class="cd red" style="margin-top:26px"><div class="row"><div class="mid">#AIEC-0142 · L-07</div><div class="chip a">मार्गावर</div></div>
+    <div class="sm">सनराईज सोसायटी · संतोष · अंदाजे 11 मि</div>
+    <div class="timer" style="font-size:96px;margin-top:20px">00:04:10</div><div class="prog"><i style="width:18%;background:#19d3c5"></i></div></div>
+  <div class="map">
+    <div class="rd" style="left:60px;top:80px;width:36px;height:460px"></div><div class="rd" style="left:60px;top:500px;width:850px;height:36px"></div>
+    <div class="rd" style="left:620px;top:160px;width:36px;height:380px"></div><div class="rd" style="left:96px;top:160px;width:560px;height:36px"></div>
+    <div class="pin tech" style="left:78px;top:420px"></div><div class="lbl" style="left:78px;top:420px">संतोष</div>
+    <div class="pin site" style="left:638px;top:178px"></div><div class="lbl" style="left:638px;top:178px">L-07</div>
+  </div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr" id="sla_2">
+  <div class="bar"><div class="lg"><i></i></div><div>सर्व्हिस डॅशबोर्ड<small>विक्रम · सर्व्हिस मॅनेजर</small></div></div>
+  <div class="kp"><div><b>7</b><span>खुली तिकिटे</span></div><div><b class="bad">1</b><span>आपत्कालीन</span></div><div><b class="ok">0</b><span>SLA धोका</span></div></div>
+  <div class="cd red" style="margin-top:26px"><div class="row"><div class="mid">#AIEC-0142 · L-07</div><div class="chip a">मार्गावर</div></div>
+    <div class="sm">सनराईज सोसायटी · संतोष · अंदाजे 4 मि</div>
+    <div class="timer" style="font-size:96px;margin-top:20px">00:21:35</div><div class="prog"><i style="width:62%;background:#19d3c5"></i></div></div>
+  <div class="map">
+    <div class="rd" style="left:60px;top:80px;width:36px;height:460px"></div><div class="rd" style="left:60px;top:500px;width:850px;height:36px"></div>
+    <div class="rd" style="left:620px;top:160px;width:36px;height:380px"></div><div class="rd" style="left:96px;top:160px;width:560px;height:36px"></div>
+    <div class="pin tech" style="left:450px;top:178px"></div><div class="lbl" style="left:450px;top:178px">संतोष</div>
+    <div class="pin site" style="left:638px;top:178px"></div><div class="lbl" style="left:638px;top:178px">L-07</div>
+  </div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr" id="sla_3">
+  <div class="bar"><div class="lg"><i></i></div><div>सर्व्हिस डॅशबोर्ड<small>विक्रम · सर्व्हिस मॅनेजर</small></div></div>
+  <div class="kp"><div><b>7</b><span>खुली तिकिटे</span></div><div><b class="bad">1</b><span>आपत्कालीन</span></div><div><b class="ok">0</b><span>SLA धोका</span></div></div>
+  <div class="cd ok" style="margin-top:26px"><div class="row"><div class="mid">#AIEC-0142 · L-07</div><div class="chip g">साइटवर</div></div>
+    <div class="sm">संतोष पोहोचले · 02:31</div>
+    <div class="step"><div class="d g">✓</div><div class="tx">नोंद 02:01 · नियुक्त 02:02 · स्वीकारले 02:03</div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">साइटवर पोहोचले 02:31<span>GPS + साइट QR ने पडताळले</span></div></div>
+    <div class="step"><div class="d p">…</div><div class="tx">काम सुरू<span>प्रत्येक टप्पा वेळेसह नोंदवला जातो</span></div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+
+<!-- ================= A08: Santosh offline in the pit ================= -->
+<div class="page scr ph" id="field_1">
+  <div class="st"><span>2:32</span><span>✕ नेटवर्क नाही</span></div>
+  <div class="banner off">⚠ नेटवर्क नाही — ऑफलाइन मोड</div>
+  <div class="sec">#AIEC-0142 · L-07 · पिट</div>
+  <div class="vf"><img src="../../build/proof/frames/P05_SHAFT_STUCK/f_0040.jpg"><div class="qr"><div id="qrA"></div></div><div class="fr"></div></div>
+  <div class="cd"><div class="mid">साइट QR स्कॅन करा</div><div class="sm">काम सुरू करण्यापूर्वी लिफ्टची ओळख</div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr ph" id="field_2">
+  <div class="st"><span>2:33</span><span>✕ नेटवर्क नाही</span></div>
+  <div class="banner off">⚠ नेटवर्क नाही — ऑफलाइन मोड</div>
+  <div class="sec">#AIEC-0142 · L-07 · पिट</div>
+  <div class="vf"><img src="../../build/proof/frames/P05_SHAFT_STUCK/f_0100.jpg"><div class="ok">✓ QR ओळखला · L-07 · विंग B</div></div>
+  <div class="shutter"></div>
+  <div class="sm" style="text-align:center;margin-top:16px">फोटो पुरावा घ्या</div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr ph" id="field_3">
+  <div class="st"><span>3:08</span><span>✕ नेटवर्क नाही</span></div>
+  <div class="banner off">⚠ ऑफलाइन — नोंदी फोनमध्ये सुरक्षित</div>
+  <div class="cd"><div class="row" style="gap:28px;justify-content:flex-start">
+    <div class="thumb"><img src="../../build/proof/frames/P05_SHAFT_STUCK/f_0080.jpg"><b>02:38 · L-07 · GPS ✓</b></div>
+    <div class="thumb"><img src="../../build/proof/frames/P05_SHAFT_STUCK/f_0120.jpg"><b>03:06 · L-07 · GPS ✓</b></div></div></div>
+  <div class="cd">
+    <div class="step"><div class="d g">✓</div><div class="tx">साइट QR स्कॅन<span>02:33</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">फोटो पुरावा · 2<span>वेळ आणि स्थानासह</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">लिफ्ट सुरक्षितपणे तळमजल्यावर आणली<span>03:07</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">दरवाजे उघडले · प्रवासी बाहेर<span>03:08</span></div></div></div>
+  <div class="cd amb"><div class="row"><div class="mid">ऑफलाइन रांगेत</div><div class="big">4 नोंदी</div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr ph" id="field_4">
+  <div class="st"><span>3:11</span><span>4G ▮▮▯</span></div>
+  <div class="banner on">✓ नेटवर्क आले — सिंक होत आहे…</div>
+  <div class="cd" style="margin-top:60px"><div class="row"><div class="mid">नोंदी पाठवत आहे</div><div class="big">3 / 4</div></div>
+    <div class="prog" style="height:34px"><i style="width:75%;background:#2ecc71"></i></div>
+    <div class="sm" style="margin-top:24px">फोटो, वेळ, GPS आणि तपासणी यादी</div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr ph" id="field_5">
+  <div class="st"><span>3:12</span><span>4G ▮▮▮</span></div>
+  <div class="banner on">✓ सिंक पूर्ण</div>
+  <div class="cd ok" style="margin-top:60px;text-align:center;padding:60px 40px">
+    <div style="font:700 150px/1 Mukta;color:#5ef08a">✓</div>
+    <div class="big" style="margin-top:20px">काम पूर्ण</div>
+    <div class="sm">#AIEC-0142 · L-07 · सनराईज सोसायटी</div>
+    <div class="chips" style="justify-content:center"><span class="chip g">हेल्पडेस्कला कळवले</span><span class="chip g">ग्राहकाला कळवले</span></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+
+<!-- ================= A11: customer portal on Deshmukh's phone ================= -->
+<div class="page scr ph" id="portal_1">
+  <div class="st"><span>3:12</span><span>4G ▮▮▮ 22%</span></div>
+  <div class="bar" style="padding-top:20px"><div class="lg"><i></i></div><div>ग्राहक पोर्टल<small>सनराईज सोसायटी · सचिव</small></div></div>
+  <div class="sec">माझी तक्रार · #AIEC-0142</div>
+  <div class="cd">
+    <div class="step"><div class="d g">✓</div><div class="tx">तक्रार नोंदवली<span>02:01 · हेल्पडेस्क: पूजा</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">तंत्रज्ञ नियुक्त · संतोष<span>02:02 · अंदाजे वेळ 14 मि</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">साइटवर पोहोचले<span>02:31</span></div></div>
+    <div class="step"><div class="d p">…</div><div class="tx">काम पूर्ण होत आहे<span>अहवाल लवकरच</span></div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr ph" id="portal_2">
+  <div class="st"><span>3:13</span><span>4G ▮▮▮ 22%</span></div>
+  <div class="bar" style="padding-top:20px"><div class="lg"><i></i></div><div>ग्राहक पोर्टल<small>सनराईज सोसायटी · सचिव</small></div></div>
+  <div class="sec">माझी तक्रार · #AIEC-0142</div>
+  <div class="cd ok">
+    <div class="step"><div class="d g">✓</div><div class="tx">तक्रार नोंदवली<span>02:01</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">तंत्रज्ञ नियुक्त · संतोष<span>02:02</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">साइटवर पोहोचले<span>02:31</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">काम पूर्ण · लिफ्ट सुरू<span>03:12</span></div></div></div>
+  <div class="cd"><div class="row" style="gap:28px;justify-content:flex-start">
+    <div class="thumb" style="width:220px;height:220px"><img src="../../build/proof/frames/P05_SHAFT_STUCK/f_0120.jpg"></div>
+    <div><div class="mid">डिजिटल सर्व्हिस रिपोर्ट</div><div class="sm">फोटो पुरावा · वेळ · तंत्रज्ञ</div><div class="chip t" style="display:inline-block;margin-top:14px">PDF डाउनलोड</div></div></div></div>
+  <div class="cd"><div class="row"><div class="mid">सेवा कशी होती?</div><div style="font:700 56px Mukta;color:#ffb02e;letter-spacing:6px">★★★★★</div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+
+<!-- ================= A14: other modules ================= -->
+<div class="page scr" id="mod_1">
+  <div class="bar"><div class="lg"><i></i></div><div>AMC बिलिंग<small>स्नेहा · अकाउंट्स</small></div></div>
+  <div class="kp"><div><b>22</b><span>नूतनीकरण · 30 दिवस</span></div><div><b class="ok">48</b><span>इनव्हॉइस पाठवले</span></div><div><b class="warn">9</b><span>रिमाइंडर</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">सनराईज सोसायटी</div><div class="chip g">भरले</div></div><div class="sm">AMC · L-07, L-08</div></div>
+  <div class="cd"><div class="row"><div class="mid">ग्रीनवुड रेसिडेन्सी</div><div class="chip a">रिमाइंडर पाठवला</div></div><div class="sm">नूतनीकरण · 12 दिवस बाकी</div></div>
+  <div class="cd"><div class="row"><div class="mid">सिटी केअर हॉस्पिटल</div><div class="chip t">इनव्हॉइस तयार</div></div><div class="sm">AMC · 4 लिफ्ट्स</div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr" id="mod_2">
+  <div class="bar"><div class="lg"><i></i></div><div>इन्व्हेंटरी<small>महेश · स्टोअर</small></div></div>
+  <div class="cd amb"><div class="row"><div class="mid">डोअर सेन्सर</div><div class="chip a">किमान साठ्याखाली</div></div><div class="sm">साठा 3 · किमान 5 · खरेदी विनंती तयार</div></div>
+  <div class="cd"><div class="row"><div class="mid">VVVF ड्राइव्ह</div><div class="chip g">QR ✓</div></div><div class="sm">जारी: L-07 · संतोष · प्रकल्प मॅपिंग ✓</div></div>
+  <div class="cd"><div class="row"><div class="mid">दरवाजा रोलर सेट</div><div class="chip g">साठा 24</div></div><div class="sm">शेवटची नोंद: आज 10:42</div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr" id="mod_3">
+  <div class="bar"><div class="lg"><i></i></div><div>सुरक्षा तपासणी<small>अशोक · सेफ्टी ऑडिटर</small></div></div>
+  <div class="cd">
+    <div class="step"><div class="d g">✓</div><div class="tx">तपासणी यादी पूर्ण<span>प्रत्येक मुद्द्यावर फोटो पुरावा</span></div></div>
+    <div class="step"><div class="d p">!</div><div class="tx">सुधारात्मक कृती · 1<span>जबाबदार: सर्व्हिस टीम · मुदत 7 दिवस</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">पुढील तपासणीचे रिमाइंडर<span>स्वयंचलित</span></div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+<div class="page scr" id="mod_4">
+  <div class="bar"><div class="lg"><i></i></div><div>HR · हजेरी आणि वेतन<small>कविता · HR</small></div></div>
+  <div class="kp"><div><b class="ok">36</b><span>आज हजर</span></div><div><b>12</b><span>फील्डवर (GPS)</span></div><div><b class="tl">5</b><span>ओव्हरटाईम पडताळले</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">संतोष</div><div class="chip g">रात्रीचे आपत्कालीन काम ✓</div></div><div class="sm">02:02–03:12 · फोटो आणि वेळ नोंद · ओव्हरटाईम मंजुरीसाठी</div></div>
+  <div class="cd"><div class="row"><div class="mid">वेतन सारांश</div><div class="chip t">तयार</div></div><div class="sm">हजेरी + कामाचे पुरावे जोडलेले</div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div>
+</div>
+
+<!-- ================= M4: chapter card (template) + title ================= -->
+<div class="page chap" id="chapter"><div class="n" id="cn"></div><div class="t" id="ct"></div><div class="rule"></div><div class="e" id="ce"></div></div>
+<div class="page logo" id="logo_dark"><div class="lg"><i></i></div></div>
+<div class="page logo" id="title_main"><div class="lg"><i></i></div><h1>AIEC Elevator OS</h1>
+  <h3>The Digital Transformation of the Indian Elevator Industry</h3></div>
+
+<!-- ================= M4: chaos (notebook, messages, missed calls) ================= -->
+<div class="page paper" id="notebook_1"><div class="ttl">30/11 — कॉल्स</div>
+  <div class="ln">1:52 — सनराईज, लिफ्ट B बंद!!</div><div class="ln">— संतोषला फोन… <b>लागत नाही</b></div>
+  <div class="ln">ग्रीनवुड — दरवाजा अडकतो (परत?)</div><div class="ln"><s>अजय — बाणेर साइट</s> → उद्या</div>
+  <div class="ln">सिटी केअर — AMC बिल ??</div><div class="ln">पेमेंट: <b>बाकी</b> … किती?</div>
+  <div class="ln">VVVF ड्राइव्ह — स्टोअरमध्ये आहे का?</div><div class="q" style="top:1250px">?</div></div>
+<div class="page paper" id="notebook_2"><div class="ttl">कोण कुठे आहे?</div>
+  <div class="ln">संतोष — ?</div><div class="ln">अजय — कोथरूड (?)</div><div class="ln">निखिल — रजा?</div>
+  <div class="ln"><b>सनराईज — 2 जण आत!!</b></div><div class="ln">देशमुख काका — 4 वेळा फोन</div>
+  <div class="q" style="top:900px">!!</div></div>
+<div class="page scr ph" id="chat_1"><div class="st"><span>2:01</span><span>4G ▮▮▮ 38%</span></div>
+  <div style="text-align:center;font:300 220px/1 Mukta;margin-top:90px">2:01</div>
+  <div class="notif"><div class="nh"><span><b>●</b> WhatsApp · सनराईज सोसायटी</span><span>आत्ता</span></div><div class="nt">लिफ्ट बंद! कोणी आहे का?? <span class="badge">23</span></div></div>
+  <div class="notif"><div class="nh"><span><b>●</b> WhatsApp · ग्रीनवुड रेसिडेन्सी</span><span>2 मि</span></div><div class="nt">दरवाजा परत अडकला <span class="badge">8</span></div></div>
+  <div class="notif"><div class="nh"><span><b>●</b> WhatsApp · सर्व्हिस टीम</span><span>5 मि</span></div><div class="nt">संतोष कुठे आहे? <span class="badge">14</span></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr ph" id="chat_2"><div class="st"><span>2:04</span><span>4G ▮▮▯ 37%</span></div>
+  <div style="text-align:center;font:300 220px/1 Mukta;margin-top:90px">2:04</div>
+  <div class="notif"><div class="nh"><span><b>●</b> WhatsApp · 14 ग्रुप्स</span><span>आत्ता</span></div><div class="nt">67 नवीन संदेश</div></div>
+  <div class="notif"><div class="nh"><span><b class="r">●</b> फोन</span><span>आत्ता</span></div><div class="nt">देशमुख काका — 4 मिस्ड कॉल्स</div></div>
+  <div class="notif"><div class="nh"><span><b class="r">●</b> संतोष (टेक्निशियन)</span><span>आत्ता</span></div><div class="nt">कॉल लागला नाही</div></div>
+  <div class="notif"><div class="nh"><span><b>●</b> WhatsApp · सनराईज सोसायटी</span><span>आत्ता</span></div><div class="nt">आत लहान मुलगा आहे!! <span class="badge">41</span></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr ph" id="missed_1"><div class="st"><span>2:06</span><span>4G ▮▮▯ 36%</span></div>
+  <div class="bar" style="padding-top:20px"><div>कॉल लॉग<small>आज</small></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id bad">✕</div><div class="w">देशमुख काका<span>मिस्ड कॉल · 4 वेळा</span></div><div class="tm">2:05</div></div>
+    <div class="tk"><div class="id bad">✕</div><div class="w">संतोष<span>कॉल लागला नाही</span></div><div class="tm">2:03</div></div>
+    <div class="tk"><div class="id bad">✕</div><div class="w">ग्रीनवुड सचिव<span>मिस्ड कॉल</span></div><div class="tm">1:58</div></div>
+    <div class="tk"><div class="id bad">✕</div><div class="w">अज्ञात नंबर<span>मिस्ड कॉल · 2 वेळा</span></div><div class="tm">1:55</div></div>
+    <div class="tk"><div class="id bad">✕</div><div class="w">सिटी केअर हॉस्पिटल<span>मिस्ड कॉल</span></div><div class="tm">1:49</div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch02: Vikram's chaos (split screen) ================= -->
+<div class="page scr" id="chaos_1"><div class="bar"><div>विक्रम · सर्व्हिस मॅनेजर<small>सकाळी 10:14 · एकाच वेळी 4 कॉल्स</small></div></div>
+  <div class="grid4">
+    <div class="call"><div class="av">दे</div><div class="nm">देशमुख काका</div><div class="sb">सनराईज सोसायटी</div><div class="rg">येणारा कॉल</div></div>
+    <div class="call"><div class="av" style="background:linear-gradient(135deg,#ffb02e,#e8590c)">ग्री</div><div class="nm">ग्रीनवुड सचिव</div><div class="sb">दरवाजा अडकतो</div><div class="rg">येणारा कॉल</div></div>
+    <div class="call"><div class="av" style="background:linear-gradient(135deg,#19d3c5,#1a73e8)">अ</div><div class="nm">अजय</div><div class="sb">टेक्निशियन</div><div class="rg">येणारा कॉल</div></div>
+    <div class="call"><div class="av" style="background:linear-gradient(135deg,#8e7cc3,#5b3fa8)">सि</div><div class="nm">सिटी केअर</div><div class="sb">हॉस्पिटल · AMC</div><div class="rg">येणारा कॉल</div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page paper" id="chaos_2"><div class="ttl">विक्रम — आजची कामे</div>
+  <div class="ln">10:02 सनराईज — कोणाला पाठवू?</div><div class="ln">10:06 ग्रीनवुड — <b>परत तक्रार</b></div>
+  <div class="ln">10:09 अजय — पार्ट नाही</div><div class="ln">10:11 सिटी केअर — बिल कुठे?</div>
+  <div class="ln"><s>10:12 निखिल — बाणेर</s> → रद्द</div><div class="ln">10:13 ??? (नंबर लिहिला नाही)</div>
+  <div class="q" style="top:1100px">!!</div></div>
+<div class="page scr ph" id="chaos_3"><div class="st"><span>10:15</span><span>4G ▮▮▮ 54%</span></div>
+  <div class="cd" style="margin-top:60px"><div class="row"><div class="big">7 मिस्ड कॉल्स</div><div class="badge">7</div></div>
+    <div class="sm">कोणाचा आधी? कोणता टेक्निशियन मोकळा? कोणते काम किती वेळ थांबले?</div></div>
+  <div class="notif"><div class="nh"><span><b>●</b> WhatsApp · सर्व्हिस टीम</span><span>आत्ता</span></div><div class="nt">सर, मी कुठे जाऊ? <span class="badge">12</span></div></div>
+  <div class="notif"><div class="nh"><span><b>●</b> WhatsApp · 9 ग्रुप्स</span><span>आत्ता</span></div><div class="nt">38 नवीन संदेश</div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch01: Rajesh's command centre ================= -->
+<div class="page scr" id="md_1"><div class="bar"><div class="lg"><i></i></div><div>कमांड सेंटर<small>राजेश सर · सकाळी 9:12</small></div></div>
+  <div class="sec">लिफ्ट फ्लीट स्टेटस · थेट</div>
+  <div class="cd" style="text-align:center"><div class="ring" style="width:560px;height:560px"><svg viewBox="0 0 100 100" width="560" height="560" style="transform:rotate(-90deg)">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#142b4c" stroke-width="9"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#2ecc71" stroke-width="9" stroke-dasharray="255.6 263.9"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#ffb02e" stroke-width="9" stroke-dasharray="5.3 263.9" stroke-dashoffset="-255.6"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#ff4d4f" stroke-width="9" stroke-dasharray="2.64 263.9" stroke-dashoffset="-261"/></svg>
+    <div class="c"><div><b>300</b><span>एकूण लिफ्ट्स</span></div></div></div>
+    <div class="legend"><span><i style="background:#2ecc71"></i>सुरू 291</span><span><i style="background:#ffb02e"></i>देखभाल 6</span><span><i style="background:#ff4d4f"></i>बंद 3</span></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="md_2"><div class="bar"><div class="lg"><i></i></div><div>कमांड सेंटर<small>राजेश सर · सकाळी 9:12</small></div></div>
+  <div class="kp"><div><b class="tl">18</b><span>आजचे कॉल्स</span></div><div><b class="warn">4</b><span>प्रलंबित</span></div><div><b class="ok">11</b><span>फील्डवर</span></div></div>
+  <div class="sec">प्रलंबित कॉल्स</div>
+  <div class="cd">
+    <div class="tk"><div class="id">#0142</div><div class="w">सनराईज सोसायटी · L-07<span>पूर्ण · अहवाल तयार</span></div><div class="tm ok">✓</div></div>
+    <div class="tk"><div class="id">#0145</div><div class="w">ग्रीनवुड · दरवाजा<span>अजय · मार्गावर</span></div><div class="tm warn">00:18</div></div>
+    <div class="tk"><div class="id">#0147</div><div class="w">सिटी केअर · L-02<span>नियोजित भेट</span></div><div class="tm">11:30</div></div>
+    <div class="tk"><div class="id">#0148</div><div class="w">ऑर्चिड टॉवर्स · आवाज<span>नियुक्ती बाकी</span></div><div class="tm bad">!</div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="md_3"><div class="bar"><div class="lg"><i></i></div><div>कमांड सेंटर<small>राजेश सर · सकाळी 9:13</small></div></div>
+  <div class="sec">AMC नूतनीकरण · पुढील 30 दिवस</div>
+  <div class="cd"><div class="row"><div class="big">22 करार</div><div class="chip a">रिमाइंडर पाठवले</div></div></div>
+  <div class="sec">पेमेंट स्टेटस · या महिन्यात</div>
+  <div class="cd"><div class="big">₹ 38.6 लाख <span class="sm">जमा</span></div><div class="prog"><i style="width:72%;background:#2ecc71"></i></div>
+    <div class="mid warn" style="margin-top:26px">₹ 14.2 लाख <span class="sm">थकबाकी · 37 इनव्हॉइस</span></div><div class="prog"><i style="width:28%;background:#ffb02e"></i></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch02: Vikram's screens (one per clause of his line) ================= -->
+<div class="page scr" id="vk_1"><div class="bar"><div class="lg"><i></i></div><div>सर्व्हिस डॅशबोर्ड<small>विक्रम · ब्रेकडाउन तिकिटे</small></div></div>
+  <div class="cd hl">
+    <div class="tk"><div class="id">#0145</div><div class="w">ग्रीनवुड · दरवाजा अडकतो<span>नोंद 10:06 · पूजा</span></div><div class="tm warn">00:22</div></div>
+    <div class="tk"><div class="id">#0146</div><div class="w">बाणेर हाइट्स · आवाज<span>नोंद 10:09</span></div><div class="tm">00:19</div></div>
+    <div class="tk"><div class="id">#0147</div><div class="w">सिटी केअर · L-02<span>नोंद 10:11</span></div><div class="tm">00:17</div></div>
+    <div class="tk"><div class="id">#0148</div><div class="w">ऑर्चिड टॉवर्स · थांबते<span>नोंद 10:13</span></div><div class="tm bad">00:15</div></div></div>
+  <div class="callout">प्रत्येक कॉलला नंबर — काहीही हरवत नाही</div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="vk_2"><div class="bar"><div class="lg"><i></i></div><div>सर्व्हिस डॅशबोर्ड<small>विक्रम · नियुक्ती</small></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id">#0145</div><div class="w">ग्रीनवुड<span>जबाबदार: अजय</span></div><div class="tm"><span class="chip g">नियुक्त</span></div></div>
+    <div class="tk"><div class="id">#0146</div><div class="w">बाणेर हाइट्स<span>जबाबदार: निखिल</span></div><div class="tm"><span class="chip g">नियुक्त</span></div></div>
+    <div class="tk"><div class="id">#0147</div><div class="w">सिटी केअर<span>जबाबदार: संतोष</span></div><div class="tm"><span class="chip t">नियोजित</span></div></div>
+    <div class="tk hl"><div class="id">#0148</div><div class="w">ऑर्चिड टॉवर्स<span>जबाबदार: ?</span></div><div class="tm"><span class="chip a">निवडा</span></div></div></div>
+  <div class="callout">प्रत्येक कामाचा एक जबाबदार</div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="vk_3"><div class="bar"><div class="lg"><i></i></div><div>सर्व्हिस डॅशबोर्ड<small>विक्रम · विलंब नोंद</small></div></div>
+  <div class="cd red"><div class="row"><div class="mid">#0148 · ऑर्चिड टॉवर्स</div><div class="chip r">SLA ओलांडला</div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">नोंद 10:13<span>हेल्पडेस्क: पूजा</span></div></div>
+    <div class="step"><div class="d p">!</div><div class="tx">नियुक्ती 10:41<span>28 मिनिटे उशीर · कारण: तंत्रज्ञ उपलब्ध नव्हता</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">साइटवर 11:20<span>GPS + QR</span></div></div></div>
+  <div class="callout">प्रत्येक विलंबाची वेळ आणि कारण नोंदवलेले</div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="vk_4"><div class="bar"><div class="lg"><i></i></div><div>तंत्रज्ञ बोर्ड<small>विक्रम · थेट स्थिती</small></div></div>
+  <div class="kp"><div><b class="ok">8</b><span>कामावर</span></div><div><b class="tl">3</b><span>उपलब्ध</span></div><div><b>1</b><span>रजा</span></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id">संतोष</div><div class="w">सिटी केअर · L-02<span>नियोजित 11:30</span></div><div class="tm"><span class="chip t">मार्गावर</span></div></div>
+    <div class="tk"><div class="id">अजय</div><div class="w">ग्रीनवुड<span>साइटवर 10:31</span></div><div class="tm"><span class="chip g">काम सुरू</span></div></div>
+    <div class="tk"><div class="id">निखिल</div><div class="w">बाणेर हाइट्स<span>साइटवर 10:44</span></div><div class="tm"><span class="chip g">काम सुरू</span></div></div>
+    <div class="tk"><div class="id">रवी</div><div class="w">—<span>उपलब्ध · 2.4 किमी</span></div><div class="tm"><span class="chip a">उपलब्ध</span></div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch03: Santosh's work record ================= -->
+<div class="page scr ph" id="st_1"><div class="st"><span>3:14</span><span>4G ▮▮▮ 58%</span></div>
+  <div class="bar" style="padding-top:20px"><div class="lg"><i></i></div><div>माझी कामे<small>संतोष · फील्ड टेक्निशियन</small></div></div>
+  <div class="cd ok"><div class="row"><div class="mid">#0142 · सनराईज · L-07</div><div class="chip g">पूर्ण</div></div>
+    <div class="chips"><span class="chip">📷 2 फोटो</span><span class="chip">🕑 02:31–03:12</span><span class="chip">📍 साइट ✓</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">#0138 · ग्रीनवुड · L-03</div><div class="chip g">पूर्ण</div></div>
+    <div class="chips"><span class="chip">📷 3 फोटो</span><span class="chip">🕑 काल 16:10</span><span class="chip">📍 साइट ✓</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">#0147 · सिटी केअर · L-02</div><div class="chip t">आज 11:30</div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr ph" id="st_2"><div class="st"><span>3:14</span><span>4G ▮▮▮ 58%</span></div>
+  <div class="sec" style="margin-top:60px">कामाचा पुरावा · #0142</div>
+  <div class="cd"><div class="row" style="gap:28px;justify-content:flex-start">
+    <div class="thumb"><img src="../../build/proof/frames/P05_SHAFT_STUCK/f_0080.jpg"><b>02:38 · L-07 · GPS ✓</b></div>
+    <div class="thumb"><img src="../../build/proof/frames/P05_SHAFT_STUCK/f_0120.jpg"><b>03:06 · L-07 · GPS ✓</b></div></div></div>
+  <div class="cd">
+    <div class="step"><div class="d g">✓</div><div class="tx">साइट QR · L-07 विंग B<span>02:33</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">वेळ नोंद<span>पोहोचले 02:31 · पूर्ण 03:12</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">ग्राहकाची डिजिटल पोचपावती<span>देशमुख काका · 03:15</span></div></div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr ph" id="st_3"><div class="st"><span>3:15</span><span>4G ▮▮▮ 58%</span></div>
+  <div class="bar" style="padding-top:20px"><div class="lg"><i></i></div><div>या महिन्याचा सारांश<small>संतोष</small></div></div>
+  <div class="kp"><div><b class="ok">46</b><span>कामे पूर्ण</span></div><div><b class="tl">46</b><span>पुराव्यासह</span></div><div><b>3</b><span>आपत्कालीन</span></div></div>
+  <div class="cd"><div class="mid">प्रत्येक कामासोबत फोटो, वेळ आणि साइटची नोंद</div>
+    <div class="sm" style="margin-top:14px">हेल्पडेस्क, सर्व्हिस मॅनेजर, HR आणि ग्राहक — सगळ्यांना तीच माहिती दिसते</div></div>
+  <div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch04: Amit — projects ================= -->
+<div class="page paper" id="am_0"><div class="ttl">ऑर्चिड टॉवर्स — साइट मोजमाप</div>
+  <div class="ln">शाफ्ट: 1850 × 2100 मिमी (?)</div><div class="ln">पिट खोली: 1500 … परत मोजायची</div>
+  <div class="ln">ओव्हरहेड: <b>4200? 4000?</b></div><div class="ln">मशीन रूम — पोहोच रस्ता?</div>
+  <div class="ln">रेल्स आले का? — फोन करा</div><div class="ln"><s>बिल्डर मंजुरी — झाली</s> ?</div>
+  <div class="q" style="top:1150px">?</div></div>
+<div class="page scr" id="am_1"><div class="bar"><div class="lg"><i></i></div><div>प्रकल्प डॅशबोर्ड<small>अमित · ऑर्चिड टॉवर्स · 4 लिफ्ट्स</small></div></div>
+  <div class="cd">
+    <div class="step"><div class="d g">✓</div><div class="tx">साइट सर्व्हे<span>मोजमाप फोटोसह नोंदवले</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">शाफ्ट तयार<span>बिल्डरकडून हस्तांतरण</span></div></div>
+    <div class="step"><div class="d p">…</div><div class="tx">मटेरियल डिलिव्हरी<span>3 पैकी 2 आले</span></div></div>
+    <div class="step"><div class="d">4</div><div class="tx">इन्स्टॉलेशन<span>मटेरियल + मंजुरीनंतर</span></div></div>
+    <div class="step"><div class="d">5</div><div class="tx">चाचणी आणि हस्तांतरण</div></div></div>
+  <div class="callout">प्रकल्पाचे प्रत्येक टप्पे एका ठिकाणी</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="am_2"><div class="bar"><div class="lg"><i></i></div><div>मटेरियल तयारी<small>अमित · ऑर्चिड टॉवर्स</small></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id">रेल्स</div><div class="w">गाइड रेल्स सेट<span>स्टोअरमधून जारी · QR ✓</span></div><div class="tm"><span class="chip g">आले</span></div></div>
+    <div class="tk"><div class="id">दरवाजे</div><div class="w">लँडिंग दरवाजे × 13<span>पुरवठादार: डिलिव्हरी ✓</span></div><div class="tm"><span class="chip g">आले</span></div></div>
+    <div class="tk"><div class="id">पॅनल</div><div class="w">कंट्रोल पॅनल<span>अपेक्षित: 4 दिवस</span></div><div class="tm"><span class="chip a">प्रलंबित</span></div></div></div>
+  <div class="sec">QC तपासणी यादी</div>
+  <div class="cd"><div class="step"><div class="d g">✓</div><div class="tx">शाफ्ट मोजमाप पडताळले</div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">पिट कोरडा · फोटो पुरावा</div></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="am_3"><div class="bar"><div class="lg"><i></i></div><div>पुढचा टप्पा: इन्स्टॉलेशन<small>अमित · मंजुरी तपासणी</small></div></div>
+  <div class="gate"><div><b class="ok">✓</b>साइट तयार</div><div><b class="warn">…</b>मटेरियल</div><div><b class="bad">✕</b>मंजुरी</div></div>
+  <div class="lock"><b>🔒</b><span>सर्व तीन हिरवे झाल्याशिवाय टप्पा सुरू होत नाही</span></div>
+  <div class="cd"><div class="row"><div class="mid">बिल्डर मंजुरी</div><div class="chip a">रिमाइंडर पाठवले</div></div>
+    <div class="sm">जबाबदार: अमित · मुदत: गुरुवार</div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="am_4"><div class="bar"><div class="lg"><i></i></div><div>पुढचा टप्पा: इन्स्टॉलेशन<small>अमित · मंजुरी तपासणी</small></div></div>
+  <div class="gate"><div><b class="ok">✓</b>साइट तयार</div><div><b class="ok">✓</b>मटेरियल</div><div><b class="ok">✓</b>मंजुरी</div></div>
+  <div class="cd ok" style="text-align:center;padding:50px"><div class="big">इन्स्टॉलेशन सुरू करता येईल</div>
+    <div class="sm">टीम: अमित + 2 तंत्रज्ञ · सुरुवात: सोमवार</div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch05: Rohan — sales ================= -->
+<div class="page paper" id="ro_0"><div class="ttl">रोहन — लीड्स</div>
+  <div class="ln">पाटील डेव्हलपर्स — 2 लिफ्ट? फोन</div><div class="ln">हडपसर साइट — कोटेशन?? कधी पाठवलं</div>
+  <div class="ln"><s>श्री गणेश हाइट्स</s> — विसरलो!</div><div class="ln">वाकड — सर्व्हे … तारीख?</div>
+  <div class="ln">बाणेर बिल्डर — <b>फॉलोअप राहिला</b></div><div class="q" style="top:1050px">?</div></div>
+<div class="page scr" id="ro_1"><div class="bar"><div class="lg"><i></i></div><div>CRM · नवीन लीड<small>रोहन · सेल्स</small></div></div>
+  <div class="cd sel"><div class="big">पाटील डेव्हलपर्स</div><div class="sm">प्रकल्प: सिल्व्हर ओक · वाकड · G+12</div>
+    <div class="chips"><span class="chip t">2 लिफ्ट्स</span><span class="chip">स्रोत: बिल्डर भेट</span><span class="chip g">नवीन</span></div></div>
+  <div class="cd"><div class="step"><div class="d g">✓</div><div class="tx">संपर्क: श्री. पाटील<span>नोंद आज 11:40</span></div></div>
+    <div class="step"><div class="d p">…</div><div class="tx">पुढची कृती: सर्व्हे भेट<span>गुरुवार 11:00</span></div></div></div>
+  <div class="callout">लीड नोंदली — आता हरवत नाही</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="ro_2"><div class="bar"><div class="lg"><i></i></div><div>सर्व्हे भेट<small>रोहन + अमित · सिल्व्हर ओक</small></div></div>
+  <div class="cd"><div class="step"><div class="d g">✓</div><div class="tx">भेट पूर्ण<span>गुरुवार 11:05 · GPS ✓</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">शाफ्ट मोजमाप + फोटो<span>प्रकल्प इंजिनियरला पाठवले</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">बिल्डरच्या गरजा<span>प्रवासी लिफ्ट · पार्किंग स्तर</span></div></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="ro_3"><div class="bar"><div class="lg"><i></i></div><div>लिफ्ट रचना<small>रोहन · सिल्व्हर ओक</small></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id">क्षमता</div><div class="w">8 व्यक्ती</div><div class="tm"></div></div>
+    <div class="tk"><div class="id">थांबे</div><div class="w">13 (B1 ते 12)</div><div class="tm"></div></div>
+    <div class="tk"><div class="id">दरवाजे</div><div class="w">स्वयंचलित · मध्यभागी उघडणारे</div><div class="tm"></div></div>
+    <div class="tk"><div class="id">केबिन</div><div class="w">स्टेनलेस स्टील फिनिश</div><div class="tm"></div></div></div>
+  <div class="sm" style="margin:16px 48px">तांत्रिक तपशील प्रकल्प इंजिनियर पडताळतात</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="ro_4"><div class="bar"><div class="lg"><i></i></div><div>कोटेशन आणि फॉलोअप<small>रोहन · सिल्व्हर ओक</small></div></div>
+  <div class="cd ok"><div class="row"><div class="mid">कोटेशन तयार · पाठवले</div><div class="chip g">✓</div></div>
+    <div class="sm">रचनेवरून आपोआप · मंजुरीसाठी व्यवस्थापकाकडे</div></div>
+  <div class="sec">पुढची कृती</div>
+  <div class="cd"><div class="tk"><div class="id">सोम 10:30</div><div class="w">कोटेशन चर्चा<span>श्री. पाटील · फोन</span></div><div class="tm"><span class="chip t">रिमाइंडर</span></div></div>
+    <div class="tk"><div class="id">बुध 16:00</div><div class="w">साइट भेट<span>बिल्डर + आर्किटेक्ट</span></div><div class="tm"><span class="chip t">नियोजित</span></div></div></div>
+  <div class="callout">प्रत्येक ग्राहकाला पुढची कृती आणि वेळ ठरलेली</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch06: Mahesh — inventory ================= -->
+<div class="page paper" id="mh_0"><div class="ttl">स्टॉक रजिस्टर — नोव्हेंबर</div>
+  <div class="ln">VVVF ड्राइव्ह — रजिस्टर 6 · प्रत्यक्ष <b>4</b></div><div class="ln">डोअर सेन्सर — 12 · प्रत्यक्ष <b>9</b></div>
+  <div class="ln">रोलर सेट — 30 · 30 ✓</div><div class="ln">कोणाला दिले? — <b>नोंद नाही</b></div>
+  <div class="ln">कोणत्या लिफ्टमध्ये बसवले?</div><div class="q" style="top:1000px">?</div></div>
+<div class="page scr ph" id="mh_1"><div class="st"><span>10:42</span><span>4G ▮▮▮ 77%</span></div>
+  <div class="sec">पार्ट स्कॅन · स्टोअर</div>
+  <div class="vf"><img src="../../build/pilot/plates/warehouse.png"><div class="qr"><div id="qrB"></div></div><div class="fr"></div>
+    <div class="ok">✓ VVVF ड्राइव्ह · SN 7731 · स्टोअर</div></div>
+  <div class="cd"><div class="mid">साठा: 4 · किमान: 3</div><div class="sm">शेवटची नोंद: आज 10:42 · महेश</div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="mh_2"><div class="bar"><div class="lg"><i></i></div><div>पार्ट जारी<small>महेश · स्टोअर</small></div></div>
+  <div class="cd"><div class="tk"><div class="id">पार्ट</div><div class="w">VVVF ड्राइव्ह · SN 7731<span>QR ✓</span></div><div class="tm"></div></div>
+    <div class="tk"><div class="id">कोणाला</div><div class="w">संतोष · फील्ड टेक्निशियन</div><div class="tm"></div></div>
+    <div class="tk"><div class="id">वेळ</div><div class="w">आज 10:44</div><div class="tm"></div></div></div>
+  <div class="callout">कोणाला, कधी — प्रत्येक पार्टची नोंद</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="mh_3"><div class="bar"><div class="lg"><i></i></div><div>प्रकल्प जोडणी<small>महेश · पार्टचा प्रवास</small></div></div>
+  <div class="cd"><div class="step"><div class="d g">✓</div><div class="tx">पुरवठादाराकडून आले<span>GRN 0921 · 2 नोव्हेंबर</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">स्टोअरमधून जारी<span>संतोष · आज 10:44</span></div></div>
+    <div class="step"><div class="d g">✓</div><div class="tx">बसवले: लिफ्ट L-07<span>सनराईज सोसायटी · तिकीट #0142</span></div></div></div>
+  <div class="callout">कुठून आला, कुठे गेला, कोणत्या लिफ्टमध्ये</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="mh_4"><div class="bar"><div class="lg"><i></i></div><div>कमी साठा अलर्ट<small>महेश · स्टोअर</small></div></div>
+  <div class="cd amb"><div class="row"><div class="big">डोअर सेन्सर</div><div class="chip a">किमान साठ्याखाली</div></div>
+    <div class="sm">साठा 3 · किमान 5 · मागील महिन्यात 7 वापरले</div></div>
+  <div class="cd ok"><div class="row"><div class="mid">खरेदी विनंती तयार</div><div class="chip g">पाठवली</div></div>
+    <div class="sm">मंजुरीसाठी: खरेदी विभाग</div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch07: Sneha — AMC billing ================= -->
+<div class="page paper" id="sn_0"><div class="ttl">थकबाकी — फाईल्स</div>
+  <div class="ln">सिटी केअर — मार्च बिल पाठवलं?</div><div class="ln">ग्रीनवुड — AMC संपला … कधी?</div>
+  <div class="ln">ऑर्चिड — पेमेंट आलं? <b>बँक तपासा</b></div><div class="ln"><s>सनराईज — रिमाइंडर</s> विसरले</div>
+  <div class="ln">एकूण थकबाकी — <b>???</b></div><div class="q" style="top:1050px">?</div></div>
+<div class="page scr" id="sn_1"><div class="bar"><div class="lg"><i></i></div><div>AMC मुदत अलर्ट<small>स्नेहा · अकाउंट्स</small></div></div>
+  <div class="cd"><div class="tk"><div class="id warn">7 दिवस</div><div class="w">ग्रीनवुड रेसिडेन्सी<span>AMC · 2 लिफ्ट्स</span></div><div class="tm"><span class="chip a">रिमाइंडर</span></div></div>
+    <div class="tk"><div class="id warn">12 दिवस</div><div class="w">बाणेर हाइट्स<span>AMC · 1 लिफ्ट</span></div><div class="tm"><span class="chip a">रिमाइंडर</span></div></div>
+    <div class="tk"><div class="id">24 दिवस</div><div class="w">सिटी केअर हॉस्पिटल<span>AMC · 4 लिफ्ट्स</span></div><div class="tm"><span class="chip t">नियोजित</span></div></div></div>
+  <div class="callout">बिलिंगची तारीख चुकत नाही</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="sn_2"><div class="bar"><div class="lg"><i></i></div><div>इनव्हॉइस<small>स्नेहा · आपोआप तयार</small></div></div>
+  <div class="inv"><h4>इनव्हॉइस · AMC</h4><div class="sm" style="color:#55657a">ग्रीनवुड रेसिडेन्सी · डिसेंबर</div>
+    <div class="r"><span>AMC सेवा · 2 लिफ्ट्स</span><span>₹ 36,000</span></div>
+    <div class="r"><span>GST</span><span>₹ 6,480</span></div>
+    <div class="tot"><span>एकूण</span><span>₹ 42,480</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">ग्राहकाला पाठवले</div><div class="chip g">ईमेल + WhatsApp</div></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="sn_3"><div class="bar"><div class="lg"><i></i></div><div>पेमेंट स्टेटस<small>स्नेहा · अकाउंट्स</small></div></div>
+  <div class="cd"><div class="tk"><div class="id ok">भरले</div><div class="w">सनराईज सोसायटी<span>₹ 21,240 · 28 नोव्हें</span></div><div class="tm ok">✓</div></div>
+    <div class="tk"><div class="id warn">बाकी</div><div class="w">ग्रीनवुड रेसिडेन्सी<span>₹ 42,480 · मुदत 10 डिसें</span></div><div class="tm"><span class="chip a">रिमाइंडर</span></div></div>
+    <div class="tk"><div class="id bad">थकीत</div><div class="w">ऑर्चिड टॉवर्स<span>₹ 63,720 · 18 दिवस</span></div><div class="tm"><span class="chip r">फॉलोअप</span></div></div></div>
+  <div class="callout">पेमेंटचा स्टेटस स्पष्ट दिसतो</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="sn_4"><div class="bar"><div class="lg"><i></i></div><div>वसुली डॅशबोर्ड<small>स्नेहा · या महिन्यात</small></div></div>
+  <div class="kp"><div><b class="ok">38.6</b><span>लाख जमा</span></div><div><b class="warn">14.2</b><span>लाख बाकी</span></div><div><b class="tl">22</b><span>AMC नूतनीकरण</span></div></div>
+  <div class="bars"><div class="b"><i style="height:52%;background:#2ecc71"></i><i style="height:64%;background:#2ecc71"></i>
+      <i style="height:58%;background:#2ecc71"></i><i style="height:73%;background:#2ecc71"></i><i style="height:81%;background:#19d3c5"></i></div>
+    <div class="l"><span>ऑगस्ट</span><span>सप्टें</span><span>ऑक्टो</span><span>नोव्हें</span><span>डिसें</span></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch08: helpdesk queue + customer update ================= -->
+<div class="page scr" id="hd_q"><div class="bar"><div class="lg"><i></i></div><div>हेल्पडेस्क रांग<small>पूजा · आजचे कॉल्स</small></div></div>
+  <div class="kp"><div><b class="tl">23</b><span>कॉल्स</span></div><div><b class="ok">19</b><span>नियुक्त</span></div><div><b class="warn">4</b><span>प्रलंबित</span></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id bad">#0142</div><div class="w">सनराईज · प्रवासी अडकले<span>संतोष · साइटवर</span></div><div class="tm"><span class="chip r">आपत्कालीन</span></div></div>
+    <div class="tk"><div class="id">#0145</div><div class="w">ग्रीनवुड · दरवाजा<span>अजय · मार्गावर</span></div><div class="tm"><span class="chip t">नियुक्त</span></div></div>
+    <div class="tk"><div class="id">#0146</div><div class="w">बाणेर हाइट्स · आवाज<span>निखिल</span></div><div class="tm"><span class="chip t">नियुक्त</span></div></div>
+    <div class="tk"><div class="id">#0149</div><div class="w">सिल्व्हर ओक · माहिती<span>कॉल परत करायचा</span></div><div class="tm"><span class="chip a">11:30</span></div></div></div>
+  <div class="callout">प्रत्येक कॉल नोंदवलेला, प्रत्येकाचा पुढचा टप्पा ठरलेला</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr ph" id="hd_sms"><div class="st"><span>2:03</span><span>4G ▮▮▮ 24%</span></div>
+  <div style="text-align:center;font:300 220px/1 Mukta;margin-top:90px">2:03</div>
+  <div class="notif"><div class="nh"><span><b>●</b> SMS · AIEC हेल्पडेस्क</span><span>आत्ता</span></div>
+    <div class="nt">तक्रार #0142 नोंदवली. तंत्रज्ञ संतोष येत आहेत · अंदाजे 14 मि. स्टेटस पाहा: पोर्टल लिंक</div></div>
+  <div class="notif"><div class="nh"><span><b>●</b> SMS · AIEC हेल्पडेस्क</span><span>आत्ता</span></div>
+    <div class="nt">कृपया दरवाजा जबरदस्तीने उघडू नका. मदत येत आहे.</div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch09: Ashok — safety audit ================= -->
+<div class="page paper" id="as_0"><div class="ttl">सेफ्टी चेकलिस्ट — L-03</div>
+  <div class="ln">ARD — OK ✓ &nbsp; <b>(सही)</b></div><div class="ln">गव्हर्नर — OK ✓</div>
+  <div class="ln">सेफ्टी गियर — OK ✓</div><div class="ln">रोप तपासणी — OK ✓</div>
+  <div class="ln">पुरावा? — <b>काहीच नाही</b></div><div class="ln">— सही: ________</div><div class="q" style="top:1100px">?</div></div>
+<div class="page scr" id="as_1"><div class="bar"><div class="lg"><i></i></div><div>सुरक्षा तपासणी · L-03<small>अशोक · सेफ्टी ऑडिटर</small></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id">ARD</div><div class="w">फोटो पुरावा अनिवार्य<span>📷 1 · 10:12 · QR ✓</span></div><div class="tm ok">✓</div></div>
+    <div class="tk"><div class="id">गव्हर्नर</div><div class="w">फोटो पुरावा अनिवार्य<span>📷 2 · 10:18</span></div><div class="tm ok">✓</div></div>
+    <div class="tk"><div class="id">सेफ्टी गियर</div><div class="w">फोटो पुरावा अनिवार्य<span>📷 1 · 10:26</span></div><div class="tm ok">✓</div></div>
+    <div class="tk hl"><div class="id">रोप</div><div class="w">फोटो पुरावा अनिवार्य<span>पुरावा नाही — सबमिट होत नाही</span></div><div class="tm bad">!</div></div></div>
+  <div class="sm" style="margin:16px 48px">तांत्रिक तपासणीचे निकष पात्र लिफ्ट इंजिनियर ठरवतात</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="as_2"><div class="bar"><div class="lg"><i></i></div><div>ऑडिट स्टेटस<small>अशोक · या महिन्यात</small></div></div>
+  <div class="kp"><div><b class="ok">41</b><span>पूर्ण</span></div><div><b class="warn">6</b><span>बाकी</span></div><div><b class="bad">1</b><span>सुधारणा</span></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id">L-03</div><div class="w">ग्रीनवुड<span>पूर्ण · पुराव्यासह</span></div><div class="tm"><span class="chip g">✓</span></div></div>
+    <div class="tk"><div class="id">L-02</div><div class="w">सिटी केअर<span>नियोजित: शुक्रवार</span></div><div class="tm"><span class="chip t">नियोजित</span></div></div>
+    <div class="tk"><div class="id">L-11</div><div class="w">ऑर्चिड टॉवर्स<span>सुधारात्मक कृती उघडी</span></div><div class="tm"><span class="chip r">!</span></div></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="as_3"><div class="bar"><div class="lg"><i></i></div><div>सुधारात्मक कृती<small>अशोक · L-11</small></div></div>
+  <div class="cd red"><div class="mid">निरीक्षण: दुरुस्ती आवश्यक</div><div class="sm">फोटो पुरावा · 2 · नोंद: अशोक</div>
+    <div class="step"><div class="d g">✓</div><div class="tx">जबाबदार: सर्व्हिस टीम<span>विक्रम यांनी नियुक्त केले</span></div></div>
+    <div class="step"><div class="d p">…</div><div class="tx">मुदत: 7 दिवस<span>पूर्ण झाल्यावर पुन्हा तपासणी</span></div></div></div>
+  <div class="callout">सही नाही — प्रत्यक्ष पडताळणी, पुरावा आणि जबाबदारी</div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="as_4"><div class="bar"><div class="lg"><i></i></div><div>अनुपालन रिमाइंडर<small>अशोक · पुढील 30 दिवस</small></div></div>
+  <div class="cd"><div class="tk"><div class="id">शुक्र</div><div class="w">सिटी केअर · L-02<span>नियमित तपासणी</span></div><div class="tm"><span class="chip t">रिमाइंडर</span></div></div>
+    <div class="tk"><div class="id">मंगळ</div><div class="w">ऑर्चिड · L-11<span>पुन्हा तपासणी</span></div><div class="tm"><span class="chip a">रिमाइंडर</span></div></div>
+    <div class="tk"><div class="id">15 डिसें</div><div class="w">बाणेर हाइट्स<span>नियमित तपासणी</span></div><div class="tm"><span class="chip t">नियोजित</span></div></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch10: Deshmukh — customer ================= -->
+<div class="page scr ph" id="so_0"><div class="st"><span>2:09</span><span>4G ▮▮▯ 21%</span></div>
+  <div class="bar" style="padding-top:20px"><div>सनराईज सोसायटी · विंग B<small>WhatsApp ग्रुप · 186 सदस्य</small></div></div>
+  <div class="chat">
+    <div class="msg"><b>फ्लॅट 704</b>लिफ्ट पुन्हा बंद! तिसऱ्यांदा या महिन्यात</div>
+    <div class="msg"><b>फ्लॅट 1102</b>आई-बाबांना जिना चढता येत नाही 😟</div>
+    <div class="msg"><b>फ्लॅट 503</b>कोणी कंपनीला फोन केला का? कधी येणार?</div>
+    <div class="msg me"><b>देशमुख काका</b>फोन केलाय… उत्तर नाही.</div>
+    <div class="msg"><b>फ्लॅट 908</b>दर वेळी हेच!!</div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr ph" id="cu_1"><div class="st"><span>9:40</span><span>4G ▮▮▮ 80%</span></div>
+  <div class="bar" style="padding-top:20px"><div class="lg"><i></i></div><div>ग्राहक पोर्टल<small>सनराईज सोसायटी · सर्व्हिस हिस्ट्री</small></div></div>
+  <div class="cd">
+    <div class="tk"><div class="id">30 नोव्हें</div><div class="w">L-07 · आपत्कालीन<span>संतोष · 41 मि · रिपोर्ट ✓</span></div><div class="tm"><span class="chip g">पूर्ण</span></div></div>
+    <div class="tk"><div class="id">12 नोव्हें</div><div class="w">L-07 · मासिक देखभाल<span>अजय · रिपोर्ट ✓</span></div><div class="tm"><span class="chip g">पूर्ण</span></div></div>
+    <div class="tk"><div class="id">14 ऑक्टो</div><div class="w">L-08 · दरवाजा समायोजन<span>निखिल · रिपोर्ट ✓</span></div><div class="tm"><span class="chip g">पूर्ण</span></div></div>
+    <div class="tk"><div class="id">10 डिसें</div><div class="w">L-07, L-08 · देखभाल<span>नियोजित</span></div><div class="tm"><span class="chip t">पुढील</span></div></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr ph" id="cu_2"><div class="st"><span>9:41</span><span>4G ▮▮▮ 80%</span></div>
+  <div class="sec" style="margin-top:50px">लिफ्टजवळचा QR स्कॅन करा</div>
+  <div class="vf" style="height:760px"><img src="../../build/pilot/plates/lobby_doors.png"><div class="qr"><div id="qrC"></div></div><div class="fr"></div>
+    <div class="ok">✓ L-07 · विंग B · सनराईज</div></div>
+  <div class="cd"><div class="mid">तक्रार नोंदवा</div><div class="chips"><span class="chip">आवाज</span><span class="chip">दरवाजा</span><span class="chip">थांबते</span><span class="chip r">आपत्कालीन</span></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr ph" id="cu_3"><div class="st"><span>9:42</span><span>4G ▮▮▮ 80%</span></div>
+  <div class="bar" style="padding-top:20px"><div class="lg"><i></i></div><div>डिजिटल सर्व्हिस रिपोर्ट<small>#0142 · L-07</small></div></div>
+  <div class="inv"><h4>सर्व्हिस रिपोर्ट</h4><div class="sm" style="color:#55657a">सनराईज सोसायटी · 30 नोव्हेंबर</div>
+    <div class="r"><span>तक्रार नोंद</span><span>02:01</span></div><div class="r"><span>तंत्रज्ञ</span><span>संतोष</span></div>
+    <div class="r"><span>साइटवर</span><span>02:31</span></div><div class="r"><span>काम पूर्ण</span><span>03:12</span></div>
+    <div class="r"><span>फोटो पुरावा</span><span>2</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">सोसायटी ग्रुपमध्ये शेअर करा</div><div class="chip t">PDF</div></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= M4 ch11: night dashboard ================= -->
+<div class="page scr" id="nd_1"><div class="bar"><div class="lg"><i></i></div><div>दिवसाचा सारांश<small>राजेश सर · रात्री 9:30</small></div></div>
+  <div class="kp"><div><b class="ok">27</b><span>कामे पूर्ण</span></div><div><b class="tl">4</b><span>सर्व्हे</span></div><div><b>2</b><span>कोटेशन्स</span></div></div>
+  <div class="cd"><div class="row"><div class="mid">वसुली आज</div><div class="big ok">₹ 3.4 लाख</div></div>
+    <div class="row" style="margin-top:14px"><div class="mid">AMC नूतनीकरण</div><div class="big">3</div></div></div>
+  <div class="sec">विभाग</div>
+  <div class="cd"><div class="chips"><span class="chip g">हेल्पडेस्क ✓</span><span class="chip g">सर्व्हिस ✓</span><span class="chip g">स्टोअर ✓</span>
+    <span class="chip g">सेल्स ✓</span><span class="chip g">अकाउंट्स ✓</span><span class="chip g">सुरक्षा ✓</span></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+<div class="page scr" id="nd_2"><div class="bar"><div class="lg"><i></i></div><div>लक्ष द्यायचे<small>राजेश सर · रात्री 9:31</small></div></div>
+  <div class="sec">प्रलंबित मंजुऱ्या</div>
+  <div class="cd"><div class="tk"><div class="id">कोटेशन</div><div class="w">सिल्व्हर ओक · 2 लिफ्ट्स<span>रोहन</span></div><div class="tm"><span class="chip a">मंजुरी</span></div></div>
+    <div class="tk"><div class="id">खरेदी</div><div class="w">डोअर सेन्सर × 10<span>महेश</span></div><div class="tm"><span class="chip a">मंजुरी</span></div></div></div>
+  <div class="sec">अपवाद</div>
+  <div class="cd red"><div class="tk"><div class="id bad">SLA</div><div class="w">#0148 ऑर्चिड · 28 मि उशीर<span>कारण नोंदवले</span></div><div class="tm"><span class="chip r">!</span></div></div></div><div class="demo">डेमो डेटा · उदाहरणार्थ</div></div>
+
+<!-- ================= overlays (transparent) ================= -->
+<div class="page ov" id="ov_sub"><div class="sub"><span class="who" id="sw"></span><span id="st"></span></div></div>
+<div class="page ov" id="ov_loc"><div class="loc"><i></i><span id="lt"></span></div></div>
+<div class="page ov" id="fin_logo"><div class="fin"><div class="lg"><i></i></div><h1>AIEC Elevator OS</h1></div></div>
+<div class="page ov" id="fin_t1"><div class="tag" style="top:1130px">प्रत्येक लिफ्टसाठी <b>नियंत्रण</b>.</div></div>
+<div class="page ov" id="fin_t2"><div class="tag" style="top:1240px">प्रत्येक टीमसाठी <b>समन्वय</b>.</div></div>
+<div class="page ov" id="fin_t3"><div class="tag" style="top:1350px">प्रत्येक ग्राहकासाठी <b>विश्वास</b>.</div></div>
+<div class="page ov" id="fin_close"><div class="close"><div class="rule"></div>भारतीय लिफ्ट उद्योगाच्या डिजिटल भविष्याची नवी सुरुवात.</div></div>
+
+<script>
+function qr(id, seed){const el=document.getElementById(id);if(!el)return;let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+ for(let y=0;y<13;y++)for(let x=0;x<13;x++){const i=document.createElement('i');
+  const finder=(x<4&&y<4)||(x>8&&y<4)||(x<4&&y>8);const ring=finder&&((x%9===0||x%9===3||y%9===0||y%9===3)||(x%9>0&&x%9<3&&y%9>0&&y%9<3));
+  i.style.background=(finder?ring:r()>0.5)?'#111':'transparent';el.appendChild(i)}}
+qr('qrA', 7);
+qr('qrB', 31);
+qr('qrC', 53);
+window.showPage=function(id,data){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  if(id==='ov_sub'){document.getElementById('st').textContent=data.text;document.getElementById('sw').textContent=data.who||'';
+    document.getElementById('sw').style.display=data.who?'block':'none'}
+  if(id==='ov_loc'){document.getElementById('lt').textContent=data.text}
+  if(id==='chapter'){document.getElementById('cn').textContent=data.n;document.getElementById('ct').textContent=data.title;
+    document.getElementById('ce').textContent=data.event}
+};
+</script>
+</body></html>

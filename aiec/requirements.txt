@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+edge-tts>=7.0        # scratch Marathi voices (internet); use IndicF5 locally for final voices
+fonttools>=4.50      # woff2 -> ttf for burned subtitles
+brotli>=1.1
+bpy==5.3.0           # Blender as a Python module (optional if you run `blender -b`)
+# Node + Playwright (Chromium) render the Marathi UI textures: npm i playwright && npx playwright install chromium

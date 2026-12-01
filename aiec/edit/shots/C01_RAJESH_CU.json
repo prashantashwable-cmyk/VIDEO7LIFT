@@ -1,0 +1,65 @@
+{
+ "id": "C01_RAJESH_CU",
+ "character": "CHAR_RAJESH",
+ "duration": 10.792,
+ "yaw": -10,
+ "plate": "aiec/build/pilot/plates/md_office.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.55,
+  "dist_end": 1.12,
+  "side": 0.1,
+  "look_drop": -0.11
+ },
+ "samples": 8,
+ "seed": 13,
+ "out_dir": "aiec/build/ch01/blend",
+ "lines": [],
+ "mirror_lights": false,
+ "lights": {
+  "key": 15.0,
+  "fill": 4.0,
+  "rim": 30.0,
+  "practical": 3.0
+ },
+ "light_colors": {
+  "key": [
+   1.0,
+   0.96,
+   0.9
+  ],
+  "fill": [
+   1.0,
+   0.86,
+   0.7
+  ],
+  "rim": [
+   0.96,
+   0.98,
+   1.0
+  ],
+  "practical": [
+   1.0,
+   0.75,
+   0.5
+  ]
+ },
+ "world": [
+  0.05,
+  0.045,
+  0.04
+ ],
+ "plate_strength": 1.0,
+ "exposure": -0.3,
+ "expr": {
+  "mouth-corner-puller": 0.22,
+  "eye-left-slit": 0.08,
+  "eye-right-slit": 0.08
+ },
+ "look": {
+  "pitch": 2.0,
+  "yaw": -4.0
+ }
+}

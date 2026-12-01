@@ -1,0 +1,65 @@
+{
+ "id": "C04_BEFORE_CU",
+ "character": "CHAR_AMIT",
+ "duration": 9.125,
+ "yaw": 14,
+ "plate": "aiec/build/pilot/plates/site_office.png",
+ "plate_dist": 3.4,
+ "camera": {
+  "lens": 85,
+  "fstop": 2.0,
+  "dist_start": 1.35,
+  "dist_end": 1.2,
+  "side": -0.12,
+  "look_drop": -0.13
+ },
+ "samples": 8,
+ "seed": 13,
+ "out_dir": "aiec/build/ch04/blend",
+ "lines": [],
+ "mirror_lights": true,
+ "lights": {
+  "key": 12.0,
+  "fill": 3.5,
+  "rim": 20.0,
+  "practical": 3.0
+ },
+ "light_colors": {
+  "key": [
+   1.0,
+   0.97,
+   0.92
+  ],
+  "fill": [
+   1.0,
+   0.88,
+   0.74
+  ],
+  "rim": [
+   0.94,
+   0.97,
+   1.0
+  ],
+  "practical": [
+   1.0,
+   0.78,
+   0.5
+  ]
+ },
+ "world": [
+  0.05,
+  0.05,
+  0.05
+ ],
+ "plate_strength": 1.0,
+ "exposure": -0.25,
+ "expr": {
+  "eyebrows-left-inner-up": 0.3,
+  "eyebrows-right-inner-up": 0.3,
+  "mouth-depression": 0.12
+ },
+ "look": {
+  "pitch": 13.0,
+  "yaw": 4.0
+ }
+}
